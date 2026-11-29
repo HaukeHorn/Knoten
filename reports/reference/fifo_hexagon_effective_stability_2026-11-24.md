@@ -194,3 +194,8 @@ gekoppelter Referenztest oder eine
 numerische Abschaetzung von $C$ waere
 der naechste Pruefstein, nicht die
 Interpretation des Sechsecks als Teilchen.
+
+Der [erste Paarvergleich](fifo_hexagon_pair_2026-11-29.md)
+bilanziert Impulsaustausch im Flug und Arbeit an
+zwei getrennten Writes. Bei Gleichzeitigkeit
+bleibt die Rotoraufteilung unbestimmt.

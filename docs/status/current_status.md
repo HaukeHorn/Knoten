@@ -1012,6 +1012,15 @@ numerisch kalibriert. Ein Einzelschritt widerlegt
 exakte Historientreue fuer eine impulserhaltende Stoerung.
 Kein Langzeitnachweis oder nativer Kandidatenlauf.
 
+Der [konservative Paarvergleich zweier FIFO-Sechsecke](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_hexagon_pair_2026-11-29.md)
+koppelt wirkliche Registerorte durch ein gesetztes Gauss-Potential.
+Zwei versetzte Writes tauschen Impuls im Flug aus
+und bilanzieren den Schnitt am jeweils aktiven Rotor;
+die Kopie ist nicht mehr exakt. Bei gleichzeitigen
+Writes liefern die beiden Reihenfolgen verschiedene
+Rotorenergien trotz gleicher Gesamtenergie. Keine
+stabile Paarbindung, keine Fernkraft oder native Trajektorie.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

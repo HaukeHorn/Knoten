@@ -1043,6 +1043,15 @@ zertifizieren zwei Intervall-Endpunkte mit Rang-eins-Argument
 beschraenkte lineare Stoerungen in der Ebene und quer,
 nach Symmetriereduktion. Keine nichtlineare oder native Bindung.
 
+Ein [interner Kernel des Galilei-Fuenfecks](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_internal_kernel_pentagon_2026-11-29.md)
+koppelt die vorhandene Speichermode konservativ an
+Kopf und Traeger. Bei gleicher Energie beeinflusst
+die Phase den relativen Flug; ohne Kopplung nicht.
+Der exakte treue Nennzyklus bleibt erhalten und
+fuer kleine Kopplung reduziert linear stabil.
+Kein Nachweis eines stabil angeregten Zyklus oder
+einer Stabilisierung durch Rauschen.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

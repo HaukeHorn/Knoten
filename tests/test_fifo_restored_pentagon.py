@@ -127,6 +127,9 @@ def _interval_matrices():
         written_p / turn**3,
         carrier,
     ]
+    angular_momentum = sum(x.real * y.imag - x.imag * y.real for x, y in zip(q, p))
+    assert angular_momentum < iv.mpf("-0.0079")
+    assert angular_momentum > iv.mpf("-0.0080")
     state = iv.matrix([[z.real, z.imag] for z in q + p])
     zero = iv.zeros(5)
     differential = _block(zero, inverse, -stiffness, zero) * state

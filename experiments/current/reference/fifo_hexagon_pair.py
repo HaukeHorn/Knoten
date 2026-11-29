@@ -65,11 +65,14 @@ class GaussianPair:
         )
         return internal + self.interaction(state.position)[0]
 
+    def _write_registers(self, model, q, p):
+        return carrier_map(q, p)
+
     def _write_at_cut(self, before, writer):
         """Apply one specified seam, with only its clock paying the full jump."""
         model = self.bodies[writer]
         q, p = before.position.copy(), before.momentum.copy()
-        written_q, written_p = carrier_map(q[writer], p[writer])
+        written_q, written_p = self._write_registers(model, q[writer], p[writer])
         local = model.internal_energy(written_q, written_p) - model.internal_energy(
             q[writer], p[writer]
         )
@@ -103,13 +106,7 @@ class GaussianPair:
             )
         return (lengths - phase) / speed
 
-    def advance(self, state):
-        """Fly to the next distinct autonomous write; do not impose a tie order."""
-        delays = self.next_delays(state)
-        if np.isclose(delays[0], delays[1], rtol=1e-12, atol=1e-14):
-            raise ValueError("no simultaneous write law is specified")
-        writer = int(np.argmin(delays))
-        duration = delays[writer]
+    def _internal_dynamics(self, state):
         inverses, stiffnesses = [], []
         for body in self.bodies:
             inverse, modes = body._modal_data(state.position.shape[1])
@@ -120,10 +117,20 @@ class GaussianPair:
             inverses.append(inverse)
             stiffnesses.append(stiffness)
         inverse, stiffness = np.array(inverses), np.array(stiffnesses)
+        return inverse, lambda q: -(stiffness @ q)
+
+    def advance(self, state):
+        """Fly to the next distinct autonomous write; do not impose a tie order."""
+        delays = self.next_delays(state)
+        if np.isclose(delays[0], delays[1], rtol=1e-12, atol=1e-14):
+            raise ValueError("no simultaneous write law is specified")
+        writer = int(np.argmin(delays))
+        duration = delays[writer]
+        inverse, internal_force = self._internal_dynamics(state)
 
         def rhs(_time, vector):
             q, p = vector.reshape((2, *state.position.shape))
-            force = self.interaction(q)[1] - stiffness @ q
+            force = internal_force(q) + self.interaction(q)[1]
             return np.array([inverse[:, :, None] * p, force]).ravel()
 
         solution = solve_ivp(

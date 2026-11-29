@@ -1061,6 +1061,15 @@ kleine, nicht verschwindende historische Fehler und
 widerlegt den notwendigen Wechsel um das freie
 Amplitudenmittel an zwei aufeinanderfolgenden Writes.
 
+Das [Galilei-kovariante Fuenfeckpaar](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_pentagon_pair_2026-11-29.md)
+erreicht mit reziprokem Registerkernel und echter,
+schwerpunktkorrigierter Historie alle zwoelf
+vorgegebenen Writes. Die beiden inneren Energien
+aendern sich gegenlaeufig. Das bleibt ohne
+interne Kernelmodulation praktisch gleich.
+Eine Kopplung nur ueber die Speichermoden
+ist daher der naechste unterscheidende Vergleich.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

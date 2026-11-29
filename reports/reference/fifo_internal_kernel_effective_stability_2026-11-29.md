@@ -1,5 +1,7 @@
 # Stabilitaet und Phasengegenprobe des internen FIFO-Kernels
 
+**Fortsetzung:** [Paarvergleich mit getrennter Arbeitsbilanz](fifo_pentagon_pair_2026-11-29.md).
+
 Stand: 2026-11-29. Feste Kopplung $k=1/8$, Breite und
 Bahnradius $\sigma=r=1/25$, Rotortraegheit $M_sL^2=16$.
 Fortsetzung des [internen Kernels](fifo_internal_kernel_pentagon_2026-11-29.md).

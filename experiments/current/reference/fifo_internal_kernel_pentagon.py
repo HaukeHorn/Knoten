@@ -38,6 +38,26 @@ class InternalKernelPentagon(RestoredPentagonClock):
         amplitude = self.coupling * omega**2 * (coord @ coord) / 2
         return super().internal_energy(q, p) + amplitude * self._gaussian(q[0] - q[-1])
 
+    def potential_force(self, q):
+        """Full register forces for a flight with external reciprocal forces."""
+        normal, omega = self._mode()
+        masses = self.masses
+        center = masses @ q / masses.sum()
+        relative = np.array([1.0, 0, 0, 0, -1.0])
+        pair = np.outer(relative, q[0] - q[-1])
+        pair /= 1 / masses[0] + 1 / masses[-1]
+        coord = normal @ q
+        d = q[0] - q[-1]
+        weight = self.coupling * self._gaussian(d)
+        balance_stiffness = self._balance_frequency**2
+        centered = masses[:, None] * (q - center)
+        force = -pair - balance_stiffness * (centered - pair)
+        force -= (omega**2 * (1 + weight) - balance_stiffness) * np.outer(normal, coord)
+        force += (omega**2 * (coord @ coord) * weight / (2 * self.width**2)) * np.outer(
+            relative, d
+        )
+        return force
+
     def flight(self, q, p, time):
         moved, impulse = super().flight(q, p, time)
         if self.coupling == 0 or time == 0:

@@ -1080,6 +1080,15 @@ unter der Fehlerschranke. Exakt unangeregte
 Knoten koppeln nicht; bei endlicher Energie
 bleibt die Gausskraft kurzreichweitig.
 
+Der [Quelltest des exakten Fuenfecks](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_pentagon_source_2026-11-29.md)
+zeigt: Gleiche Altersleser sind zeitversetzte
+Kopien; bei Gewichtssumme null verschwindet
+die gesamte statische Quelle. Positive Formmittel
+skalieren anders als die traege Masse. Ein
+gesetzter Massenmonopol erfordert am Write
+zusaetzlich einen lokalen, bisher nur impulsartig
+rekonstruierbaren Transportstrom.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

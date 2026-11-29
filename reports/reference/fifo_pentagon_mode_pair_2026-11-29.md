@@ -1,5 +1,7 @@
 # Wechselwirkung nur ueber zwei FIFO-Speichermoden
 
+**Fortsetzung:** [Statische Quellen auf der ungestoerten Bahn](fifo_pentagon_source_2026-11-29.md).
+
 Stand: 2026-11-29. Fester Vergleich zum
 [direkten Registerkanal](fifo_pentagon_pair_2026-11-29.md).
 Kein nativer Lauf, keine Parametersuche, keine

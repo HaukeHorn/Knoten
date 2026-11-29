@@ -221,3 +221,7 @@ Ein naechster Ansatz muss die
 Quer-Rueckkehr veraendern, ohne die
 massengewichtete Kinematik wieder
 aufzugeben.
+
+Das [linear stabilisierte Fuenfeck](fifo_restored_pentagon_2026-11-29.md)
+aendert nur eine inaktive Speichermode und die Rotortraegheit.
+Die Schwerpunktkinematik und die Schreiborte bleiben gleich.

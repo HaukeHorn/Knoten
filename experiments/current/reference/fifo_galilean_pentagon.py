@@ -1,6 +1,6 @@
 """A center-preserving reversible write and one exact unequal-mass reference."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import acos, cos, pi, sin, sqrt
 
 import numpy as np
@@ -132,6 +132,43 @@ class PentagonClock:
         return positions, masses[:, None] * velocities
 
 
+@dataclass(frozen=True)
+class RestoredPentagonClock(PentagonClock):
+    """Give the unexcited balance direction its own positive frequency."""
+
+    clock_mass: float = 16.0
+
+    def _restoring_direction(self):
+        bare = np.array([0, 1, -self.carrier_mass / self.head_mass, 1, 0])
+        masses = self.masses
+        normal = bare - (bare.sum() / masses.sum()) * masses
+        return normal, 3 * pi / (2 * self.period)
+
+    def internal_energy(self, q, p):
+        normal, frequency = self._restoring_direction()
+        coord = normal @ q
+        inv_weight = normal @ (normal / self.masses)
+        correction = (frequency**2 - self._balance_frequency**2) / (2 * inv_weight)
+        return super().internal_energy(q, p) + correction * (coord @ coord)
+
+    def flight(self, q, p, time):
+        moved, impulse = super().flight(q, p, time)
+        normal, frequency = self._restoring_direction()
+        previous = self._balance_frequency
+        inv_normal = normal / self.masses
+        inv_weight = normal @ inv_normal
+        coord, speed = normal @ q, inv_normal @ p
+        c_diff = cos(frequency * time) - cos(previous * time)
+        sine, sine_old = sin(frequency * time), sin(previous * time)
+        moved += (inv_normal / inv_weight)[:, None] * (
+            c_diff * coord + (sine / frequency - sine_old / previous) * speed
+        )
+        impulse += (normal / inv_weight)[:, None] * (
+            c_diff * speed - (frequency * sine - previous * sine_old) * coord
+        )
+        return moved, impulse
+
+
 def prepared_galilean_pentagon(radius=0.04):
     """Five spatially distinct faithful writes in the center rest frame."""
     if not np.isfinite(radius) or radius <= 0:
@@ -154,4 +191,13 @@ def prepared_galilean_pentagon(radius=0.04):
     p = np.c_[momenta.real, momenta.imag]
     return model, BoundaryState(
         q, p, model.circumference * model.clock_mass / model.period
+    )
+
+
+def prepared_restored_pentagon(radius=0.04, *, clock_mass=16):
+    """Same rotating states and write; only the free phase and clock inertia change."""
+    _, seed = prepared_galilean_pentagon(radius)
+    model = RestoredPentagonClock(clock_mass=clock_mass)
+    return model, replace(
+        seed, clock_momentum=model.circumference * model.clock_mass / model.period
     )

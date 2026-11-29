@@ -1036,6 +1036,13 @@ treue Nichtstillstandsfolgen aus. Mit ungleichen Massen
 gibt es fuenf exakte Writes und eine Galilei-kovariante
 Auslese mit alten Schwerpunkten. Die Bahn bleibt quer instabil.
 
+Das [linear stabile Galilei-Fuenfeck](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_restored_pentagon_2026-11-29.md)
+aendert eine auf der Grundbahn inaktive Speichermode, nicht
+die Kopierkarte. Bei Radius $1/25$ und $M_sL^2\ge16$
+zertifizieren zwei Intervall-Endpunkte mit Rang-eins-Argument
+beschraenkte lineare Stoerungen in der Ebene und quer,
+nach Symmetriereduktion. Keine nichtlineare oder native Bindung.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

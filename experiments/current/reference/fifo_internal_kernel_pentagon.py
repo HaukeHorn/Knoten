@@ -38,6 +38,14 @@ class InternalKernelPentagon(RestoredPentagonClock):
         amplitude = self.coupling * omega**2 * (coord @ coord) / 2
         return super().internal_energy(q, p) + amplitude * self._gaussian(q[0] - q[-1])
 
+    def mode_energy(self, q, p):
+        """Energy of the restoring mode, including its self modulation only."""
+        normal, omega = self._mode()
+        coord = normal @ q
+        impulse = (normal / self.masses) @ p
+        weight = self.coupling * self._gaussian(q[0] - q[-1])
+        return ((impulse @ impulse) + omega**2 * (1 + weight) * (coord @ coord)) / 2
+
     def potential_force(self, q):
         """Full register forces for a flight with external reciprocal forces."""
         normal, omega = self._mode()

@@ -54,6 +54,16 @@ class PentagonPair(GaussianPair):
             relative.append(body.internal_energy(q, p - masses[:, None] * velocity))
         return np.array(relative) + _rotor_energies(self, state)
 
+    def mode_energies(self, state):
+        return np.array(
+            [
+                body.mode_energy(q, p)
+                for body, q, p in zip(
+                    self.bodies, state.position, state.momentum, strict=True
+                )
+            ]
+        )
+
 
 @dataclass(frozen=True)
 class PairHistory:
@@ -81,6 +91,7 @@ class PentagonWrite:
     angular_error: float
     flight_relative_work: tuple[float, float]
     relative_energy_change: tuple[float, float]
+    mode_energy: tuple[float, float]
 
 
 def prepared_pentagon_pair():
@@ -174,6 +185,7 @@ def measure_pentagon_pair(model, initial, prehistory):
             relative_energy_change=tuple(
                 map(float, model.relative_energies(state) - rel)
             ),
+            mode_energy=tuple(map(float, model.mode_energies(state))),
         )
         writes.append(record)
         violations = tuple(

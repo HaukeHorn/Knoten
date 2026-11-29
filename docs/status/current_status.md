@@ -1070,6 +1070,16 @@ interne Kernelmodulation praktisch gleich.
 Eine Kopplung nur ueber die Speichermoden
 ist daher der naechste unterscheidende Vergleich.
 
+Die [reine FIFO-Modenkopplung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_pentagon_mode_pair_2026-11-29.md)
+entfernt den direkten Registeranzug. Ein
+angeregtes A erzeugt in B eine interne
+$t^2$-Antwort und einen anfangs attraktiven
+Schwerpunktimpuls $\propto t^3$. Die Historie
+bleibt im festen Fenster von zwoelf Writes
+unter der Fehlerschranke. Exakt unangeregte
+Knoten koppeln nicht; bei endlicher Energie
+bleibt die Gausskraft kurzreichweitig.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

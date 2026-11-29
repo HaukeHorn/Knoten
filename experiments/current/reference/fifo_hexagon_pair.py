@@ -126,6 +126,22 @@ class GaussianPair:
             raise ValueError("no simultaneous write law is specified")
         writer = int(np.argmin(delays))
         duration = delays[writer]
+        q, p = self._fly(state, duration)
+        speed = state.rotor_momentum / np.array(
+            [body.clock_mass for body in self.bodies]
+        )
+        arrival = state.rotor_position + duration * speed
+        arrival[writer] = self.bodies[writer].circumference
+        before = replace(
+            state,
+            position=q,
+            momentum=p,
+            rotor_position=arrival,
+            time=state.time + duration,
+        )
+        return self._write_at_cut(before, writer)
+
+    def _fly(self, state, duration):
         inverse, internal_force = self._internal_dynamics(state)
 
         def rhs(_time, vector):
@@ -144,20 +160,7 @@ class GaussianPair:
         )
         if not solution.success:
             raise RuntimeError(solution.message)
-        q, p = solution.y[:, -1].reshape((2, *state.position.shape))
-        speed = state.rotor_momentum / np.array(
-            [body.clock_mass for body in self.bodies]
-        )
-        arrival = state.rotor_position + duration * speed
-        arrival[writer] = self.bodies[writer].circumference
-        before = replace(
-            state,
-            position=q,
-            momentum=p,
-            rotor_position=arrival,
-            time=state.time + duration,
-        )
-        return self._write_at_cut(before, writer)
+        return solution.y[:, -1].reshape((2, *state.position.shape))
 
 
 def prepared_staggered_pair():

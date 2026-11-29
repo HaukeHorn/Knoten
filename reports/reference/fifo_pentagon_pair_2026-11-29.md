@@ -1,5 +1,7 @@
 # Reziproke Arbeit und Historienerhalt beim Galilei-FIFO-Paar
 
+**Fortsetzung:** [Paarvergleich ohne direkten Registeranzug](fifo_pentagon_mode_pair_2026-11-29.md).
+
 Stand: 2026-11-29. Zwei vorbereitete
 [Fuenfecke mit internem Kernel](fifo_internal_kernel_effective_stability_2026-11-29.md).
 Festes Referenzfenster, keine Parametersuche und

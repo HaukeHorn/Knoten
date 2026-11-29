@@ -1,5 +1,8 @@
 # Ein autonom schwingender Kernel aus einem FIFO-Speichermodus
 
+**Fortsetzung:** [Stabilitaetszertifikat bei $k=1/8$ und
+Gegenprobe zur freien Phasenregel](fifo_internal_kernel_effective_stability_2026-11-29.md).
+
 Stand: 2026-11-29. Kontrollmodell zum
 [Galilei-Fuenfeck](fifo_restored_pentagon_2026-11-29.md).
 Keine neue Koordinate, kein Zufallsstoss, kein nativer Lauf.

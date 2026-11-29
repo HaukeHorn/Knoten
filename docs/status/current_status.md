@@ -1052,6 +1052,15 @@ fuer kleine Kopplung reduziert linear stabil.
 Kein Nachweis eines stabil angeregten Zyklus oder
 einer Stabilisierung durch Rauschen.
 
+Bei der [festen Kopplung $k=1/8$](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_internal_kernel_effective_stability_2026-11-29.md)
+sind die zehn reduzierten Eigenpaare auf dem Einheitskreis
+und bis Grad fuenf nichtresonant. Daraus folgt lokale
+Nichtlinear-Naehe fuer ein mit $\epsilon^{-4}$ wachsendes
+Write-Fenster. Ein erhaltungsgleicher Impuls zeigt
+kleine, nicht verschwindende historische Fehler und
+widerlegt den notwendigen Wechsel um das freie
+Amplitudenmittel an zwei aufeinanderfolgenden Writes.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

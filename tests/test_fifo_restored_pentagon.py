@@ -1,6 +1,8 @@
 """An exact orbit and an interval-certified range of rotor inertias."""
 
 from dataclasses import replace
+from fractions import Fraction
+from itertools import combinations_with_replacement, groupby, product
 
 import numpy as np
 import pytest
@@ -10,6 +12,10 @@ from experiments.current.reference.fifo_carrier_clock_cycle import clock_return
 from experiments.current.reference.fifo_galilean_pentagon import (
     prepared_restored_pentagon,
 )
+from experiments.current.reference.fifo_internal_kernel_pentagon import (
+    InternalKernelPentagon,
+)
+from experiments.current.reference.fifo_reversible_carrier import write_boundary
 
 
 def test_five_boosted_writes_keep_the_unexcited_mode_and_true_relative_history():
@@ -72,7 +78,52 @@ def _block(a, b, c, d):
     )
 
 
-def _interval_matrices():
+def _kernel_mode_flight(position, velocity, period, width, coupling):
+    # Local variable z runs from 0 to 1 on each substep; use the disk |z| <= 4.
+    pieces, order, disk = 16, 60, 4
+    step = period / pieces
+    weight = 3 * iv.pi / (2 * pieces)
+    size = sum(x**2 + v**2 for x, v in zip(position, velocity))
+    extent = disk * step
+    sinh = (iv.exp(extent) - iv.exp(-extent)) / 2
+    gaussian_bound = iv.exp(size * sinh**2 / (2 * width**2))
+    norm_bound = iv.exp(disk * weight * (1 + abs(coupling) * gaussian_bound))
+    tail = norm_bound / (disk ** (order + 1) * (1 - iv.mpf(1) / disk))
+    error = iv.mpf([-tail.b, tail.b])
+
+    flight = iv.eye(2)
+    for index in range(pieces):
+        cosine, sine = iv.cos(index * step), iv.sin(index * step)
+        q = [cosine * x + sine * v for x, v in zip(position, velocity)]
+        p = [-sine * x + cosine * v for x, v in zip(position, velocity)]
+        log_gaussian = [
+            -sum(x**2 for x in q) / (2 * width**2),
+            -step * sum(x * v for x, v in zip(q, p)) / width**2,
+            step**2 * sum(x**2 - v**2 for x, v in zip(q, p)) / (2 * width**2),
+        ]
+        for n in range(3, order):
+            log_gaussian.append(
+                -((2 * step) ** 2) * log_gaussian[n - 2] / (n * (n - 1))
+            )
+        gaussian = [iv.exp(log_gaussian[0])]
+        for n in range(1, order):
+            gaussian.append(
+                sum(j * log_gaussian[j] * gaussian[n - j] for j in range(1, n + 1)) / n
+            )
+        local = iv.zeros(2)
+        for col in range(2):
+            coord, momentum = [iv.mpf(1 - col)], [iv.mpf(col)]
+            for n in range(order):
+                coord.append(weight * momentum[n] / (n + 1))
+                force = sum(gaussian[j] * coord[n - j] for j in range(n + 1))
+                momentum.append(-weight * (coord[n] + coupling * force) / (n + 1))
+            local[0, col] = sum(coord) + error
+            local[1, col] = sum(momentum) + error
+        flight = local * flight
+    return flight
+
+
+def _interval_matrices(coupling=0):
     beta = (iv.sqrt(5) - 1) / 2
     mu = 1 - beta
     masses = iv.matrix([1, mu, mu, mu, beta])
@@ -102,10 +153,6 @@ def _interval_matrices():
         ]
     )
     g = (c**-1).T
-    qq = iv.eye(5) + (cosine - 1) * inverse * relative - inverse * extra
-    qp = sine * inverse * relative * inverse - inverse * extra * inverse / omega
-    pq = -sine * relative + omega * extra
-    normal = _block(qq * c, qp * g, pq * c, qq.T * g)
 
     # Prepare the exact regular orbit independently of floating-point seeds.
     rotate_cos = beta / 2
@@ -131,6 +178,24 @@ def _interval_matrices():
     assert angular_momentum < iv.mpf("-0.0079")
     assert angular_momentum > iv.mpf("-0.0080")
     state = iv.matrix([[z.real, z.imag] for z in q + p])
+    mode_flight = iv.matrix([[0, -1], [1, 0]])
+    if coupling:
+        mode_flight = _kernel_mode_flight(
+            (e.T * c * state[:5, :]).tolist()[0],
+            (e.T * inverse * g * state[5:, :]).tolist()[0],
+            period,
+            radius,
+            coupling,
+        )
+    core = iv.eye(5) + (cosine - 1) * inverse * relative
+    qq = core + (mode_flight[0, 0] - 1) * inverse * extra
+    qp = (
+        sine * inverse * relative * inverse
+        + mode_flight[0, 1] * inverse * extra * inverse / omega
+    )
+    pq = -sine * relative + mode_flight[1, 0] * omega * extra
+    pp = core.T + (mode_flight[1, 1] - 1) * extra * inverse
+    normal = _block(qq * c, qp * g, pq * c, pp * g)
     zero = iv.zeros(5)
     differential = _block(zero, inverse, -stiffness, zero) * state
     gate = _block(c, zero, zero, g)
@@ -232,8 +297,128 @@ def test_interval_polynomials_certify_both_directions_for_the_entire_clock_range
         iv.dps = previous
 
 
-def test_planar_clock_term_matches_a_finite_difference_on_the_energy_section():
+def _isolate_angles(matrix, factors, boxes):
+    poly = _reduced(matrix, factors)
+    signs = _signs(poly, boxes)
+
+    def interval(x):
+        return iv.mpf(x.numerator) / x.denominator
+
+    angles = []
+    for (left, right), sign_left in zip(boxes, signs):
+        lo, hi = Fraction(left), Fraction(right)
+        for _ in range(32):
+            mid = (lo + hi) / 2
+            y = _evaluate(poly, interval(mid))
+            assert y.a > 0 or y.b < 0
+            if (y.a > 0) == sign_left:
+                lo = mid
+            else:
+                hi = mid
+        half = iv.mpf([interval(lo).a, interval(hi).b]) / 2
+        angles.append(iv.atan2(iv.sqrt(1 - half**2), half))
+    return angles
+
+
+def _phase_probe(beta):
+    return [1, -1 - beta, 1 + beta, 1, -2]
+
+
+def test_coupled_kernel_return_is_elliptic_and_nonresonant_through_degree_five():
+    previous = iv.dps
+    iv.dps = 65
+    try:
+        beta, normal, no_feedback, feedback = _interval_matrices(iv.mpf(1) / 8)
+        angles = _isolate_angles(
+            normal, [2, beta], [("-.39", "-.37"), (".36", ".39"), ("1.07", "1.09")]
+        ) + _isolate_angles(
+            no_feedback + feedback / 16,
+            [beta, beta, 2],
+            [
+                ("-1.990", "-1.980"),
+                ("-1.760", "-1.745"),
+                ("-1.625", "-1.610"),
+                ("-1.280", "-1.260"),
+                ("1.735", "1.755"),
+                ("1.935", "1.955"),
+                ("1.975", "1.995"),
+            ],
+        )
+        turns = [2 * j * iv.pi for j in range(-2, 3)]
+        margin = iv.mpf("0.000002")
+        count = 0
+        for degree in range(1, 6):
+            for support in combinations_with_replacement(range(len(angles)), degree):
+                terms = [
+                    len(list(copies)) * angles[j] for j, copies in groupby(support)
+                ]
+                for signs in product((-1, 1), repeat=len(terms) - 1):
+                    total = terms[0] + sum(
+                        s * term for s, term in zip(signs, terms[1:])
+                    )
+                    count += 1
+                    for turn in turns:
+                        excess = total - turn
+                        assert excess.a > margin or excess.b < -margin
+        assert count == 18182
+
+        tangent = normal * iv.matrix([0] * 5 + _phase_probe(beta))
+        copy_error, history_error = tangent[4] - tangent[3], tangent[1]
+        assert iv.mpf("-1.73") < copy_error.a <= copy_error.b < iv.mpf("-1.71")
+        assert iv.mpf("-.24") < history_error.a <= history_error.b < iv.mpf("-.22")
+        next_mode = (
+            tangent[0] + tangent[4] - tangent[3] - beta * tangent[1] + tangent[2]
+        )
+        c = 1 / (1 + 1 / beta**2)
+        omega = 3 * iv.pi / (2 * iv.atan2(iv.sqrt(1 - c**2), c))
+        initial_momentum = ((1 - beta) / (1 + beta) + (1 + beta) ** 2 - 2) / (1 - beta)
+        peak_ratio = (omega * next_mode / initial_momentum) ** 2
+        assert iv.mpf(".0062") < peak_ratio.a <= peak_ratio.b < iv.mpf(".0064")
+    finally:
+        iv.dps = previous
+
+
+def test_coupled_kernel_pulse_disrupts_the_free_phase_exchange_and_exact_history():
+    _, seed = prepared_restored_pentagon()
+    model = InternalKernelPentagon(coupling=1 / 8)
+    q = np.pad(seed.position, ((0, 0), (0, 1)))
+    p = np.pad(seed.momentum, ((0, 0), (0, 1)))
+    epsilon = 1e-5
+    pulse = np.asarray(_phase_probe(model.carrier_mass))
+    forced = p.copy()
+    forced[:, 2] += epsilon * pulse
+    extra = epsilon**2 * np.sum(pulse**2 / model.masses)
+    clock = np.sqrt(seed.clock_momentum**2 - model.clock_mass * extra)
+    initial = replace(seed, position=q, momentum=forced, clock_momentum=clock)
+    np.testing.assert_allclose(forced.sum(axis=0), p.sum(axis=0), atol=2e-17, rtol=0)
+    np.testing.assert_allclose(
+        np.cross(q, forced).sum(axis=0), np.cross(q, p).sum(axis=0), atol=2e-17, rtol=0
+    )
+
+    arrival, first, _ = clock_return(initial, model, write_map=model.write_map)
+    second = write_boundary(
+        arrival,
+        model.internal_energy,
+        clock_mass=model.clock_mass,
+        write_map=model.write_map,
+    )
+    assert first.crossed and second.crossed
+    normal, omega = model._mode()
+    initial_mode = normal @ first.state.position
+    initial_mode_p = normal @ (first.state.momentum / model.masses[:, None])
+    assert np.linalg.norm(initial_mode) < 2e-16
+    free_peak = np.linalg.norm(initial_mode_p / omega) ** 2
+    ratio = np.linalg.norm(normal @ second.state.position) ** 2 / free_peak
+    assert 0.0062 < ratio < 0.0064
+    assert -1.73 < (arrival.position[4, 2] - arrival.position[3, 2]) / epsilon < -1.71
+    assert -0.24 < (arrival.position[1, 2] - q[0, 2]) / epsilon < -0.22
+
+
+@pytest.mark.parametrize("coupling", [0, 1 / 8])
+def test_planar_clock_term_matches_a_finite_difference_on_the_energy_section(coupling):
     model, seed = prepared_restored_pentagon()
+    if coupling:
+        model = InternalKernelPentagon(coupling=coupling)
     z0 = np.vstack((seed.position, seed.momentum))
     energy = model.internal_energy(
         seed.position, seed.momentum
@@ -256,14 +441,18 @@ def test_planar_clock_term_matches_a_finite_difference_on_the_energy_section():
         )
         return (np.vstack((state.position, state.momentum)) @ rotation).ravel()
 
-    start = 1e-7
-    difference = np.column_stack(
-        [
-            (observed(start * v) - observed(-start * v)) / (2 * start)
-            for v in perturbations
-        ]
-    )
-    _, _, no_feedback, feedback = _interval_matrices()
+    def central(step):
+        return np.column_stack(
+            [
+                (observed(step * v) - observed(-step * v)) / (2 * step)
+                for v in perturbations
+            ]
+        )
+
+    # The coupled solver integrates a finite-amplitude relative orbit as well.
+    # Use a larger difference and cancel its leading truncation error.
+    difference = (4 * central(1e-4) - central(2e-4)) / 3 if coupling else central(1e-7)
+    _, _, no_feedback, feedback = _interval_matrices(iv.mpf(coupling))
     matrix = np.array(
         [
             [float(entry.mid) for entry in row]
@@ -271,5 +460,8 @@ def test_planar_clock_term_matches_a_finite_difference_on_the_energy_section():
         ]
     )
     np.testing.assert_allclose(
-        difference, matrix @ perturbations.reshape((-1, 20)).T, atol=4e-9, rtol=0
+        difference,
+        matrix @ perturbations.reshape((-1, 20)).T,
+        atol=1e-7 if coupling else 4e-9,
+        rtol=0,
     )

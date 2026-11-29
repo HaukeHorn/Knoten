@@ -176,3 +176,8 @@ laengeren Paarlauf zu klaeren.
 
 [Fester Fenstercode](../../experiments/current/reference/fifo_hexagon_pair_window.py)
 und [Kontrollen](../../tests/test_fifo_hexagon_pair_window.py).
+
+Der [schwerpunkterhaltende Fuenfeckvergleich](fifo_galilean_pentagon_2026-11-29.md)
+laesst stattdessen den Traeger die Massebilanz ausgleichen.
+Er erhaelt die Kopfposition am Schnitt; die neue
+Galilei-kovariante Bahn ist jedoch quer instabil.

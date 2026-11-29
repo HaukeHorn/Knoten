@@ -1029,6 +1029,13 @@ Writes. Separat verletzt die bisherige kanonische Schreibkarte
 mit positiven festen Massen den Galilei-Boost-Test. Eine
 Schwerpunktkorrektur wuerde die absolute Kopierregel aendern.
 
+Der [schwerpunkterhaltende Fuenfeckvergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_galilean_pentagon_2026-11-29.md)
+nutzt eine reversible Traegerverschiebung statt Kopfverschiebung.
+Gleiche Kopf- und Traegermassen schliessen dann beschraenkte
+treue Nichtstillstandsfolgen aus. Mit ungleichen Massen
+gibt es fuenf exakte Writes und eine Galilei-kovariante
+Auslese mit alten Schwerpunkten. Die Bahn bleibt quer instabil.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

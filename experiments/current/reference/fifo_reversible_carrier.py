@@ -50,7 +50,7 @@ class BoundaryEvent:
     energy_gap: float
 
 
-def write_boundary(state, internal_energy, *, clock_mass=1.0):
+def write_boundary(state, internal_energy, *, clock_mass=1.0, write_map=carrier_map):
     """Transmit or reflect an incoming clock at a prescribed interface.
 
     The internal Hamiltonian on each side is given in that side's register
@@ -62,7 +62,7 @@ def write_boundary(state, internal_energy, *, clock_mass=1.0):
         raise ValueError("finite clock momentum and a positive mass are required")
     if state.side not in (-1, 1) or state.side * clock >= 0:
         raise ValueError("the clock must be incoming on the declared side")
-    q, p = carrier_map(state.position, state.momentum, reverse=(state.side == 1))
+    q, p = write_map(state.position, state.momentum, reverse=(state.side == 1))
     gap = internal_energy(q, p) - internal_energy(state.position, state.momentum)
     remaining = clock**2 / (2 * clock_mass) - gap
     if not np.isfinite(remaining):

@@ -7,7 +7,7 @@ from math import cos, pi, sin, sqrt
 
 import numpy as np
 
-from .fifo_reversible_carrier import BoundaryState, write_boundary
+from .fifo_reversible_carrier import BoundaryState, carrier_map, write_boundary
 
 
 @dataclass(frozen=True)
@@ -313,9 +313,14 @@ def prepared_half_turn_hexagon(radius=1.0, record_mass=1.0):
     return model, BoundaryState(q, p, clock)
 
 
-def clock_return(incoming, model):
+def clock_return(incoming, model, *, write_map=carrier_map):
     """Resolve the seam and advance to the next arrival without clock resets."""
-    event = write_boundary(incoming, model.internal_energy, clock_mass=model.clock_mass)
+    event = write_boundary(
+        incoming,
+        model.internal_energy,
+        clock_mass=model.clock_mass,
+        write_map=write_map,
+    )
     outgoing = event.state
     clock = outgoing.clock_momentum
     duration = model.clock_mass * model.circumference / abs(clock)

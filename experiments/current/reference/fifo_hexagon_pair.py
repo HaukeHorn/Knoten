@@ -27,6 +27,10 @@ class PairEvent:
     interaction_work: float
 
 
+class PairReflection(ValueError):
+    """The outgoing clock has no positive kinetic reserve."""
+
+
 @dataclass(frozen=True)
 class GaussianPair:
     bodies: tuple[CenterFreeClock, CenterFreeClock]
@@ -74,7 +78,7 @@ class GaussianPair:
         clock, phase = before.rotor_momentum.copy(), before.rotor_position.copy()
         remaining = clock[writer] ** 2 - 2 * model.clock_mass * (local + interaction)
         if remaining <= 0 or not np.isfinite(remaining):
-            raise ValueError(
+            raise PairReflection(
                 "the pair reference does not resolve reflection or grazing"
             )
         clock[writer], phase[writer] = np.sqrt(remaining), 0
@@ -83,8 +87,7 @@ class GaussianPair:
         )
         return PairEvent(before, result, writer, local, interaction)
 
-    def advance(self, state):
-        """Fly to the next distinct autonomous write; do not impose a tie order."""
+    def next_delays(self, state):
         masses = np.array([body.clock_mass for body in self.bodies])
         lengths = np.array([body.circumference for body in self.bodies])
         speed = state.rotor_momentum / masses
@@ -98,7 +101,11 @@ class GaussianPair:
             raise ValueError(
                 "forward clock momenta and phases inside the cut are required"
             )
-        delays = (lengths - phase) / speed
+        return (lengths - phase) / speed
+
+    def advance(self, state):
+        """Fly to the next distinct autonomous write; do not impose a tie order."""
+        delays = self.next_delays(state)
         if np.isclose(delays[0], delays[1], rtol=1e-12, atol=1e-14):
             raise ValueError("no simultaneous write law is specified")
         writer = int(np.argmin(delays))
@@ -131,8 +138,11 @@ class GaussianPair:
         if not solution.success:
             raise RuntimeError(solution.message)
         q, p = solution.y[:, -1].reshape((2, *state.position.shape))
-        arrival = phase + duration * speed
-        arrival[writer] = lengths[writer]
+        speed = state.rotor_momentum / np.array(
+            [body.clock_mass for body in self.bodies]
+        )
+        arrival = state.rotor_position + duration * speed
+        arrival[writer] = self.bodies[writer].circumference
         before = replace(
             state,
             position=q,
@@ -145,18 +155,25 @@ class GaussianPair:
 
 def prepared_staggered_pair():
     """One fixed comparison: radius 0.04, axial distance 1, half-turn clock offset."""
+    model, state, _ = _staggered_preparation()
+    return model, state
+
+
+def _staggered_preparation():
     body, seed = prepared_center_free_hexagon()
     model = GaussianPair((body, body))
     q0, p0 = carrier_map(
         np.c_[seed.position, np.zeros(5)], np.c_[seed.momentum, np.zeros(5)]
     )
     phases = np.array([0.25, 0.75])
-    positions, momenta = [], []
+    positions, momenta, histories = [], [], []
     for offset, phase in zip((-0.5, 0.5), phases, strict=True):
         q, p = body.flight(q0, p0, phase / seed.clock_momentum)
         q[:, 2] += offset
         positions.append(q)
         momenta.append(p)
-    return model, PairState(
+        histories.append(q0[1:-1] + [0, 0, offset])
+    state = PairState(
         np.array(positions), np.array(momenta), np.full(2, seed.clock_momentum), phases
     )
+    return model, state, np.array(histories)

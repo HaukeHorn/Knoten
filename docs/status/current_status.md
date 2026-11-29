@@ -1021,6 +1021,14 @@ Writes liefern die beiden Reihenfolgen verschiedene
 Rotorenergien trotz gleicher Gesamtenergie. Keine
 stabile Paarbindung, keine Fernkraft oder native Trajektorie.
 
+Das [begrenzte Kopplungsfenster](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_hexagon_pair_window_2026-11-29.md)
+endet im festen Gauss-Vergleich beim fuenften Write an
+der Historientoleranz, nicht am Kopierfehler, der Rotorreserve
+oder der Trennung der Schnitte. Die Kontrolle erreicht zwoelf
+Writes. Separat verletzt die bisherige kanonische Schreibkarte
+mit positiven festen Massen den Galilei-Boost-Test. Eine
+Schwerpunktkorrektur wuerde die absolute Kopierregel aendern.
+
 Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) liefert
 eine exakte Center-Gleichung mit endlichem FIFO-Rand und nichtlinearem
 Rest samt Schranke. 14 kleine synthetische Tests bestehen; kein neuer

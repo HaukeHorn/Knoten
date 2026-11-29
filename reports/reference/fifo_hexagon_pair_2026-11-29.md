@@ -174,3 +174,8 @@ die Einzelenergien, die Rotorreserve und den
 Abstand der Schreibzeiten misst. Insbesondere
 darf es nicht unbemerkt in die offene
 Gleichzeitigkeitsregel laufen.
+
+Das [begrenzte Kopplungsfenster mit Geschwindigkeitstest](fifo_hexagon_pair_window_2026-11-29.md)
+prueft diesen Fall weiter: Die Historie ueberschreitet
+zuerst ihre Toleranz. Eine separate Rechnung identifiziert
+fehlende Galilei-Kovarianz am Write.

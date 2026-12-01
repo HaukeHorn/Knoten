@@ -43,7 +43,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    [Praeparationstest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_local_preparation_obstruction_2026-12-01.md)
    schliesst zudem starre relative Verschiebungen bei gleichem
    Schreibzeitplan aus. Ein Ein-Kopf-Kandidat muesste eine
-   mitreagierende Uebergangsdynamik zeigen.
+   mitreagierende Uebergangsdynamik zeigen. Bei festem positivem
+   Rauschen schliesst der [Persistenztest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_pair_persistence_2026-12-01.md)
+   auch mit beweglichen Regionen dauerhaft zwei getrennte Teilspuren
+   mit festem Mindestgewicht aus. Eine endliche Paarantwort bleibt
+   offen; kein weiterer Lauf ohne konkrete Lebensdauer-, Praeparations-
+   und Quervorhersage im selben Zeitfenster.
 
    Nur eine so begruendete Paarfrage kann danach einen vorab fixierten
    Zwei-Knoten-Test rechtfertigen: dieselbe Mikrodynamik, eine

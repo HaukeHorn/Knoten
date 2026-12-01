@@ -60,9 +60,10 @@ Auftraege oder Ausfuehrungsfreigaben.
    weder Paarwechselwirkung noch FIFO-Formation. Fuer eine PRE-Einreichung
    muss ein eigenstaendiger Beitrag gegen die nahe Literatur begruendet
    werden; die lineare Euler-Referenz ist nach Parameterzuordnung schon
-   bei Aging enthalten. Die vorhandene
-   [Entscheidungsvorlage](https://github.com/MemoryDynamics/Knoten/blob/bf7d69f833705a8da5986140f6439983d0d2c858/paper/paper_i/research/paper_i_decision_brief_2026-10-23.md)
-   ist fuer fachliche Sichtung zu nutzen. Keine weiteren Radiuslaeufe,
+   bei Aging enthalten. Zur fachlichen Sichtung steht zuerst der
+   [nichtlineare Diffusionsgrenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/transport_scope_2026-12-01.md)
+   vom leeren Start und bei wachsendem Horizont an. Kein
+   Einreichungsentscheid ohne Beweis- und Beitragspruefung. Keine weiteren Radiuslaeufe,
    solange sie die Neuheitsfrage nicht entscheiden.
 
 3. **Referenzarbeit begrenzen und nur entscheidende offene Gates oeffnen.**

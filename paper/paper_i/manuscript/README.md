@@ -1,6 +1,6 @@
 # Paper I: observable-matched linear relaxation
 
-Stand: 2026-10-25.
+Stand: 2026-12-01.
 
 ## Wissenschaftlicher Reifegrad
 
@@ -12,6 +12,14 @@ gezielte Pruefung fehlen noch. Die verbindliche Reihenfolge steht in den
 [Neuheitsaudit](../research/pre_reassessment_2026-10-19.md) trennt bekannte
 Resultate von der noch offenen nichtlinearen Arbeitshypothese. Die neuen
 Forschungsrechnungen aendern weder die eingefrorenen PDFs noch die alten Daten.
+
+Der [nichtlineare Diffusionsgrenzwert](../research/transport_scope_2026-12-01.md)
+ist der vorrangige Kandidat fuer die fachliche Sichtung: Bei festem positivem
+Rauschen und geometrischem Vergessen gilt er auch fuer den leeren Start der
+Implementierung und fuer beliebig langsam wachsende Speicherhorizonte. Das
+betrifft die volle Kraftregel, nicht nur den linearen Vergleich. Die
+Brownsche Grenzklasse ist in verwandten Modellen bekannt; offen bleiben
+die unabhaengige Beweispruefung und die Bewertung des konkreten Mehrwerts.
 
 Der neue [Gaussprojektions-Audit](../research/gaussian_projection_audit_2026-10-24.md)
 reproduziert den gesamten ersten Transportkorrekturterm mit etablierter
@@ -78,8 +86,8 @@ skalare Mittelung, nicht die gesamte Simulatorarithmetik. Die
 fasst den analytischen Beitragskern fuer eine fachliche Diskussion
 zusammen. Vor Zielsimulationen bleiben validierte lokale Fehler und
 Laggrenzen, eine vertretbare Kostenentscheidung, Fachreview und
-Neuheitsvergleich erforderlich. Der bisherige
-leere Speicherstart ist nicht abgedeckt. Die PDFs bleiben unveraendert.
+Neuheitsvergleich erforderlich. Das Fehlerbudget dieses Schaetzers deckt
+den leeren Speicherstart nicht ab. Die PDFs bleiben unveraendert.
 
 Paper I behandelt den kontrollierten stochastischen Relaxationsbefund.
 Die eigenstaendige FIFO-/Rotating-Wave-Arbeit behandelt nichtlineare

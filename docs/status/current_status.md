@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Stand: 2026-11-22 (raeumlich gemeinsames Rauschen bindet getrennte Knoten nicht stationaer; positiver 3D-Formkandidat weiter ungeprueft).
+Stand: 2026-12-01 (Einzelbefunde und offene Paarregel getrennt).
 
 Diese Seite berichtet nur den gegenwaertigen Befund. Die Arbeitsreihenfolge
 steht ausschliesslich in den [Projektprioritaeten](project_priorities.md); der
@@ -8,6 +8,14 @@ vollstaendige vorherige Stand liegt im
 [Repository-Archiv](https://github.com/MemoryDynamics/Knoten/blob/codex/p5-interaction-design/docs/archive/status/current_status_through_2026-09-02.md).
 
 ## Evidenz
+
+Am vorbereiteten L3-Kreis sagt P2 die registrierte schwache lokale
+Schleife-Schwerpunkt-Antwort voraus, bleibt aber formal wegen der
+urspruenglichen Tail-Slope-Grenze ein Fail. P2-R stuetzt die laengere
+Relaxation, ohne P2 umzuwerten. P3 zeigt Formation fuer eine
+endliche registrierte Startauswahl mit gesetzter Chiralitaet. Die
+[Gate-zu-Claim-Leiter](paper_claims.md#gate-zu-claim-leiter) grenzt diese
+Befunde ab; keiner davon bestimmt ein Mehrsystemgesetz oder eine Masse.
 
 Der [raeumliche Feldrauschvergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_pair_spatial_noise_2026-11-22.md)
 kontrolliert kurzreichweitig korrelierte, pro Schritt frische

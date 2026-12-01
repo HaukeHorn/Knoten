@@ -1,6 +1,7 @@
 # Entscheidung nach R0/B1
 
-Stand: 2026-10-21, Grundlage `f3f892f`. Entscheidungsvorlage, keine
+Stand: 2026-12-01; Vorlage vom 2026-10-21 mit Praezisierung zur Paarfrage.
+Entscheidungsvorlage, keine
 Modellfreigabe und keine neue Physikevidenz. Die aktive Arbeitsfolge steht
 in den [Projektprioritaeten](project_priorities.md).
 
@@ -35,6 +36,39 @@ richtige Korrelationsstruktur erklaeren. Eine hohe CHSH-Zahl allein
 genuegt nicht. Auch abweichende
 Annahmen zur Messwahl oder Zeitordnung waeren offen zu deklarieren, nicht
 als automatisch durch Memory geloest zu behandeln.
+
+## Warum der Einzelknoten die Paarregel nicht bestimmt
+
+Fuer zwei Kopien mit eigenen Historien und unabhaengigen Innovationen
+sind zum Beispiel die Punktupdates
+
+$$
+x_i'=x_i+\varepsilon\xi_i-
+\eta\nabla(\Phi_i+\gamma\Phi_j)(x_i),
+\qquad j\ne i
+$$
+
+mit danach unveraendertem FIFO-Write moeglich. Ohne zweites System
+entfaellt der Kreuzterm, fuer jede Wahl von $\gamma$. Bei $\gamma=0$
+liegt im Zweiersystem das Produkt der beiden Einzeluebergaenge vor;
+bei $\gamma\ne0$ gibt es fuer nichttriviale Kreuzgradienten eine andere
+bedingte Antwort. Beide Wahlen sind mit demselben Einzelkernel,
+derselben lokalen Einzelantwort und dem Austausch der Knotenlabels
+vereinbar. Auch ein fest gewaehltes $\gamma=1$ waere eine Annahme
+ueber gemeinsames Lesen, keine Folgerung aus weniger Parametern.
+
+Damit entscheiden weder der vorhandene P2/P2-R-Einzeltest noch
+die P3-Formation, ob und wie zwei separat vorbereitete Knoten
+wechselwirken. Das schliesst nicht aus, dass zwei identifizierbare
+Teilsysteme innerhalb eines umfassenderen, bereits definierten
+gemeinsamen Zustands entstehen. Dann ist zuerst diese Zuordnung zu
+zeigen; danach muss ihre Antwort ohne eingesetzten Kreuzterm aus
+der vollen Regel folgen. Eine explizit geteilte Historie darf
+stattdessen als klassische Erweiterung getestet werden, aber
+unter eigenem Claim. Bei [promenierenden Walking Droplets](https://doi.org/10.1103/PhysRevFluids.3.013604)
+ist die Superposition im gemeinsamen, angetriebenen Bad gerade
+die physikalische Grundlage der Paarantwort; sie folgt nicht aus
+einer isolierten Walker-Trajektorie.
 
 ## Zwei analytische Grenzen
 

@@ -14,54 +14,30 @@ Auftraege oder Ausfuehrungsfreigaben.
 ## Eine Liste
 
 1. **Die Bruecke vom Einzelknoten zu zwei Teilsystemen entscheiden.**
-   Schleife und Schwerpunkt wurden am selben vorbereiteten L3-Zustand
-   bereits gemeinsam geprueft: P2 sagt die registrierte schwache lokale
-   Antwort voraus, verfehlt aber formal die urspruengliche Tail-Slope-Grenze.
-   Die getrennte, nach P2 festgelegte P2-R-Pruefung stuetzt die laengere
-   Relaxation fuer denselben Kandidaten. Der P2-Fail bleibt bestehen.
-   P3 zeigt Formation aus einer endlichen registrierten Auswahl
-   nichtkreisfoermiger Starts, mit vorgegebener Chiralitaet. Das ist
-   keine generische Formation, kein stabiler 3D-Knoten und kein
-   physischer Kraft-, Impuls- oder Massenport. Die Einzelbefunde
-   werden nicht wiederholt, um die Paarfrage zu beantworten.
+   Die rohe FIFO-Spur in B meldet die Ankuenfte desselben
+   Schreibers, auch ohne Memory-Kraft. Das Gaussfeld ist kein
+   Ausweg: Ein exakter offener Feldausschnitt enthaelt globale
+   Spurdaten; endlich viele Feldableitungen am Messort schliessen
+   bei hinreichend grossem H nicht einmal den naechsten Schritt.
+   Siehe [Feldabschluss-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_field_local_closure_2026-12-01.md)
+   und [bisherige Einzel-, Praeparations- und Persistenzbefunde](https://github.com/MemoryDynamics/Knoten/blob/e0a93d300a830a103d3a9522d9e7c7f1de127441/docs/status/project_priorities.md#eine-liste).
 
-   Das erste offene Ergebnis ist eine in der Ausgangsregel begruendete
-   Zuordnung zweier Teilsysteme mit getrennt praeparierbaren
-   Observablen und einer konkreten Vorhersage, wie eine Aenderung bei A
-   die Antwort von B beeinflusst. Zwei unabhaengige Kopien sind das
-   Nullmodell. Lesen beide aus demselben Speicher, sind dessen Lese-,
-   Schreib- und Rueckwirkungsregeln herzuleiten oder als neue Annahmen
-   zu kennzeichnen. Die [Architekturentscheidung](architecture_decision.md)
-   trennt diese Faelle. Zuerst eine Zuordnung oder ein begrenztes
-   Hindernis angeben, nicht einen neuen Runner schreiben.
+   Kein weiterer Ziel- oder Parameterlauf fuer diese Readouts.
+   Der bestehende Pfad braucht einen anderen hergeleiteten Zustand
+   oder einen kontrollierten Skalengrenzwert. Der Erfolgstest
+   bleibt: A und B getrennt praeparieren, beide im Messfenster
+   wiedererkennen und vorhersagen, wie eine Variation in A die
+   Antwort bei gleicher B-Praeparation aendert, jenseits der
+   Ankunft des Schreibers. Zwei unabhaengige Kopien und Transport
+   ohne Memory-Kraft sind Kontrollen; Formtreue, Bilanz und
+   Abbruchkriterium sind vorab festzulegen.
 
-   Der [Ein-Schreiber-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_single_writer_subsystems_2026-12-01.md)
-   schliesst zwei gleichzeitige lokale Writes aus. Zeitlich
-   gestaffelte Erneuerung bleibt nur bei hinreichender Retention
-   offen. Zwei Dichtemaxima oder Antikorrelation allein erfuellen
-   dieses Teilsystemkriterium nicht. Der
-   [Praeparationstest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_local_preparation_obstruction_2026-12-01.md)
-   schliesst zudem starre relative Verschiebungen bei gleichem
-   Schreibzeitplan aus. Ein Ein-Kopf-Kandidat muesste eine
-   mitreagierende Uebergangsdynamik zeigen. Bei festem positivem
-   Rauschen schliesst der [Persistenztest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_pair_persistence_2026-12-01.md)
-   auch mit beweglichen Regionen dauerhaft zwei getrennte Teilspuren
-   mit festem Mindestgewicht aus. Eine endliche Paarantwort bleibt
-   offen; kein weiterer Lauf ohne konkrete Lebensdauer-, Praeparations-
-   und Quervorhersage im selben Zeitfenster. Der
-   [lokale Signaltest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_local_signal_2026-12-01.md)
-   zeigt eine A-auf-B-Antwort ueber die Ankunft des Schreibers, auch
-   ohne Memory-Kraft. Diesen Transport und einen bloss berechneten
-   globalen Kernelwert nicht als eigenstaendige B-Antwort werten.
-
-   Nur eine so begruendete Paarfrage kann danach einen vorab fixierten
-   Zwei-Knoten-Test rechtfertigen: dieselbe Mikrodynamik, eine
-   ausgeschaltete Querantwort als Kontrolle, Formtreue beider Knoten
-   und ein deklariertes Bilanz-/Abbruchkriterium. Direkte oder
-   retardierte Paarvergleiche mit eingesetztem Port duerfen dabei
-   Referenzen sein, nicht der Nachweis seiner Herkunft. Wasserstoff
-   bleibt der spaetere gemeinsame Zielbenchmark; QCD-/QFT-Vergleiche
-   bleiben von Memory-Emergenz getrennt.
+   Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
+   waere eine neue Annahme. Die offene
+   [Architekturentscheidung](architecture_decision.md) trennt diese
+   Moeglichkeit von der Herleitung. Eingesetzte Kopplungen und
+   QCD-/QFT-Vergleiche bleiben Referenzen; Wasserstoff bleibt der
+   gemeinsame spaetere Zielbenchmark.
 
 2. **Paper I unabhaengig abschliessen.**
    Die [technisch gepruefte Baseline](https://github.com/MemoryDynamics/Knoten/blob/bf7d69f833705a8da5986140f6439983d0d2c858/paper/paper_i/manuscript/README.md)

@@ -39,7 +39,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    schliesst zwei gleichzeitige lokale Writes aus. Zeitlich
    gestaffelte Erneuerung bleibt nur bei hinreichender Retention
    offen. Zwei Dichtemaxima oder Antikorrelation allein erfuellen
-   dieses Teilsystemkriterium nicht.
+   dieses Teilsystemkriterium nicht. Der
+   [Praeparationstest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_local_preparation_obstruction_2026-12-01.md)
+   schliesst zudem starre relative Verschiebungen bei gleichem
+   Schreibzeitplan aus. Ein Ein-Kopf-Kandidat muesste eine
+   mitreagierende Uebergangsdynamik zeigen.
 
    Nur eine so begruendete Paarfrage kann danach einen vorab fixierten
    Zwei-Knoten-Test rechtfertigen: dieselbe Mikrodynamik, eine

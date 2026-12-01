@@ -1,5 +1,7 @@
 # Was ein einzelner FIFO-Schreiber mit zwei Teilspuren leisten kann
 
+**Fortsetzung:** [Getrennte Ortspraeparation](fifo_local_preparation_obstruction_2026-12-01.md).
+
 Stand: 2026-12-01. Analytischer Test der unveraenderten
 [Einzelregel](../../docs/reference/operational_contract.md).
 Kein Ziellauf, keine geteilte Historie als neue Modellregel.

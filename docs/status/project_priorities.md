@@ -32,6 +32,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    ohne Memory-Kraft sind Kontrollen; Formtreue, Bilanz und
    Abbruchkriterium sind vorab festzulegen.
 
+   Der [abgeleitete Ein-Schreiber-Grenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_slow_memory_averaging_2026-12-01.md)
+   liefert bei langsamem Vergessen eine nichtlineare Spurgleichung
+   auf einer festen periodischen Vergleichsbox. Lineare Stoerungen
+   der Gleichverteilung laufen nicht als Wellen; Boxwachstum kann
+   die Mittelung schon ohne Kraft brechen. Kein Paar- oder Fernwirkungsnachweis.
+
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene
    [Architekturentscheidung](architecture_decision.md) trennt diese

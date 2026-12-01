@@ -47,6 +47,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    unterscheidet beim leeren Start bereits die ganzen Schrittfolgen,
    belaesst aber Kopf und Spur im selben Brownschen Grobgrenzwert.
    Ein positives Schrittsignal ist keine Paar- oder Transportmode.
+   Im [Grenzfall mit erhaltener Kraft](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_finite_feedback_collapse_2026-12-01.md)
+   kollabiert die rauschfreie untrunkierte Spur unterhalb einer
+   expliziten Repulsionsschranke; schwaches Rauschen gibt dort
+   eine quantitative Zwei-Spuren-Schranke. Oberhalb ist
+   Einzelbewegung moeglich, noch keine unabhaengige B-Antwort.
 
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene

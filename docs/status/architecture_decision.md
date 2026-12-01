@@ -70,6 +70,13 @@ ist die Superposition im gemeinsamen, angetriebenen Bad gerade
 die physikalische Grundlage der Paarantwort; sie folgt nicht aus
 einer isolierten Walker-Trajektorie.
 
+Fuer den unveraenderten Ein-Kopf-Zustand gibt es eine
+[direkte Gegenpruefung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_single_writer_subsystems_2026-12-01.md):
+Disjunkte lokale Teilspuren koennen nicht im selben
+Schritt beide erneuert werden. Zeitlich gestaffelte
+Erneuerung bleibt unter einer Reisezeit-/Vergessensgrenze
+moeglich, kann aber nicht aus zwei Dichtemaxima abgelesen werden.
+
 ## Zwei analytische Grenzen
 
 **Coarse-graining beseitigt eine lokale Schranke nicht.** Fuer lokale

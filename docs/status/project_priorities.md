@@ -35,6 +35,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    trennt diese Faelle. Zuerst eine Zuordnung oder ein begrenztes
    Hindernis angeben, nicht einen neuen Runner schreiben.
 
+   Der [Ein-Schreiber-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_single_writer_subsystems_2026-12-01.md)
+   schliesst zwei gleichzeitige lokale Writes aus. Zeitlich
+   gestaffelte Erneuerung bleibt nur bei hinreichender Retention
+   offen. Zwei Dichtemaxima oder Antikorrelation allein erfuellen
+   dieses Teilsystemkriterium nicht.
+
    Nur eine so begruendete Paarfrage kann danach einen vorab fixierten
    Zwei-Knoten-Test rechtfertigen: dieselbe Mikrodynamik, eine
    ausgeschaltete Querantwort als Kontrolle, Formtreue beider Knoten

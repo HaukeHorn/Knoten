@@ -37,6 +37,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    auf einer festen periodischen Vergleichsbox. Lineare Stoerungen
    der Gleichverteilung laufen nicht als Wellen; Boxwachstum kann
    die Mittelung schon ohne Kraft brechen. Kein Paar- oder Fernwirkungsnachweis.
+   Im [offenen Raum](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_open_space_slow_forgetting_2026-12-01.md)
+   fehlt dem eingefrorenen Kopf in 3D die stationaere Besuchsverteilung.
+   Auf der nativen Vergessensskala verschwindet die Rueckwirkung
+   vom leeren Start im Pfadgesetz; in 3D bleibt der skalierte Kopf
+   auch mit fester Anfangsspur ohne Trunkierung frei. Kein weiterer
+   Lauf in dieser Skalierung als Weg zur Paarbildung.
 
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene

@@ -43,6 +43,10 @@ Auftraege oder Ausfuehrungsfreigaben.
    vom leeren Start im Pfadgesetz; in 3D bleibt der skalierte Kopf
    auch mit fester Anfangsspur ohne Trunkierung frei. Kein weiterer
    Lauf in dieser Skalierung als Weg zur Paarbildung.
+   Die [erste messbare Gain-Skala](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_first_detectable_coupling_2026-12-01.md)
+   unterscheidet beim leeren Start bereits die ganzen Schrittfolgen,
+   belaesst aber Kopf und Spur im selben Brownschen Grobgrenzwert.
+   Ein positives Schrittsignal ist keine Paar- oder Transportmode.
 
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene

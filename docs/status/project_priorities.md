@@ -48,7 +48,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    auch mit beweglichen Regionen dauerhaft zwei getrennte Teilspuren
    mit festem Mindestgewicht aus. Eine endliche Paarantwort bleibt
    offen; kein weiterer Lauf ohne konkrete Lebensdauer-, Praeparations-
-   und Quervorhersage im selben Zeitfenster.
+   und Quervorhersage im selben Zeitfenster. Der
+   [lokale Signaltest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_local_signal_2026-12-01.md)
+   zeigt eine A-auf-B-Antwort ueber die Ankunft des Schreibers, auch
+   ohne Memory-Kraft. Diesen Transport und einen bloss berechneten
+   globalen Kernelwert nicht als eigenstaendige B-Antwort werten.
 
    Nur eine so begruendete Paarfrage kann danach einen vorab fixierten
    Zwei-Knoten-Test rechtfertigen: dieselbe Mikrodynamik, eine

@@ -1,8 +1,11 @@
 """Kinematic controls for interpreting one FIFO as two spatial memories."""
 
+from math import erf, sqrt
+
 import numpy as np
 import pytest
 
+from emergenz_knoten.kernels import double_gaussian_gradient
 from emergenz_knoten.rotating_wave_stability import (
     finite_memory_weights,
     native_fifo_step,
@@ -123,3 +126,75 @@ def test_native_two_site_cycle_is_not_an_independently_shiftable_family():
     )
     moved = history + [[0, 0], [0.03, 0]]
     assert not np.allclose(native_fifo_step(moved, **params), moved[::-1])
+
+
+def test_local_marks_wait_for_arrival_but_the_global_gradient_does_not():
+    weights = finite_memory_weights(alpha=0.1, horizon=5, memory_mass=1.0)
+    old = FiniteMemoryState([0], [[0], [2], [0], [2], [0]], weights)
+    left, right = _after_write(old, -0.1), _after_write(old, 0.1)
+
+    def local_records(state):
+        return [
+            (age, position)
+            for age, (position,) in enumerate(state.memory)
+            if 1.9 < position < 2.1
+        ]
+
+    assert local_records(left) == local_records(right) == [(2, 2), (4, 2)]
+
+    def field(state, source_weights=weights):
+        return double_gaussian_gradient(
+            np.array([2.0]),
+            state.memory,
+            source_weights,
+            sigma_rep=1.0,
+            sigma_att=1.0,
+            amplitude_rep=0.0,
+            amplitude_att=1.0,
+        )
+
+    just_fresh = weights * (np.arange(weights.size) == 0)
+    difference = field(left) - field(right)
+    assert abs(difference.item()) > 1e-3
+    np.testing.assert_allclose(difference, field(left, just_fresh) - field(right, just_fresh))
+
+    left, right = _after_write(left, 0.5), _after_write(right, 0.6)
+    assert local_records(left) == local_records(right) == [(3, 2)]
+    left, right = _after_write(left, 2.0), _after_write(right, 1.8)
+    assert local_records(left) == [(0, 2), (4, 2)]
+    assert local_records(right) == [(4, 2)]
+
+
+@pytest.mark.parametrize("eta", [0.0, 0.075])
+def test_arrival_transmits_an_initial_choice_even_without_memory_force(eta):
+    a_left = np.array([[-0.1, 0], [0.6, 0], [0, 0], [0.6, 0]])
+    a_right = a_left.copy()
+    a_right[0, 0] = 0.1
+    states = (a_left, a_right)
+    if eta:
+        means = [
+            native_fifo_step(
+                history,
+                alpha=0.005,
+                memory_mass=1.0,
+                eta=eta,
+                sigma_rep=1.0,
+                sigma_att=3.0,
+                amplitude_rep=1.0,
+                amplitude_att=3.5,
+            )[0]
+            for history in states
+        ]
+    else:
+        means = [history[0] for history in states]
+    np.testing.assert_array_equal(np.array(means)[:, 1], 0)
+    lo, hi, epsilon = 0.55, 0.65, 0.16
+    assert means[1][0] < lo
+    assert means[1][0] - means[0][0] >= (1 - 5 / 48) * 0.2
+
+    def arrival_probability(mean):
+        scale = sqrt(2) * epsilon
+        return (erf((hi - mean) / scale) - erf((lo - mean) / scale)) / 2
+
+    p_left, p_right = (arrival_probability(mean[0]) for mean in means)
+    assert 0 < p_left < p_right

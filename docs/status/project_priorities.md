@@ -21,6 +21,9 @@ Auftraege oder Ausfuehrungsfreigaben.
    bei hinreichend grossem H nicht einmal den naechsten Schritt.
    Siehe [Feldabschluss-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_field_local_closure_2026-12-01.md)
    und [bisherige Einzel-, Praeparations- und Persistenzbefunde](https://github.com/MemoryDynamics/Knoten/blob/e0a93d300a830a103d3a9522d9e7c7f1de127441/docs/status/project_priorities.md#eine-liste).
+   Auch das vollstaendige geglaettete B-Protokoll hat bei stabiler
+   Auswertung nur den Ankunftskanal und abfallende Gaussauslaeufer.
+   Ohne lokale Writes bleibt vor Ort allein die planbare Alterung.
 
    Kein weiterer Ziel- oder Parameterlauf fuer diese Readouts.
    Der bestehende Pfad braucht einen anderen hergeleiteten Zustand

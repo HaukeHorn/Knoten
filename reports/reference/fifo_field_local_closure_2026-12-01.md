@@ -134,3 +134,89 @@ Darstellung als Diffusion in einer
 Ein naechster Ansatz muss eine solche alternative Observable
 und ein Fehler- oder Falsifikationskriterium vorlegen.
 Ein zusaetzliches dynamisches Feld waere eine Richtungsentscheidung.
+
+## Was bei endlicher Messgenauigkeit in B ankommt
+
+Nachtrag 2026-12-03. Auch ein vollstaendiges, aber ungenaues Feldprotokoll
+im Empfaengergebiet hebt die Ein-Schreiber-Grenze nicht auf. Es gibt
+zwei messbare Beitraege: den Besuch des Kopfes und die Auslaeufer
+entfernter Eintraege. Ohne Besuch gibt es weder lokale Neubildung noch
+eine autonome Formdynamik der dort gespeicherten Punkte.
+
+Sei $B^{(r)}=\{y:\operatorname{dist}(y,B)<r\}$ ein Puffer um das feste
+Messgebiet $B$, mit $r>0$. Bezeichne $s$ die groesste Kernelbreite und
+$C_K=M_0\sum_\ell |a_\ell|$ fuer Gaussamplituden $a_\ell$. Die Spurmasse
+ist hoechstens $M_0$. Liegen die neuen Writes ausserhalb des Puffers,
+ist sein lokaler Zustand genau der gealterte Teil der alten Spur:
+
+$$
+\mathbf1_{B^{(r)}}\rho_n
+=q^n\sum_{0\le j<H-n} w_j\mathbf1_{B^{(r)}}(x_{-j})\delta_{x_{-j}} .
+$$
+
+Die Summe ist bei $n\ge H$ leer; fuer $H=\infty$ bleibt die Form
+unveraendert und nur das Gewicht sinkt. Einzelne Ortsmaxima koennen
+bei endlichem $H$ durch das vorab feststehende Ausscheiden alter
+Punkte ihre Reihenfolge wechseln. Das ist keine neue lokale Mode.
+
+Vergleiche zwei Arme, deren anfangs im Puffer liegende Punkte **samt
+Alter** uebereinstimmen. Bis zum ersten Pufferbesuch in einem der Arme
+hebt sich der lokale Anteil im Feldvergleich exakt auf. Jede noch
+verbleibende Quelle liegt von jedem Messpunkt mindestens $r$ entfernt.
+Mit $\Phi_n^\pm=(K*\rho_n^\pm)|_B$ folgt pfadweise
+
+$$
+\sup_{n\le N}\|\Phi_n^+-\Phi_n^-\|_{\infty,B}
+\le 2 C_K\exp[-r^2/(2s^2)]
+$$
+
+auf dem Ereignis ohne Pufferbesuch bis $N$. Das gilt fuer das ganze
+raeumliche und zeitliche Protokoll, nicht nur fuer einzelne Messpunkte.
+Feste endlich viele Feldableitungen haben dieselbe Eigenschaft mit
+einer Konstanten pro Ordnung und zum Beispiel $4s^2$ statt $2s^2$
+im Nenner des Exponenten: Die Ableitungspolynome werden von der
+Haelfte des Gaussabfalls dominiert.
+
+Sei jetzt $D$ der kleinste Anfangsabstand der beiden Koepfe zu $B$,
+$T=N\alpha$, $\varepsilon=\sigma\sqrt\alpha$ und die Drift pro Schritt
+hoechstens $V\alpha$. Fuer $D>r+VT$ ist die Wahrscheinlichkeit
+eines Pufferbesuchs in mindestens einem Arm unter gemeinsamen
+Innovationen hoechstens
+
+$$
+p_r=\min\!\left\{1,2d\exp\!\left[-\frac{(D-r-VT)^2}{2d\sigma^2T}\right]\right\}.
+$$
+
+Denn eine Ankunft in irgendeinem Arm erfordert denselben maximalen
+Rauschausschlag, siehe [Signaltest](fifo_local_signal_2026-12-01.md).
+Bei $\sigma=0$ ist $p_r=0$. Daher hat jede Auswertung $f$ des Protokolls
+mit $|f|\le1$ und Lipschitz-Konstante $L_f$ in der Supremumsnorm
+hoechstens die Antwort
+
+$$
+\big|\mathbb E f(\Phi^+)-\mathbb E f(\Phi^-)\big|
+\le 2 L_f C_K\exp[-r^2/(2s^2)]+2p_r .
+$$
+
+Das ist eine Aussage ohne Auswahl auf Nichtankunft. Mit
+$r=(D-VT)/2$ bleiben bei endlicher Feldbreite, festem Zeitfenster und
+gleichmaessig stabiler Auswertung beide Terme klein, wenn der Abstand
+waechst. Die Schranken sind uniform in $H$. Sie verbieten keine
+subtilere Messung mit wachsender Genauigkeit oder eine spaetere
+Ankunft. Sie gelten auch fuer eine fuer beide Arme vorgegebene
+Kernel-Zeitfolge, sofern Breite und Amplituden uniform beschraenkt
+sind. Ein vom entfernten Zustand abhaengiger Kernel waere dagegen
+ein zusaetzlicher Zugriff, nicht dieselbe Auswertung.
+
+**Konsequenz.** Das exakte offene Feldstueck kann sehr wohl die globale
+Quelle bestimmen; es tut dies nicht robust bezueglich Abstand. Schon
+zwei rauschfreie, konstante und getrennt platzierte Vollhistorien
+haben disjunkte Quellen mit unveraenderter positiver Masse, waehrend
+ihre B-Protokolle exponentiell nahe beisammenliegen, wenn beide weit
+vom Messgebiet entfernt sind. Fuer diese Arme kann eine feste
+absolute Messungenauigkeit irgendwann beide Protokolle erklaeren.
+Die allgemeine Konditionierung analytischer Fortsetzung untersucht
+[Trefethen](https://doi.org/10.1007/s10543-020-00802-7);
+die Schranke hier folgt direkt aus dem FIFO und dem Gaussprofil.
+Eine Fernantwort oberhalb beider Terme waere ein Unterscheidungstest
+fuer eine andere Dynamik, kein Effekt dieses Feldreadouts.

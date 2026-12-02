@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 
+from emergenz_knoten.core import update_history
 from emergenz_knoten.rotating_wave_stability import (
     finite_memory_weights,
     native_fifo_step,
@@ -63,3 +64,39 @@ def test_identical_local_field_jets_can_have_different_next_means(epsilon):
             assert actual == pytest.approx(predicted, rel=0, abs=1e-16)
 
     assert abs(next_values[0] - next_values[1]) > 1e-4
+
+
+def test_buffered_field_protocol_separates_passive_marks_and_gaussian_tails():
+    q, radius, horizon = 0.6, 2.0, 5
+    weights = finite_memory_weights(alpha=1 - q, horizon=horizon, memory_mass=1.0)
+    original = np.array([[3.0, 0.0], [1.0, 0.0], [3.0, 0.0], [4.0, 0.0], [0.0, 0.0]])
+    probes = np.array([[-0.5, 0.0], [0.0, 0.0], [0.5, 0.0]])
+
+    def distances(points):
+        return np.linalg.norm(probes[:, None, :] - points[None, :, :], axis=2)
+
+    def field(points, masses):
+        return -np.exp(-0.5 * distances(points) ** 2) @ masses
+
+    original_inside = distances(original).min(axis=0) < radius
+    first = original.copy()
+    second = original.copy()
+    second[~original_inside] *= -2
+
+    for step in range(horizon + 1):
+        keep = original_inside & (np.arange(horizon) + step < horizon)
+        passive = field(original[keep], q**step * weights[keep])
+        values = []
+        for history in (first, second):
+            inside = distances(history).min(axis=0) < radius
+            np.testing.assert_array_equal(history[inside], original[keep])
+            np.testing.assert_allclose(field(history[inside], weights[inside]), passive)
+            full = field(history, weights)
+            assert np.max(np.abs(full - passive)) <= np.exp(-0.5 * radius**2)
+            values.append(full)
+        assert np.any(values[0] != values[1])
+        assert np.max(np.abs(values[0] - values[1])) <= 2 * np.exp(-0.5 * radius**2)
+        update_history(first, np.array([3.5, 0.0]), horizon)
+        update_history(second, np.array([-4.0, 0.0]), horizon)
+
+    np.testing.assert_array_equal(passive, np.zeros(len(probes)))

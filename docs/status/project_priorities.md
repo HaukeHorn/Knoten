@@ -32,6 +32,13 @@ Auftraege oder Ausfuehrungsfreigaben.
    ohne Memory-Kraft sind Kontrollen; Formtreue, Bilanz und
    Abbruchkriterium sind vorab festzulegen.
 
+   Die [Reichweitenschranke bei Gaussrauschen](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_single_writer_pair_range_2026-12-03.md)
+   schliesst zwei beliebig weit getrennte, langlebige lokale Rohspuren
+   bei fester Vergessensrate und beschraenkter Drift auch in der
+   langsamen Skala aus. Ein groesserer Abstand ist fuer diesen
+   Schreibmechanismus kein Weg zu zwei unabhaengigen Traegern.
+   Nahe oder nichtlokale Kandidaten sind davon nicht entschieden.
+
    Der [abgeleitete Ein-Schreiber-Grenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_slow_memory_averaging_2026-12-01.md)
    liefert bei langsamem Vergessen eine nichtlineare Spurgleichung
    auf einer festen periodischen Vergleichsbox. Lineare Stoerungen

@@ -53,6 +53,14 @@ Auftraege oder Ausfuehrungsfreigaben.
    eine quantitative Zwei-Spuren-Schranke. Oberhalb ist
    Einzelbewegung moeglich, noch keine unabhaengige B-Antwort.
 
+   Der [Zwei-Maxima-Vergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_peak_response_2026-12-01.md)
+   ist eine positive grobe A-auf-B-Antwort: Auf dem festen Ring
+   verschiebt eine Variation nur in A das Maximum bei B.
+   Die beiden Maxima bilden aber ein ausgedehntes Muster
+   mit nur einer gemeinsamen stationaeren Phase. Naechster
+   entscheidender Test waere ein separat langlebiger Zustand
+   von B jenseits der gemittelten Ankunftsverteilung.
+
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene
    [Architekturentscheidung](architecture_decision.md) trennt diese

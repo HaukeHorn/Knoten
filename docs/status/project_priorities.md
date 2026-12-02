@@ -82,6 +82,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    fuer den nativen Prozess ohne Vorgabe der Boxwachstumsrate.
    Ein Transfer braucht eine begruendete andere Skalierung
    oder abgeleitete Traegerdynamik, keinen groesseren Ringlauf.
+   Der [freie 3D-Kreis](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_free_circle_continuum_2026-12-03.md)
+   ist ein konstruktiver Einzeltraeger im rauschfreien kontinuierlichen
+   Grenzfall: weder Ring noch Falle, lokaler Stabilitaetsbeweis
+   modulo Verschiebung und Drehung. Endlicher FIFO, Rauschen,
+   Formation und Paardynamik bleiben getrennte Tests.
 
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene

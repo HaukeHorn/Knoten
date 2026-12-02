@@ -61,7 +61,10 @@ Auftraege oder Ausfuehrungsfreigaben.
    [endliche Messaufloesung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_peak_detection_2026-12-02.md)
    fixiert die lokalen B-Signale, den transportgleichen Nullvergleich
    und die Rauschskala $\sqrt\alpha$ bei festem Ring und Messfenster.
-   Naechster
+   Der [relative Ast](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_relative_peak_bifurcation_2026-12-03.md)
+   zeigt eine stabile Form mit veraendertem Abstand bei einer zweiten
+   analytischen Ringwahl; der Abstand ist bei festen Parametern
+   weiterhin keine freie Paarkoordinate. Naechster
    entscheidender Test waere ein separat langlebiger Zustand
    von B jenseits der gemittelten Ankunftsverteilung.
 

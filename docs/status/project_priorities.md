@@ -64,7 +64,10 @@ Auftraege oder Ausfuehrungsfreigaben.
    Der [relative Ast](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_relative_peak_bifurcation_2026-12-03.md)
    zeigt eine stabile Form mit veraendertem Abstand bei einer zweiten
    analytischen Ringwahl; der Abstand ist bei festen Parametern
-   weiterhin keine freie Paarkoordinate. Naechster
+   weiterhin keine freie Paarkoordinate. Die
+   [Lebensdauerschranken](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_relative_peak_persistence_2026-12-03.md)
+   sichern metastabile relative Form im endlichen FIFO bei einem
+   festen stabilen Ringpunkt, nicht autonome Knoten. Naechster
    entscheidender Test waere ein separat langlebiger Zustand
    von B jenseits der gemittelten Ankunftsverteilung.
 

@@ -67,7 +67,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    weiterhin keine freie Paarkoordinate. Die
    [Lebensdauerschranken](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_relative_peak_persistence_2026-12-03.md)
    sichern metastabile relative Form im endlichen FIFO bei einem
-   festen stabilen Ringpunkt, nicht autonome Knoten. Naechster
+   festen stabilen Ringpunkt, nicht autonome Knoten. Die
+   [Erstbildung aus leerem FIFO](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_empty_ring_formation_2026-12-03.md)
+   liefert zwei geglaettete Maxima mit zufaelliger gemeinsamer Phase
+   auf logarithmischer Zeit. Der Eintritt in den langlebigen
+   verschobenen Ast ist damit noch nicht gezeigt. Naechster
    entscheidender Test waere ein separat langlebiger Zustand
    von B jenseits der gemittelten Ankunftsverteilung.
 

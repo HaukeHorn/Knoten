@@ -57,7 +57,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    ist eine positive grobe A-auf-B-Antwort: Auf dem festen Ring
    verschiebt eine Variation nur in A das Maximum bei B.
    Die beiden Maxima bilden aber ein ausgedehntes Muster
-   mit nur einer gemeinsamen stationaeren Phase. Naechster
+   mit nur einer gemeinsamen stationaeren Phase. Die
+   [endliche Messaufloesung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_peak_detection_2026-12-02.md)
+   fixiert die lokalen B-Signale, den transportgleichen Nullvergleich
+   und die Rauschskala $\sqrt\alpha$ bei festem Ring und Messfenster.
+   Naechster
    entscheidender Test waere ein separat langlebiger Zustand
    von B jenseits der gemittelten Ankunftsverteilung.
 

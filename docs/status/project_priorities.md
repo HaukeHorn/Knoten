@@ -72,9 +72,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    liefert zwei geglaettete Maxima mit zufaelliger gemeinsamer Phase
    auf logarithmischer Zeit; der [Satteluebergang](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_empty_to_relative_shape_2026-12-03.md)
    verbindet diesen Start fuer feste Ringparameter mit der
-   langlebigen verschobenen Form. Naechster
-   entscheidender Test waere ein separat langlebiger Zustand
-   von B jenseits der gemittelten Ankunftsverteilung.
+   langlebigen verschobenen Form. Der
+   [Zweikoordinaten-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_coordinate_ring_response_2026-12-03.md)
+   liefert in einem endlichen Fenster Rang zwei fuer getrennte
+   lokale Praeparation und Messung; der relative Kanal relaxiert.
+   Offen bleibt eine eigene Traegerdynamik jenseits der gemittelten
+   Ankunftsverteilung sowie der Transfer aus der Ringgeometrie.
 
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene

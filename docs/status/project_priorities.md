@@ -76,8 +76,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    [Zweikoordinaten-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_coordinate_ring_response_2026-12-03.md)
    liefert in einem endlichen Fenster Rang zwei fuer getrennte
    lokale Praeparation und Messung; der relative Kanal relaxiert.
-   Offen bleibt eine eigene Traegerdynamik jenseits der gemittelten
-   Ankunftsverteilung sowie der Transfer aus der Ringgeometrie.
+   Der [Grossbox-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_large_box_delocalization_2026-12-03.md)
+   schliesst in 3D bei fester Gesamtmasse, festem Kernel und
+   Rauschen lokale Regeneration mit Mindestgewicht aus, auch
+   fuer den nativen Prozess ohne Vorgabe der Boxwachstumsrate.
+   Ein Transfer braucht eine begruendete andere Skalierung
+   oder abgeleitete Traegerdynamik, keinen groesseren Ringlauf.
 
    Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
    waere eine neue Annahme. Die offene

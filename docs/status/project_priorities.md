@@ -70,8 +70,9 @@ Auftraege oder Ausfuehrungsfreigaben.
    festen stabilen Ringpunkt, nicht autonome Knoten. Die
    [Erstbildung aus leerem FIFO](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_empty_ring_formation_2026-12-03.md)
    liefert zwei geglaettete Maxima mit zufaelliger gemeinsamer Phase
-   auf logarithmischer Zeit. Der Eintritt in den langlebigen
-   verschobenen Ast ist damit noch nicht gezeigt. Naechster
+   auf logarithmischer Zeit; der [Satteluebergang](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_empty_to_relative_shape_2026-12-03.md)
+   verbindet diesen Start fuer feste Ringparameter mit der
+   langlebigen verschobenen Form. Naechster
    entscheidender Test waere ein separat langlebiger Zustand
    von B jenseits der gemittelten Ankunftsverteilung.
 

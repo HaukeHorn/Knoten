@@ -42,6 +42,13 @@ Auftraege oder Ausfuehrungsfreigaben.
    Schreibmechanismus kein Weg zu zwei unabhaengigen Traegern.
    Nahe oder nichtlokale Kandidaten sind davon nicht entschieden.
 
+   Der [alternierende H=2-Nahgrenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_alternating_pair_limit_2026-12-03.md)
+   liefert zwei getrennt praeparierbare Ortskoordinaten mit
+   reziproker Drift gegen einen transportgleichen Nullvergleich.
+   Die effektiven Orte sind keine autonom erneuerten Traeger:
+   Ihre Trennung schrumpft physisch und beide haengen von
+   abwechselnden Writes desselben Kopfes ab.
+
    Der [abgeleitete Ein-Schreiber-Grenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_slow_memory_averaging_2026-12-01.md)
    liefert bei langsamem Vergessen eine nichtlineare Spurgleichung
    auf einer festen periodischen Vergleichsbox. Lineare Stoerungen

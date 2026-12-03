@@ -126,3 +126,117 @@ einen anderen Abschluss voraus. Hier folgen die lineare
 Impulsantwort und der diskrete Rauschfaktor aus dem gemittelten
 Ein-Schreiber-Prozess. Keines der beiden Resultate leitet eine
 dauerhafte Quelle oder eine universelle Kopplung an Materie her.
+
+## Gegenprobe: kein stationaeres Newton-Profil
+
+Nachtrag 2026-12-03. Im selben kritisch skalierten Modell muss ein
+stationaerer Mittelungspunkt $\pi_\mu=\mu$ erfuellen: Der eingefrorene
+Kopfschritt muss die gelesene Dichte selbst erhalten. Das ist eine
+exakte Gleichung, kein angenommener lokaler Diffusionsabschluss.
+
+Setze $J=-K/\kappa$, also $\int J=1$, und $S_b=G_b*$ mit
+$G_b(x)=(4\pi b)^{-3/2}e^{-|x|^2/(4b)}$. In der relativen Dichte
+$1+u$ lautet der kritische Drift $v=b\nabla(J*u)$. Erlaubt ist eine
+signierte Gaussmischung $J$. Ein beschraenkter Grossboxgrenzwert
+stationaerer relativer Dichten muss fuer jeden glatten kompakten
+Test $f$ die Bilanz
+
+$$
+\int_{\mathbb R^3}(1+u(x))[S_b f(x+v(x))-f(x)]\,dx=0
+$$
+
+erfuellen. Dazu genuegt lokale schwach-* Konvergenz bei uniform
+beschraenkten relativen Dichten: Die gefalteten Driften konvergieren
+auf Kompakta, und die uniforme Driftschranke und die Gaussstufe
+unterdruecken die Beitraege fern vom kompakten Testtraeger.
+Hier entsteht kein stationaeres Wahrscheinlichkeitsmass im offenen
+Raum: $1+u$ bezeichnet eine Dichte relativ zum uniformen Hintergrund.
+
+**Ausschluss.** Kein beschraenktes stationaeres $u$ kann bei kritischer
+Kopplung den fuehrenden Schwanz
+$u(r\vartheta)=r^{-p}F(\vartheta)+o(r^{-p})$ mit $0<p<2$
+und stetigem $F\not\equiv0$ tragen. Die Asymptotik gelte gleichmaessig
+in der Richtung. Insbesondere braucht das ausgeschlossene
+$1/r$-Profil keine Kugelsymmetrie und kein festes Vorzeichen.
+
+Waehle $f_R(x)=\chi(|x|/R)$ mit glattem, monoton fallendem
+$\chi$, das bis Radius eins gleich eins und ab Radius zwei null
+ist. Sei $\psi_R=S_b f_R$. Die Ableitungen von $\psi_R$ sind
+bis auf Gauss-Tails auf eine verbreiterte Schale konzentriert.
+Auf dieser Schale ist $u=O(R^{-p})$ und $v=o(R^{-p})$:
+$\nabla J$ hat Integral null und die skalierte Dichte aendert
+sich bei festem Ortsversatz gleichmaessig um $o(1)$.
+Taylorentwicklung nur der Testfunktion liefert, wie in der
+[frueheren Schalenrechnung](critical_fifo_stationary_tail_2026-11-21.md),
+
+$$
+I_R=\int u(S_b-I-b J*\Delta S_b)f_R
+   +b\int u\,\nabla(J*u)\cdot\nabla\psi_R
+   +o(R^{1-2p}) .
+$$
+
+Die Fehlerordnung folgt aus $\|D^2\psi_R\|_\infty=O(R^{-2})$,
+dem Volumen $O(R^3)$ und $|v|^2=o(R^{-2p})$ auf der Schale.
+Im linearen Integral heben sich die Terme proportional zu $\Delta$
+auf, weil $J$ gerade ist und Integral eins hat. Der Rest ist
+$O(R^{-1-p})$, vier Ableitungen des Tests mal Schalenvolumen und
+Dichte. Fuer $p<2$ ist das kleiner als die quadratische Ordnung.
+
+Fuer den quadratischen Anteil liefert die Ungeradheit von $\nabla J$
+die Symmetrisierung
+
+$$
+\int u\,\nabla(J*u)\cdot\nabla\psi_R
+=\tfrac12\iint u(x)u(x-h)\nabla J(h)\cdot
+[\nabla\psi_R(x)-\nabla\psi_R(x-h)]\,dx\,dh .
+$$
+
+Bei $x=Ry$ und festem $h$ konvergiert die mit $R^2$ multiplizierte
+Gradientendifferenz gegen $D^2f_1(y)h$. Fuer $|h|\le R/4$ dominieren
+die uniformen Schalenschranken und die Gaussmomente; groessere
+$h$ sind exponentiell klein. Wegen
+$\int h_j\partial_i J(h)\,dh=-\delta_{ij}$ folgt
+
+$$
+\lim_{R\to\infty}R^{2p-1}I_R
+=-\frac b2\int |y|^{-2p}F(y/|y|)^2\Delta f_1(y)\,dy
+=-bp\left(\int_{S^2}F^2\,d\vartheta\right)
+     \int_1^2 r^{1-2p}\chi'(r)\,dr>0 .
+$$
+
+Die letzte Gleichheit ist radiale partielle Integration. Der
+Plateautest misst den Nettofluss durch die Schale. Darum erfasst
+er auch $p=1/2$, wo das isotrope Quadrat $1/r$ auf einer blossen
+Testschale harmonisch waere. Eine zusaetzliche beschraenkte,
+schnell abfallende Drift im Kern koennte den Fluss nicht
+kompensieren: Dort ist der Test konstant bis auf Gauss-Tails.
+Materieeinspeisung ist nicht Teil dieser Bilanz.
+
+**Auch der Potentialtest.** Angenommen, nur das Potential
+$P=-bJ*u$ selbst habe den fuehrenden Schwanz $C/r$, $C\ne0$,
+waehrend von der Dichte lediglich $u=O(1/r)$ bekannt sei.
+Fuer eine beliebige Folge $|x_j|=r_j\to\infty$ sind die
+um $x_j$ verschobenen, mit $r_j$ multiplizierten Dichten nach
+Trunkierung bei Abstand $r_j/2$ uniform beschraenkt.
+Die geglaetteten Profile $r_j J*u(x_j+\cdot)$ konvergieren lokal
+zu $-C/b$. Ihre zweiten Ableitungen sind lokal beschraenkt, also
+verschwindet ihr Gradient im Grenzwert. Insbesondere ist
+$v=o(1/r)$. Die exakte stationaere Gaussdichte nach dem
+verschobenen Pushforward liefert daraufhin
+$u-S_bu=o(1/r)$: Im Ball halben Radius ist die Verschiebung
+gleichmaessig $o(1/r)$, ausserhalb kostet der Gausskern einen
+exponentiellen Faktor. Jede lokale schwach-* Teilgrenze der
+skalierten Dichten ist daher unter $S_b$ fest. Eine solche
+beschraenkte Funktion ist konstant, denn wiederholte
+Waermeglaettung liefert eine Gradientenschranke $O(n^{-1/2})$.
+Die Faltung mit $J$ bestimmt die Konstante als $-C/b$.
+Da die Zentren beliebig waren, gilt $u=-C/(br)+o(1/r)$,
+im Widerspruch zur Flussbilanz. Eine eventuelle Nullstelle
+der Gaussmischung im Fourierargument braucht nicht invertiert zu werden.
+
+Die Pruefung ist damit staerker als der isotrope Vergleich mit
+rein attraktivem Kernel, aber kein Ausschluss lokalisierter
+Kerne ohne Newton-Schwanz oder zeitabhaengiger Quellen. Die
+kontinuierliche Aggregations-Diffusions-Theorie von
+[Carrillo et al.](https://arxiv.org/abs/1603.07767) betrifft
+eine andere Dynamik und liefert diesen diskreten Flusstest nicht.

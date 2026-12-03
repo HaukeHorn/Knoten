@@ -4,7 +4,7 @@ from math import pi, sqrt
 
 import numpy as np
 import pytest
-from scipy.special import roots_hermite, roots_legendre
+from scipy.special import betainc, roots_hermite, roots_legendre
 
 
 D0, WIDTH = 0.5, 0.6
@@ -24,8 +24,8 @@ def _radial_heat(test, r, time):
     return (shifted * test(abs(shifted))) @ _GAUSSIAN_WEIGHTS / r
 
 
-def _drift(r, power, amplitude):
-    shifted = r[:, None] + 2 * sqrt(WIDTH) * _HERMITE
+def _drift(r, power, amplitude, width=WIDTH):
+    shifted = r[:, None] + 2 * sqrt(width) * _HERMITE
     values = amplitude * (4 + shifted**2) ** (-power / 2)
     # Differentiate the radial heat integral, not the tail limit for the drift.
     numerator_prime = values * (1 - power * shifted**2 / (4 + shifted**2))
@@ -34,17 +34,17 @@ def _drift(r, power, amplitude):
     )
 
 
-def _weak_residual(scale, power, amplitude):
+def _weak_residual(scale, power, amplitude, *, probe=_probe, drift=_drift):
     # Test the full bounded push and Gaussian kick, not a gradient expansion.
     length = 2.5 * scale
     r = scale / 2 + length * (_LEGENDRE + 1) / 2
     density_delta = amplitude * (4 + r**2) ** (-power / 2)
 
     def test(radius):
-        return _probe(radius / scale)
+        return probe(radius / scale)
 
     smoothed = _radial_heat(test, r, D0)
-    pushed = _radial_heat(test, r + _drift(r, power, amplitude), D0)
+    pushed = _radial_heat(test, r + drift(r, power, amplitude), D0)
     difference = density_delta * (smoothed - test(r)) + (1 + density_delta) * (
         pushed - smoothed
     )
@@ -77,3 +77,17 @@ def test_inverse_square_balance_is_asymptotic_not_an_exact_prepared_equilibrium(
         scale**3 * _weak_residual(scale, 2, amplitude) for scale in (12, 24, 48)
     ]
     assert abs(normalized[0]) > abs(normalized[1]) > abs(normalized[2]) > 1e-4
+
+
+def test_plateau_detects_flux_even_when_squared_tail_is_harmonic_on_the_shell():
+    def plateau(r):
+        return 1 - betainc(7, 7, np.clip(r - 1, 0, 1))
+
+    def mixed_drift(r, power, amplitude):
+        return 1.25 * _drift(r, power, amplitude) - 0.25 * _drift(
+            r, power, amplitude, width=WIDTH / 4
+        )
+
+    amplitude = 0.8
+    residual = _weak_residual(64, 0.5, amplitude, probe=plateau, drift=mixed_drift)
+    assert residual == pytest.approx(2 * pi * D0 * amplitude**2, rel=0.015)

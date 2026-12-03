@@ -80,6 +80,9 @@ aber nur im Zeitintegral eines linearen Impulses bei kritisch mit
 dem Volumen skalierter Kopplung. Die Zeitantwort ist diffusiv;
 eine dauerhafte Quelle oder ein nativer Grossraumgrenzwert folgen
 daraus nicht.
+Die dortige exakte stationaere Flussbilanz schliesst ausserdem
+einen $1/r$-Dichteschwanz auch ohne Kugelsymmetrie aus, und bei
+$u=O(1/r)$ auch den entsprechenden Potentialschwanz.
 Die [Fluktuationsgrenze](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/critical_fifo_fluctuations_2026-11-21.md)
 quantifiziert, warum diese kritische Analogie nicht ohne gleichmaessige
 nichtlineare Kontrolle auf grosse 3D-Systeme uebertragen werden kann.

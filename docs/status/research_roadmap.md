@@ -74,6 +74,12 @@ Rueckkopplung kurzreichweitiger Gaussquellen. Dieselbe Mode zeigt
 quartische Relaxation statt relativistischer Ausbreitung; H=1
 reproduziert die statische Antwort. Der Dichteabschluss, die
 Kritikalitaet und 3D sind vorausgesetzt. R2 und R3 bleiben offen.
+Beim [gemittelten Ein-Schreiber-FIFO](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_single_writer_critical_impulse_2026-12-03.md)
+entsteht ein $1/r$-Term auch ohne angenommenen Vielkopf-Abschluss,
+aber nur im Zeitintegral eines linearen Impulses bei kritisch mit
+dem Volumen skalierter Kopplung. Die Zeitantwort ist diffusiv;
+eine dauerhafte Quelle oder ein nativer Grossraumgrenzwert folgen
+daraus nicht.
 Die [Fluktuationsgrenze](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/critical_fifo_fluctuations_2026-11-21.md)
 quantifiziert, warum diese kritische Analogie nicht ohne gleichmaessige
 nichtlineare Kontrolle auf grosse 3D-Systeme uebertragen werden kann.

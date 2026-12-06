@@ -109,3 +109,8 @@ Pulses keine statische $1/d$-Wechselwirkung. Fuer den vollen
 Paartest fehlen eine zugleich getrennte und bis zur Ankunft
 kontrollierte Zweikern-Praeparation sowie ein Signal in einer
 Koordinate des bleibenden B-Kerns nach Abzug der direkten Welle.
+
+Die [lineare Phasenspur](shared_memory_receiver_phase_record_2026-12-06.md)
+zeigt am isolierten Empfaenger ein nichtverschwindendes lokales
+Zeitmittel bei abgeglichenen Anfangsimpulsen. Sie setzt noch keinen
+zweiten dynamischen Traeger in A voraus.

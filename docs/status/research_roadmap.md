@@ -100,6 +100,11 @@ Der [Zwei-Bahnqubit-Vergleich](https://github.com/MemoryDynamics/Knoten/blob/cod
 fixiert zusaetzlich die gemischte Phase und den Kontrast fuer
 eine Verschraenkungspruefung aus derselben Kopplung. Das
 quantisierte skalare Feld ist Referenz, nicht aus FIFO gewonnen.
+Der [Verzoegerungs- und Kontrasttest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_gaussian_entanglement_threshold_2026-12-06.md)
+zeigt im gesetzten quantisierten Einflussmodell, wann eine
+geometrische Memory-Antwort bei minimalem weissem Phasenrauschen
+verschraenken kann. Ein einzelner Lag reicht nicht; der positive
+Mehrlagfall ist kein passives Medium ohne weitere Freiheitsgrade.
 
 | Stufe | Frage und gefordertes Ergebnis | Status / Entscheidungspunkt |
 | --- | --- | --- |

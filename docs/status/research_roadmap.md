@@ -162,6 +162,11 @@ Zustandsverteilung bleibt der erweiterte klassische Zustand beschraenkt.
 Eine alternative Architektur muss ihre abweichenden Annahmen und
 beobachtbare Signallokalitaet erklaeren. Das ist ein Pruefauftrag, kein
 pauschaler Unmoeglichkeitssatz fuer alle denkbaren Erweiterungen.
+Der [FIFO-Bell-Test mit Transportbudget](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_bell_transport_budget_2026-12-06.md)
+quantifiziert die Abweichung von dieser Schranke bei seltenen
+Besuchen und endlicher Gauss-Messgenauigkeit. Mit festem
+Zeitfenster und wachsendem Abstand reicht der Vertrag nicht fuer
+den Singulett-Score; eine native Quanten-Messregel folgt nicht.
 
 Fuer jeden konkretisierten Uebergang werden fuenf Punkte ergaenzt:
 Inputannahmen, benoetigte Aussage, kleinster entscheidender Test oder Beweis,

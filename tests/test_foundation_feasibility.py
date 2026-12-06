@@ -1,5 +1,6 @@
 """Synthetic checks for the R0 assumptions audit, not new physics evidence."""
 
+from fractions import Fraction
 from itertools import product
 
 import numpy as np
@@ -152,3 +153,38 @@ def test_non_signalling_alone_does_not_identify_quantum_correlations():
         reconstructed = np.sum(probabilities * products, axis=(2, 3))
         scores.append(float(np.sum(signs * reconstructed)))
     np.testing.assert_allclose(scores, [2.0 * np.sqrt(2.0), 4.0])
+
+
+@pytest.mark.parametrize("arrivals", list(product((False, True), repeat=2)))
+def test_visit_contingent_binary_tables_have_the_claimed_sharp_chsh_cap(arrivals):
+    settings = list(product(range(2), repeat=2))
+    best = 0
+    for left in product((-1, 1), repeat=2):
+        for right_default in product((-1, 1), repeat=2):
+            for right_with_visit in product((-1, 1), repeat=4):
+                score = sum(
+                    (-1) ** (a * b) * left[a]
+                    * (right_with_visit[2 * a + b] if arrivals[a] else right_default[b])
+                    for a, b in settings
+                )
+                best = max(best, abs(score))
+    assert best == 2 + 2 * any(arrivals)
+    assert best <= 2 + 4 * Fraction(sum(arrivals), 2)
+
+
+def test_a_hidden_one_direction_visit_can_saturate_the_observed_transport_budget():
+    available = Fraction(2, 5)
+    visits, chsh = Fraction(0), Fraction(0)
+    for a, b in product(range(2), repeat=2):
+        joint = [[Fraction(0) for _ in range(2)] for _ in range(2)]
+        for enabled, c in product(range(2), repeat=2):
+            probability = (available if enabled else 1 - available) / 2
+            visited = enabled and a
+            joint[c][c ^ (visited * b)] += probability
+            visits += probability * visited / 4
+        assert all(sum(row) == Fraction(1, 2) for row in joint)
+        assert all(sum(col) == Fraction(1, 2) for col in zip(*joint))
+        chsh += sum((-1) ** (a * b + i + j) * joint[i][j]
+                    for i, j in product(range(2), repeat=2))
+    assert visits == available / 2
+    assert chsh == 2 + 2 * available == 2 + 4 * visits

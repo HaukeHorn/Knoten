@@ -121,6 +121,11 @@ bleibt bei vorzeichenwechselnden Kreuzbloecken und
 endlichem FIFO bei festen Parametern bestehen. Der
 positive ungekappte Wellengrenzfall benoetigt eine
 singulaere Abstimmung von Einzeldrift, Kopplung und Zeit.
+Eine [frei gewaehlte Laufrichtung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_moving_direction_modes_2026-12-06.md)
+liefert ohne kritischen Stillstand eine langsame Mode. Im
+mitbewegten Gittervergleich waechst die daraus folgende
+Transversalwelle beim verzoegerten harmonischen Positionsread,
+statt einen stabilen Ausbreitungskanal zu bilden.
 
 | Stufe | Frage und gefordertes Ergebnis | Status / Entscheidungspunkt |
 | --- | --- | --- |

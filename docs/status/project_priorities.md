@@ -55,6 +55,10 @@ Auftraege oder Ausfuehrungsfreigaben.
    aber mit wachsender Formstoerung. Getrennte interne Ebenen
    mit positiver Kreuzkraft koennen ihre lokale Form nicht
    durch denselben Mechanismus periodisch erneuern.
+   Der [native Achsendrehungstest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_native_coaxial_branch_obstruction_2026-12-06.md)
+   schliesst zwei langsam aus der Zweipunktbahn aufdrehende,
+   gleich grosse koaxiale Kreise aus: Tangentiale und radiale
+   Altersmomente verlangen unvereinbare Werte.
    Der [geteilte Readout als Vergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_shared_read_circle_pair_2026-12-06.md)
    koppelt zwei stabile Einzelkreise und liefert axiale
    Rueckstellung, aber relative Phaseninstabilitaet. Die

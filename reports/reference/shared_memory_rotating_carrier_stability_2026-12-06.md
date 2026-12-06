@@ -130,3 +130,8 @@ Ladung waehrend des Austauschs messbar bleiben. Die vorhandene
 Ladung ist global erhalten; eine Einzelstruktur kann dennoch Ladung
 an Wellen abgeben. Kein Paar, keine Emergenz aus FIFO und keine
 gravitative oder quantenmechanische Kopplung sind hiermit gezeigt.
+
+Der [Kurzzeit-Paarvergleich](shared_memory_rotating_pair_flux_2026-12-06.md)
+leitet Ladungs- und Impulsfluesse fuer ueberlappende Anfangsprofile
+her. Die streng getrennte Praeparation bei vollstaendig unveraendertem
+B bleibt offen.

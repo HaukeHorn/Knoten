@@ -109,6 +109,11 @@ Die [passive Gegenprobe](https://github.com/MemoryDynamics/Knoten/blob/codex/pap
 ergaenzt eine notwendige Eigenantwort und daraus festgelegtes
 thermisches Rauschen. Die diskrete Kreuzverzoegerung hat
 einen Preis im Kontrast, ist aber keine raeumliche Signallaufzeit.
+Die [lokal relaxierende Welle](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/drude_scalar_force_entanglement_2026-12-06.md)
+liefert als gesetzte 3D-Referenz einen echten Kausalrand,
+statische Kraft und den Quantenzweigkontrast aus derselben
+Antwort. Der zusaetzliche raeumliche Wellenteil und das
+quantisierte Bad sind weiterhin keine FIFO-Ableitung.
 
 | Stufe | Frage und gefordertes Ergebnis | Status / Entscheidungspunkt |
 | --- | --- | --- |

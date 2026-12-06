@@ -12,6 +12,8 @@ correction survives: the position limit is the integral of a noisy
 velocity with cubic damping. At each *fixed* finite width, the separate
 [long-time theorem](transport_scope_2026-12-01.md) gives ordinary
 diffusion instead. These limits are not interchangeable.
+Below, a [finite-window bound](#a-finite-critical-window-at-fixed-width)
+also controls the critical linear approximation at a given width.
 
 ## Scaling and exact reduction
 
@@ -112,6 +114,71 @@ convergence. The first relation also shows that $v_{\lfloor Nt\rfloor+1}/\sqrt N
 has the same limit as the slow state. Summing it gives the position
 integral; the scaled sums of the innovations, the saturation and the
 omitted tails vanish on the $N^{3/2}$ position scale.
+
+## A finite critical window at fixed width
+
+Let $x^{\rm lin}$ denote the untruncated, flat-prehistory, critical
+linear path with exactly the same innovations as $x$. For every
+fixed or varying width $R>0$ (constant within the run) and horizon
+$H$, put $T_H=\sum_{j\ge H}j w_j=q^H(H+q/\alpha)$, with $T_\infty=0$.
+Then, uniformly in $R,H,\varepsilon$ and integer $N\ge1$,
+
+$$
+\frac{\|\max_{0\le k\le N}|x_k-x_k^{\rm lin}|\|_{L^2}}
+     {\varepsilon N^{3/2}}
+\le C(q,d)\left[(\varepsilon N/R)^2+NT_H+N^{-1/2}\right].
+$$
+
+The three terms come from saturation, cutoff, and empty initialization,
+respectively. This controls an actual finite run under the coupled law,
+not only convergence under a joint limit.
+
+**Moment bound.** The conditional drift is a nonnegative weighted sum
+of earlier $v_{n+1-l}$. The coefficient of lag $l\ge1$ is at most
+$\lambda\sum_{j\ge l}w_j=\alpha q^{l-1}$, and these upper bounds sum
+to one. The native start and finite cutoff only drop terms. Jensen's
+inequality (assign the unused weight to zero) and independence of the
+next Gaussian innovation give, for every integer $p\ge1$,
+
+$$
+E|v_n|^{2p}\le (\varepsilon^2 n)^p E|G|^{2p},\qquad
+G\sim\mathcal N(0,I_d).
+$$
+
+Indeed, for a fixed drift $b$ the conditional $2p$-th moment after
+adding noise is a polynomial in $|b|^2$ with nonnegative coefficients.
+Induct in time on the moments up to order $2p$. By Jensen and the lag
+bounds the $2k$-th drift moment at step $n$ is at most
+$(\varepsilon^2 n)^k E|G|^{2k}$. In the conditional polynomial those
+upper moments are precisely those of $\varepsilon\sqrt n G$; adding
+independent noise to it gives the claimed bound at step $n+1$.
+
+For $M_3=E|G|^6=d(d+2)(d+4)$ and $\mu_3=\sum j^3w_j$, this yields
+$\|E_n\|_2\le\lambda\mu_3\sqrt{M_3}\,\varepsilon^3 n^{3/2}/(2R^2)$.
+The empty-start omission has norm at most
+$\lambda\varepsilon\sqrt{d}\,q^n n^{3/2}$, and the cutoff omission at
+most $\lambda\varepsilon\sqrt{dn}\,T_H$. These follow from Minkowski
+on the age displacements and $1-e^{-u}\le u$. Subtract the exact
+linear recursions, then sum the velocity difference:
+
+$$
+x_k-x_k^{\rm lin}=-\sum_{n=0}^{k-1}[1+\alpha(k-1-n)](E_n+L_n).
+$$
+
+Taking the largest $k\le N$ and summing the norm bounds proves the
+estimate. For example, the constant can be taken as
+$(1+\alpha)\lambda[\mu_3\sqrt{M_3}/2+\sqrt d(1+\sum_{n\ge0}q^n n^{3/2})]$.
+
+**Consequence.** The normalized root-mean-square endpoint differs by
+at most the same bound from the explicit critical value
+$[d N^{-3}\sum_{j=0}^{N-1}(1+\alpha j)^2]^{1/2}$, which tends to
+$\alpha\sqrt{d/3}$. Thus the $N^3$ mean-square growth is a controlled
+finite-window approximation when $N$ is large but $\varepsilon N/R$
+and $NT_H$ are small. The bound does not give an upper time for the
+onset of diffusion and does not apply to a mixed-sign two-Gaussian
+force. The moment bound also gives uniform integrability of the
+squared rescaled endpoint in the joint critical limit; the convergence
+of its second moment does not have to be assumed.
 
 ## Scope for Paper I
 

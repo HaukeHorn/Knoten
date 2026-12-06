@@ -48,6 +48,11 @@ Weil $x_n/R_N$ exakt der Prozess mit Einheitsbreite und Rauschamplitude
 $\varepsilon/R_N$ ist, entspricht die zweite Skalierung einem
 kritischen Schwachrauschgrenzwert. Es wird kein Zeitpunkt angegeben,
 ab dem eine einzelne Bahn bei fester Breite diffusiv aussieht.
+Die [endliche Fehlerschranke](critical_saturation_crossover_2026-12-06.md#a-finite-critical-window-at-fixed-width)
+kontrolliert aber davor die RMS-Abweichung vom kritischen linearen
+Pfad. Auf der kritischen Skala tragen die drei Fehler die Faktoren
+$(\varepsilon N/R)^2$, $N\sum_{j\ge H}j w_j$ und $N^{-1/2}$ fuer
+Kraftsaettigung, Trunkierung und leeren Start.
 
 ## Abgrenzung zu unmittelbaren Vorarbeiten
 
@@ -82,10 +87,11 @@ ab dem eine einzelne Bahn bei fester Breite diffusiv aussieht.
    gleichmaessiger Diffusionsaussage und expliziter kritischer Reduktion
    ueber die bekannte Normalform hinaus genug, oder ist sie eine
    nuetzliche, aber routinemaessige Spezialisierung?
-3. **Welche Luecke entscheidet?** Muss ein Beitrag den Transport bei
-   *fester, grosser* Breite quantitativ mit der Zwischenskala verbinden,
-   oder reichen die sauber getrennten Grenzwerte? Die bisherigen
-   Radiusdaten koennen diese Frage nicht beantworten.
+3. **Welche Luecke entscheidet?** Reicht die quantitativ kontrollierte
+   kritische Fruehzeit bei fester Breite zusammen mit den getrennten
+   Grenzwerten, oder muss auch die spaetere Annaherung an die Diffusion
+   quantitativ abgeschaetzt werden? Die bisherigen Radiusdaten koennen
+   diese Frage nicht beantworten.
 
 Die eingefrorene Manuskriptfassung bleibt die lineare Baseline. FIFO-
 Orbits, Wechselwirkung und das Fernziel gehoeren nicht zu diesem Beitrag.

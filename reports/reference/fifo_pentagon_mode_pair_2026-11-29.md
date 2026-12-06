@@ -1,6 +1,9 @@
 # Wechselwirkung nur ueber zwei FIFO-Speichermoden
 
 **Fortsetzung:** [Statische Quellen auf der ungestoerten Bahn](fifo_pentagon_source_2026-11-29.md).
+Die [Fluktuations-Gegenprobe](fifo_kernel_fluctuation_range_2026-12-06.md)
+testet, ob thermische oder Grundzustandsfluktuationen den fehlenden
+Fernwirkungskanal ersetzen.
 
 Stand: 2026-11-29. Fester Vergleich zum
 [direkten Registerkanal](fifo_pentagon_pair_2026-11-29.md).

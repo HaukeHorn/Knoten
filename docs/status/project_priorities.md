@@ -50,6 +50,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    Abstand und einem festen Parametersatz fuer jedes endliche H.
    Beide Orte haengen weiter von abwechselnden Writes desselben
    Kopfes ab; die Hauptfrage unabhaengiger Traeger bleibt offen.
+   Der [Vierpunkt-Transfer](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_alternating_dimers_2026-12-06.md)
+   liefert zwei ausgedehnte Wechselbereiche als exakte Bahn,
+   aber mit wachsender Formstoerung. Getrennte interne Ebenen
+   mit positiver Kreuzkraft koennen ihre lokale Form nicht
+   durch denselben Mechanismus periodisch erneuern.
 
    Der [abgeleitete Ein-Schreiber-Grenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_slow_memory_averaging_2026-12-01.md)
    liefert bei langsamem Vergessen eine nichtlineare Spurgleichung

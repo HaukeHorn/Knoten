@@ -13,6 +13,10 @@ Sofortkontrolle fehlt. Beide Felder, ihre gemeinsame Rotationssymmetrie
 und die Kopplungsform sind Inputs. Gezeigt ist Existenz, nicht Stabilitaet
 oder Paarwechselwirkung.
 
+Die [Folgepruefung bei fester Ladung](shared_memory_rotating_carrier_stability_2026-12-06.md)
+trennt ein energetisch koerzives Intervall von einer wachsenden
+radialen Mode nahe der oberen Frequenzkante. Ein Paartest bleibt offen.
+
 ## Ein Raum, eine lokale Energie, keine eingesetzte Paarenergie
 
 Setze zwei reelle Zweikomponentenfelder $u,m$ auf $\mathbb R^3$.

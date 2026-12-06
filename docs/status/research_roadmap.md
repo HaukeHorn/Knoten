@@ -114,6 +114,13 @@ liefert als gesetzte 3D-Referenz einen echten Kausalrand,
 statische Kraft und den Quantenzweigkontrast aus derselben
 Antwort. Der zusaetzliche raeumliche Wellenteil und das
 quantisierte Bad sind weiterhin keine FIFO-Ableitung.
+Der [Gittertest am Positionsread](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_lattice_soft_mode_2026-12-06.md)
+liefert raeumliche Rueckstellung, aber keine weiche Welle
+aus stabilen ruhenden Einzellagen. Die Daempfungsgrenze
+bleibt bei vorzeichenwechselnden Kreuzbloecken und
+endlichem FIFO bei festen Parametern bestehen. Der
+positive ungekappte Wellengrenzfall benoetigt eine
+singulaere Abstimmung von Einzeldrift, Kopplung und Zeit.
 
 | Stufe | Frage und gefordertes Ergebnis | Status / Entscheidungspunkt |
 | --- | --- | --- |

@@ -159,6 +159,10 @@ of free innovations has $L^2$ norm $O(\sqrt N)$. Its $N^{-3/2}$-scaled
 displacement therefore vanishes in $L^2$. The FCLT then identifies the
 actual Brownian scale for the nonlinear walk. This compares two force
 laws, not a limit uniform in the force bound, noise or aging rate.
+The [critical width-window calculation](critical_saturation_crossover_2026-12-06.md)
+supplies the complementary joint limit: at fixed critical slope,
+widths of order $N$ give a cubic drift in the rescaled velocity,
+while widths much larger than $N$ retain integrated Brownian motion.
 
 ## Closest comparisons and the decision for Paper I
 

@@ -1,6 +1,6 @@
 # Projektprioritaeten
 
-Stand: 2026-12-01. Diese Seite enthaelt die einzige aktive
+Stand: 2026-12-06. Diese Seite enthaelt die einzige aktive
 Arbeitsreihenfolge. Befunde und ihre Grenzen stehen im
 [aktuellen Status](current_status.md) und im [Claim-Register](paper_claims.md).
 Die [Forschungsroadmap](research_roadmap.md) haelt das langfristige Ziel fest:
@@ -13,119 +13,44 @@ Auftraege oder Ausfuehrungsfreigaben.
 
 ## Eine Liste
 
-1. **Die Bruecke vom Einzelknoten zu zwei Teilsystemen entscheiden.**
-   Die rohe FIFO-Spur in B meldet die Ankuenfte desselben
-   Schreibers, auch ohne Memory-Kraft. Das Gaussfeld ist kein
-   Ausweg: Ein exakter offener Feldausschnitt enthaelt globale
-   Spurdaten; endlich viele Feldableitungen am Messort schliessen
-   bei hinreichend grossem H nicht einmal den naechsten Schritt.
-   Siehe [Feldabschluss-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_field_local_closure_2026-12-01.md)
-   und [bisherige Einzel-, Praeparations- und Persistenzbefunde](https://github.com/MemoryDynamics/Knoten/blob/e0a93d300a830a103d3a9522d9e7c7f1de127441/docs/status/project_priorities.md#eine-liste).
-   Auch das vollstaendige geglaettete B-Protokoll hat bei stabiler
-   Auswertung nur den Ankunftskanal und abfallende Gaussauslaeufer.
-   Ohne lokale Writes bleibt vor Ort allein die planbare Alterung.
+1. **Den Paartest als Grenze des bisherigen Ansatzes festhalten.**
+   A und B muessen getrennt praeparierbar und ueber dasselbe Messfenster
+   als Traeger erkennbar sein. Bei gleicher B-Praeparation muss die Regel
+   eine A-auf-B-Antwort vorhersagen, die weder durch blosse Besuche des
+   Schreibers noch durch eine einzige gemeinsame Musterkoordinate
+   erklaert wird. Zwei unabhaengige Kopien und gleicher Transport ohne
+   Memory-Kraft bleiben Kontrollen. Keine Forderung nach unbegrenzter
+   Lebensdauer oder nach gleichzeitigem Schreiben in jedem Schritt.
 
-   Kein weiterer Ziel- oder Parameterlauf fuer diese Readouts.
-   Der bestehende Pfad braucht einen anderen hergeleiteten Zustand
-   oder einen kontrollierten Skalengrenzwert. Der Erfolgstest
-   bleibt: A und B getrennt praeparieren, beide im Messfenster
-   wiedererkennen und vorhersagen, wie eine Variation in A die
-   Antwort bei gleicher B-Praeparation aendert, jenseits der
-   Ankunft des Schreibers. Zwei unabhaengige Kopien und Transport
-   ohne Memory-Kraft sind Kontrollen; Formtreue, Bilanz und
-   Abbruchkriterium sind vorab festzulegen.
+   Der [alternierende Ein-Schreiber-FIFO](https://github.com/MemoryDynamics/Knoten/blob/42041d274989cce06af0b957cfa2c35f6d929a42/reports/reference/fifo_finite_alternating_pair_2026-12-03.md)
+   liefert stabile Ortswechsel und eine kraftabhaengige B-Antwort gegen
+   den Transportvergleich. Die bleibende Laengsantwort ist aber die
+   Verschiebung der gemeinsamen Bahn; beide Orte bleiben Besuchsorte
+   desselben Kopfes. Der [Ringkandidat](https://github.com/MemoryDynamics/Knoten/blob/42041d274989cce06af0b957cfa2c35f6d929a42/reports/reference/fifo_two_coordinate_ring_response_2026-12-03.md)
+   hat tatsaechlich zwei lokal praeparierbare Antworten im Messfenster.
+   Seine relative Koordinate relaxiert, was allein kein Ausschlussgrund
+   waere. Aber die [Ankunftsverteilung des Kopfes](https://github.com/MemoryDynamics/Knoten/blob/42041d274989cce06af0b957cfa2c35f6d929a42/reports/reference/fifo_two_peak_detection_2026-12-02.md#ergebnis-fuer-endliches-fifo)
+   bleibt der erklaerende Kanal, und der Traegertransfer aus dem
+   vorgegebenen Ring ist nicht gezeigt. Der [freie 3D-Kreis](https://github.com/MemoryDynamics/Knoten/blob/42041d274989cce06af0b957cfa2c35f6d929a42/reports/reference/fifo_free_circle_continuum_2026-12-03.md)
+   ist im rauschfreien Grenzfall ein strukturierter Einzeltraeger,
+   keine Paarherleitung. Ein [geteiltes Readout](https://github.com/MemoryDynamics/Knoten/blob/42041d274989cce06af0b957cfa2c35f6d929a42/reports/reference/fifo_shared_read_circle_pair_2026-12-06.md)
+   setzt den zweiten Schreiber und die Kreuzkopplung bereits ein.
 
-   Die [Reichweitenschranke bei Gaussrauschen](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_single_writer_pair_range_2026-12-03.md)
-   schliesst zwei beliebig weit getrennte, langlebige lokale Rohspuren
-   bei fester Vergessensrate und beschraenkter Drift auch in der
-   langsamen Skala aus. Ein groesserer Abstand ist fuer diesen
-   Schreibmechanismus kein Weg zu zwei unabhaengigen Traegern.
-   Nahe oder nichtlokale Kandidaten sind davon nicht entschieden.
-
-   Der [alternierende H=2-Nahgrenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_alternating_pair_limit_2026-12-03.md)
-   liefert zwei getrennt praeparierbare Ortskoordinaten mit
-   reziproker Drift gegen einen transportgleichen Nullvergleich.
-   Die [endliche Fortsetzung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_finite_alternating_pair_2026-12-03.md)
-   zeigt eine stabile rauschfreie Paarantwort bei physischem
-   Abstand und einem festen Parametersatz fuer jedes endliche H.
-   Beide Orte haengen weiter von abwechselnden Writes desselben
-   Kopfes ab; die Hauptfrage unabhaengiger Traeger bleibt offen.
-   Der [Vierpunkt-Transfer](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_alternating_dimers_2026-12-06.md)
-   liefert zwei ausgedehnte Wechselbereiche als exakte Bahn,
-   aber mit wachsender Formstoerung. Getrennte interne Ebenen
-   mit positiver Kreuzkraft koennen ihre lokale Form nicht
-   durch denselben Mechanismus periodisch erneuern.
-   Der [native Achsendrehungstest](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_native_coaxial_branch_obstruction_2026-12-06.md)
-   schliesst zwei langsam aus der Zweipunktbahn aufdrehende,
-   gleich grosse koaxiale Kreise aus: Tangentiale und radiale
-   Altersmomente verlangen unvereinbare Werte.
-   Der [geteilte Readout als Vergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_shared_read_circle_pair_2026-12-06.md)
-   koppelt zwei stabile Einzelkreise und liefert axiale
-   Rueckstellung, aber relative Phaseninstabilitaet. Die
-   eingesetzte Zwei-Schreiber-Kopplung ist keine native Herleitung.
-
-   Der [abgeleitete Ein-Schreiber-Grenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_slow_memory_averaging_2026-12-01.md)
-   liefert bei langsamem Vergessen eine nichtlineare Spurgleichung
-   auf einer festen periodischen Vergleichsbox. Lineare Stoerungen
-   der Gleichverteilung laufen nicht als Wellen; Boxwachstum kann
-   die Mittelung schon ohne Kraft brechen. Kein Paar- oder Fernwirkungsnachweis.
-   Im [offenen Raum](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_open_space_slow_forgetting_2026-12-01.md)
-   fehlt dem eingefrorenen Kopf in 3D die stationaere Besuchsverteilung.
-   Auf der nativen Vergessensskala verschwindet die Rueckwirkung
-   vom leeren Start im Pfadgesetz; in 3D bleibt der skalierte Kopf
-   auch mit fester Anfangsspur ohne Trunkierung frei. Kein weiterer
-   Lauf in dieser Skalierung als Weg zur Paarbildung.
-   Die [erste messbare Gain-Skala](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_first_detectable_coupling_2026-12-01.md)
-   unterscheidet beim leeren Start bereits die ganzen Schrittfolgen,
-   belaesst aber Kopf und Spur im selben Brownschen Grobgrenzwert.
-   Ein positives Schrittsignal ist keine Paar- oder Transportmode.
-   Im [Grenzfall mit erhaltener Kraft](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_finite_feedback_collapse_2026-12-01.md)
-   kollabiert die rauschfreie untrunkierte Spur unterhalb einer
-   expliziten Repulsionsschranke; schwaches Rauschen gibt dort
-   eine quantitative Zwei-Spuren-Schranke. Oberhalb ist
-   Einzelbewegung moeglich, noch keine unabhaengige B-Antwort.
-
-   Der [Zwei-Maxima-Vergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_peak_response_2026-12-01.md)
-   ist eine positive grobe A-auf-B-Antwort: Auf dem festen Ring
-   verschiebt eine Variation nur in A das Maximum bei B.
-   Die beiden Maxima bilden aber ein ausgedehntes Muster
-   mit nur einer gemeinsamen stationaeren Phase. Die
-   [endliche Messaufloesung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_peak_detection_2026-12-02.md)
-   fixiert die lokalen B-Signale, den transportgleichen Nullvergleich
-   und die Rauschskala $\sqrt\alpha$ bei festem Ring und Messfenster.
-   Der [relative Ast](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_relative_peak_bifurcation_2026-12-03.md)
-   zeigt eine stabile Form mit veraendertem Abstand bei einer zweiten
-   analytischen Ringwahl; der Abstand ist bei festen Parametern
-   weiterhin keine freie Paarkoordinate. Die
-   [Lebensdauerschranken](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_relative_peak_persistence_2026-12-03.md)
-   sichern metastabile relative Form im endlichen FIFO bei einem
-   festen stabilen Ringpunkt, nicht autonome Knoten. Die
-   [Erstbildung aus leerem FIFO](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_empty_ring_formation_2026-12-03.md)
-   liefert zwei geglaettete Maxima mit zufaelliger gemeinsamer Phase
-   auf logarithmischer Zeit; der [Satteluebergang](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_empty_to_relative_shape_2026-12-03.md)
-   verbindet diesen Start fuer feste Ringparameter mit der
-   langlebigen verschobenen Form. Der
-   [Zweikoordinaten-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_two_coordinate_ring_response_2026-12-03.md)
-   liefert in einem endlichen Fenster Rang zwei fuer getrennte
-   lokale Praeparation und Messung; der relative Kanal relaxiert.
-   Der [Grossbox-Test](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_large_box_delocalization_2026-12-03.md)
-   schliesst in 3D bei fester Gesamtmasse, festem Kernel und
-   Rauschen lokale Regeneration mit Mindestgewicht aus, auch
-   fuer den nativen Prozess ohne Vorgabe der Boxwachstumsrate.
-   Ein Transfer braucht eine begruendete andere Skalierung
-   oder abgeleitete Traegerdynamik, keinen groesseren Ringlauf.
-   Der [freie 3D-Kreis](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_free_circle_continuum_2026-12-03.md)
-   ist ein konstruktiver Einzeltraeger im rauschfreien kontinuierlichen
-   Grenzfall: weder Ring noch Falle, lokaler Stabilitaetsbeweis
-   modulo Verschiebung und Drehung. Endlicher FIFO, Rauschen,
-   Formation und Paardynamik bleiben getrennte Tests.
-
-   Ein autonomes Feld oder gemeinsames Schreiben mehrerer Koepfe
-   waere eine neue Annahme. Die offene
-   [Architekturentscheidung](architecture_decision.md) trennt diese
-   Moeglichkeit von der Herleitung. Eingesetzte Kopplungen und
-   QCD-/QFT-Vergleiche bleiben Referenzen; Wasserstoff bleibt der
-   gemeinsame spaetere Zielbenchmark.
+   **Entscheidung:** Kein bisheriger Kandidat besteht alle Teile des
+   Tests. Orts-, Rohspur- und Ringreadouts nicht weiter auf Paarbildung
+   durchsuchen. Die [ausfuehrliche Befundkette](https://github.com/MemoryDynamics/Knoten/blob/42041d274989cce06af0b957cfa2c35f6d929a42/docs/status/project_priorities.md#eine-liste)
+   bleibt erhalten. Das ist kein allgemeiner Ausschluss fuer nahe oder
+   nichtlokale Traeger oder einen anders kontrollierten Grenzwert.
+   Wiederoeffnung nur mit einer konkret abgeleiteten zusaetzlichen
+   Traegerkoordinate, deren Kopplung nicht durch die bisherigen
+   Kontrollen erklaert wird. Ein autonomes Feld, gemeinsames Schreiben
+   oder ein postulierter dynamischer Kernel erfordert eine neue
+   [Architekturentscheidung](architecture_decision.md). Als Referenz
+   fuer echte Paarbindung durch gemeinsames Wellengedachtnis dienen
+   [die Walking-Droplet-Experimente](https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.3.013604):
+   Das physische, angetriebene Medium ist dort bereits vorhanden.
+   Wasserstoff bleibt der spaetere Zielbenchmark; Referenztheorie und
+   Emergenznachweis bleiben getrennt.
 
 2. **Paper I unabhaengig abschliessen.**
    Die [technisch gepruefte Baseline](https://github.com/MemoryDynamics/Knoten/blob/bf7d69f833705a8da5986140f6439983d0d2c858/paper/paper_i/manuscript/README.md)

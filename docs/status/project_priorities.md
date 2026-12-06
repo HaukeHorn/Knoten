@@ -55,6 +55,10 @@ Auftraege oder Ausfuehrungsfreigaben.
    aber mit wachsender Formstoerung. Getrennte interne Ebenen
    mit positiver Kreuzkraft koennen ihre lokale Form nicht
    durch denselben Mechanismus periodisch erneuern.
+   Der [geteilte Readout als Vergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_shared_read_circle_pair_2026-12-06.md)
+   koppelt zwei stabile Einzelkreise und liefert axiale
+   Rueckstellung, aber relative Phaseninstabilitaet. Die
+   eingesetzte Zwei-Schreiber-Kopplung ist keine native Herleitung.
 
    Der [abgeleitete Ein-Schreiber-Grenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_slow_memory_averaging_2026-12-01.md)
    liefert bei langsamem Vergessen eine nichtlineare Spurgleichung

@@ -6,10 +6,11 @@ from scipy.integrate import quad, quad_vec
 
 
 _J = np.array([[0.0, -1.0], [1.0, 0.0]])
+_REPULSION, _ATTRACTION = 1.0, 0.25
 
 
 def _circle(omega, radius=1.0):
-    repulsion, attraction = 1.0, 0.25
+    repulsion, attraction = _REPULSION, _ATTRACTION
 
     def radial(curvature):
         return quad(
@@ -20,8 +21,8 @@ def _circle(omega, radius=1.0):
 
     balance = radial(repulsion) / radial(attraction)
 
-    def force(t):
-        gap = 2 * radius**2 * np.sin(omega * t / 2) ** 2
+    def force(t, separation=0.0):
+        gap = 2 * radius**2 * np.sin(omega * t / 2) ** 2 + separation**2 / 2
         return -np.exp(-repulsion * gap) + balance * np.exp(-attraction * gap)
 
     tangential = quad(
@@ -30,14 +31,15 @@ def _circle(omega, radius=1.0):
     )[0]
     gain = -omega / tangential
 
-    def hessian(t):
+    def hessian(t, separation=0.0):
         angle = omega * t
         gap = 2 * np.sin(angle / 2) ** 2
         displacement = radius * np.array([gap, np.sin(angle)])
-        radial_derivative = np.exp(-repulsion * radius**2 * gap) - (
-            balance * attraction * np.exp(-attraction * radius**2 * gap)
+        half_square = radius**2 * gap + separation**2 / 2
+        radial_derivative = np.exp(-repulsion * half_square) - (
+            balance * attraction * np.exp(-attraction * half_square)
         )
-        return gain * (force(t) * np.eye(2) + radial_derivative * np.outer(
+        return gain * (force(t, separation) * np.eye(2) + radial_derivative * np.outer(
             displacement, displacement
         ))
 
@@ -46,6 +48,18 @@ def _circle(omega, radius=1.0):
         return np.cos(a) * np.eye(2) - np.sin(a) * _J
 
     return force, gain, hessian, rotate
+
+
+def _zero_planar_data(omega, hessian, rotate):
+    d0 = omega * _J + quad_vec(
+        lambda t: np.exp(-t) * (hessian(t) @ (np.eye(2) - rotate(t))),
+        0, np.inf, epsabs=1e-13,
+    )[0]
+    derivative = np.eye(2) + quad_vec(
+        lambda t: t * np.exp(-t) * (hessian(t) @ rotate(t)),
+        0, np.inf, epsabs=1e-13,
+    )[0]
+    return d0, derivative
 
 
 @pytest.mark.parametrize("omega", [0.020, 0.010])
@@ -60,14 +74,7 @@ def test_circle_balances_and_radius_mode_has_negative_small_frequency_rate(omega
     )[0] + [0, omega]
     np.testing.assert_allclose(residual, 0, atol=1e-11)
 
-    d0 = omega * _J + quad_vec(
-        lambda t: np.exp(-t) * (hessian(t) @ (np.eye(2) - rotate(t))),
-        0, np.inf, epsabs=1e-13,
-    )[0]
-    derivative = np.eye(2) + quad_vec(
-        lambda t: t * np.exp(-t) * (hessian(t) @ rotate(t)),
-        0, np.inf, epsabs=1e-13,
-    )[0]
+    d0, derivative = _zero_planar_data(omega, hessian, rotate)
     np.testing.assert_allclose(d0[:, 1], 0, atol=1e-11)
     determinant_slope = np.linalg.det(np.column_stack((d0[:, 0], derivative[:, 1])))
     assert determinant_slope / omega**4 == pytest.approx(8.0, rel=0.07)
@@ -91,3 +98,42 @@ def test_circle_balances_and_radius_mode_has_negative_small_frequency_rate(omega
         np.testing.assert_allclose(planar(neutral) @ translation, 0, atol=1e-11)
     assert np.linalg.det(planar(-4 * omega**2)) > 0
     assert np.linalg.det(planar(-2 * omega**2)) < 0
+
+
+@pytest.mark.parametrize("omega", [0.020, 0.010])
+def test_shared_read_axial_restoration_does_not_stabilize_relative_phase(omega):
+    force, gain, hessian, rotate = _circle(omega)
+
+    def u(curvature, phase=0.0):
+        return quad(
+            lambda t: np.exp(-t - 2 * curvature * np.sin((omega * t + phase) / 2) ** 2),
+            0, np.inf, epsabs=1e-14,
+        )[0]
+
+    balance = 1 + force(0)
+    assert u(_REPULSION, np.pi) < balance * u(_ATTRACTION, np.pi)
+    separation = np.sqrt(
+        2 * np.log(u(_REPULSION) / (balance * u(_ATTRACTION))) / (_REPULSION - _ATTRACTION)
+    )
+    assert separation**2 / omega**2 == pytest.approx(10, rel=0.04)
+
+    def axial(d):
+        return quad(lambda t: np.exp(-t) * force(t, d), 0, np.inf, epsabs=1e-14)[0]
+
+    assert axial(separation) == pytest.approx(0, abs=1e-13)
+    delta = 1e-6
+    axial_derivative = (axial(separation + delta) - axial(separation - delta)) / (2 * delta)
+    normal_slope = 1 + gain * quad(
+        lambda t: t * np.exp(-t) * force(t), 0, np.inf, epsabs=1e-14,
+    )[0]
+    axial_split = -2 * gain * separation * axial_derivative / normal_slope
+    assert omega**2 * axial_split == pytest.approx(-5, rel=0.08)
+
+    d0, derivative = _zero_planar_data(omega, hessian, rotate)
+    left = np.array([1.0, -d0[0, 0] / d0[1, 0]])
+    response = quad_vec(
+        lambda t: np.exp(-t) * (hessian(t, separation) @ rotate(t))[:, 1],
+        0, np.inf, epsabs=1e-13,
+    )[0]
+    phase_split = -2 * (left @ response) / (left @ derivative[:, 1])
+    assert omega**2 * phase_split == pytest.approx(1 / 6, rel=0.12)

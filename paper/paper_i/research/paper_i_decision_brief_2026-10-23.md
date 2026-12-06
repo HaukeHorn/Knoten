@@ -1,11 +1,10 @@
 # Paper I: Entscheidungsvorlage zum wissenschaftlichen Kern
 
-**Ergaenzung vom 2026-12-01.** Zur fachlichen Sichtung zuerst die
-[nichtlineare Langzeitnotiz](transport_scope_2026-12-01.md) heranziehen.
-Sie begruendet bei festen Rausch- und Vergessensparametern einen
-Diffusionsgrenzwert auch vom leeren Start und bei wachsendem Horizont.
-Die folgende Bewertung des Schwachrauschkoeffizienten bleibt als
-separate Fragestellung erhalten.
+**Aktuelle Sichtung (2026-12-06):** Die
+[Diskussionsgrundlage zum nichtlinearen Transport](transport_review_brief_2026-12-06.md)
+buendelt Langzeitgrenzwert, kritische Zwischenskala und Literaturgrenzen.
+Die folgende aeltere Bewertung des Schwachrauschkoeffizienten bleibt
+als separate Fragestellung erhalten.
 
 Stand: 2026-10-25. Interne Bewertung fuer die Diskussion mit Olaf, kein
 Fachgutachten und keine Einreichungs- oder Simulationsfreigabe. Die

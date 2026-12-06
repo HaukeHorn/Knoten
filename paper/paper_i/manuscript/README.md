@@ -23,6 +23,9 @@ enthalten auch den nichtlinearen Kraftansatz als Spezialisierung. Der
 Beitragskandidat ist damit der Pfadgrenzwert mit einheitlicher Start- und
 Horizontkontrolle, keine neue Modellklasse. Die unabhaengige
 Beweispruefung und die Bewertung des konkreten Mehrwerts bleiben offen.
+Die [Kurzfassung fuer die fachliche Sichtung](../research/transport_review_brief_2026-12-06.md)
+stellt diesen Grenzwert der kritischen nichtlinearen Zwischenskala
+gegenueber und benennt die offenen Entscheidungsfragen.
 
 Der neue [Gaussprojektions-Audit](../research/gaussian_projection_audit_2026-10-24.md)
 reproduziert den gesamten ersten Transportkorrekturterm mit etablierter

@@ -149,3 +149,8 @@ Eine danach nachweisbare A-auf-B-Antwort seines *Kerns* ist noch
 nicht gezeigt. Der vorliegende Vergleich liefert weder Coulomb-
 noch Gravitationsreichweite, keine Quantenregel und keine
 Herleitung der gemeinsamen Felder aus dem FIFO.
+
+Der [retardierte Empfaengervergleich](shared_memory_retarded_receiver_2026-12-06.md)
+prueft den ersten kausalen Anteil bei identischen Anfangsdaten in B
+und trennt ihn von einem abgeglichenen Wellendurchgang. Eine bis
+zur Ankunft kontrollierte Zweikern-Entwicklung bleibt offen.

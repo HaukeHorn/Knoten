@@ -105,6 +105,10 @@ zeigt im gesetzten quantisierten Einflussmodell, wann eine
 geometrische Memory-Antwort bei minimalem weissem Phasenrauschen
 verschraenken kann. Ein einzelner Lag reicht nicht; der positive
 Mehrlagfall ist kein passives Medium ohne weitere Freiheitsgrade.
+Die [passive Gegenprobe](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_passive_delay_entanglement_2026-12-06.md)
+ergaenzt eine notwendige Eigenantwort und daraus festgelegtes
+thermisches Rauschen. Die diskrete Kreuzverzoegerung hat
+einen Preis im Kontrast, ist aber keine raeumliche Signallaufzeit.
 
 | Stufe | Frage und gefordertes Ergebnis | Status / Entscheidungspunkt |
 | --- | --- | --- |

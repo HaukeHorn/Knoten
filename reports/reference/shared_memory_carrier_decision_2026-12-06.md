@@ -4,6 +4,11 @@ Stand: 2026-12-06. Analytische Entscheidungsvorlage zu
 [Option B](../../docs/status/architecture_decision.md), keine Auswahl
 eines neuen Grundmodells, keine Simulation.
 
+Der [rotierende 3D-Vergleich](shared_memory_rotating_carrier_2026-12-06.md)
+prueft den Ausweg ueber eine interne Erhaltungsgroesse: lineare
+Speicherkopplung reicht dort nicht, nichtlineare Rueckwirkung kann ein
+lokalisiertes Profil tragen. Die neue Kopplungsform ist Referenzinput.
+
 **Vorschlag zur Entscheidung.** Der [native Paartest](../../docs/status/project_priorities.md)
 bleibt geschlossen, bis eine weitere Traegerkoordinate aus der alten
 Regel begruendet ist. Als getrennte Hypothese waere stattdessen ein

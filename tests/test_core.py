@@ -410,6 +410,53 @@ def test_reference_simulation_runs() -> None:
     assert np.isfinite(samples).all()
 
 
+def test_radial_euler_mapping_matches_native_post_write_start() -> None:
+    horizon = 3
+    cfg = SimulationConfig(
+        steps=7,
+        dim=2,
+        alpha=0.32,
+        eta=0.45,
+        epsilon=0.3,
+        memory_mass=1.3,
+        sigma_rep=0.7,
+        sigma_att=1.4,
+        amplitude_rep=0.9,
+        amplitude_att=0.6,
+        sample_every=1,
+        max_memory=horizon,
+    )
+    h = 0.37
+    decay = -np.log(1 - cfg.alpha) / h
+    weight_scale = cfg.eta * cfg.memory_mass * cfg.alpha / h**2
+    sigma = cfg.epsilon / np.sqrt(h)
+    innovations = np.random.default_rng(42).standard_normal((cfg.steps, cfg.dim))
+
+    # The source starts with the native first recorded mark, not native x_0.
+    positions = [cfg.epsilon * innovations[0]]
+    for xi in innovations[1:]:
+        x = positions[-1]
+        drift = np.zeros(cfg.dim)
+        for age, past in enumerate(reversed(positions[-horizon:])):
+            delta = past - x
+            r = np.linalg.norm(delta)
+            if r == 0.0:
+                continue
+            radial_force = r * (
+                cfg.amplitude_att / cfg.sigma_att**2 * np.exp(-0.5 * (r / cfg.sigma_att) ** 2)
+                - cfg.amplitude_rep / cfg.sigma_rep**2 * np.exp(-0.5 * (r / cfg.sigma_rep) ** 2)
+            )
+            drift += weight_scale * np.exp(-decay * age * h) * radial_force * (delta / r)
+        positions.append(x + h**2 * drift + sigma * np.sqrt(h) * xi)
+
+    actual = simulate_finite_memory(cfg, seed=42)["samples"]
+    np.testing.assert_allclose(actual, positions, rtol=0.0, atol=2e-15)
+    np.testing.assert_allclose(
+        actual[:2], np.cumsum(cfg.epsilon * innovations[:2], axis=0)
+    )
+    assert np.linalg.norm(actual[2] - actual[1] - cfg.epsilon * innovations[2]) > 1e-4
+
+
 def test_zero_memory_mass_matches_eta_zero_for_same_seed() -> None:
     base = SimulationConfig(
         steps=100,

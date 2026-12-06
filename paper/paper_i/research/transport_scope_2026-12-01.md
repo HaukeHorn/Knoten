@@ -112,24 +112,67 @@ Boundedness of $V_H$ upgrades fixed-time convergence in probability
 to uniform convergence on compact time intervals by a finite grid.
 The [truncation bound for the integrated covariance](../../../reports/reference/fading_memory_diffusive_transport_2026-11-21.md#4-fehler-des-langzeitkoeffizienten-beim-trunkieren)
 gives $A_{H_N}\to A_\infty$, so the predictable limit is $tA_\infty$.
-The same fourth moment yields the conditional Lindeberg condition
-and a vanishing largest rescaled jump. The
-[martingale functional CLT](https://arxiv.org/abs/0712.1929)
-applies to this array. The Poisson boundary correction is uniformly
-bounded, and the empty-start coupling transfers the limit.
+The fourth-moment sum bounds the expected square of the largest
+rescaled jump by $O(N^{-1/2})$, and the predictable bracket jumps are
+uniformly $O(N^{-1})$. Thus the predictable-bracket case of
+[Whitt's martingale functional CLT, Theorem 2.1](https://arxiv.org/abs/0712.1929)
+applies. The Poisson boundary correction is uniformly bounded, and
+the empty-start coupling transfers the limit.
+
+## The nonlinear force law is not new
+
+[Fagan, McBride and Koralov, Eq. (2.3) and Section 2.1](https://doi.org/10.1098/rsif.2022.0700)
+already specify an age-weighted radial force on past positions and its
+Riemann-sum Euler discretization. Set their separate central-place and
+resource terms to zero and take constant isotropic noise. For step $h$,
+choose their radial profile $U(r)=K'(r)$, continued with zero vector
+force at $r=0$, and their temporal weight $T$ so that
+
+$$
+h^2 T(jh)=\eta M_0(1-q)q^j,\qquad
+\sigma\sqrt h=\varepsilon .
+$$
+
+Exponential $T(s)$ gives the untruncated rule; setting it to zero for
+$s\ge Hh$ gives the finite horizon, without renormalization. Their
+direction points from the current to the past position, so it gives
+our minus-gradient convention. This is a specialization of the
+general model formulation, not an identification with their displayed
+numerical examples. The native empty-buffer simulator matches the
+discretization after its first free update, with $x_1$ as the source
+starting point; a source initialized by the native $x_0$ is not the
+same step-for-step path. A [fixed synthetic check](../../../tests/test_core.py)
+exercises both the writing prefix and the hard cutoff against the
+actual simulator.
+The inspected study does not give the uniform path-limit theorem here.
+
+## What distinguishes the limit from the linear Aging example
+
+The comparison is not just that one force is nonlinear. At fixed
+$q,\varepsilon$, the [untruncated exponential linear comparator](aging_full_text_comparison_2026-10-25.md#continuous-and-discrete-transport)
+with flat prehistory has a critical gain $g=-(1-q)/q$. Its increment
+filter gives weights $\varepsilon[1+(1-q)(N-j)]$ for the innovation
+$\xi_j$ in $X_N-X_0$, so the per-coordinate variance grows as
+$\varepsilon^2(1-q)^2 N^3/3$. For the bounded-force walk, even before
+using mixing, the drift contribution is bounded by $NB$ and the sum
+of free innovations has $L^2$ norm $O(\sqrt N)$. Its $N^{-3/2}$-scaled
+displacement therefore vanishes in $L^2$. The FCLT then identifies the
+actual Brownian scale for the nonlinear walk. This compares two force
+laws, not a limit uniform in the force bound, noise or aging rate.
 
 ## Closest comparisons and the decision for Paper I
 
 | Primary source | What it covers, and what cannot be reused without a proof |
 | --- | --- |
-| [Milišić, Meunier and Roux, *Self-Interacting Diffusions with Aging*](https://doi.org/10.2139/ssrn.6659876) | The supplied full text already covers the untruncated **linear** Euler comparator under the [exact model mapping](aging_full_text_comparison_2026-10-25.md). It does not give the nonlinear Gaussian-force conclusion above. |
+| [Milišić, Meunier and Roux, *Self-Interacting Diffusions with Aging*](https://doi.org/10.2139/ssrn.6659876) | The supplied full text already covers the untruncated **linear** Euler comparator under the [exact model mapping](aging_full_text_comparison_2026-10-25.md). Its critical regime cannot be assigned to the bounded nonlinear force. |
+| [Fagan, McBride and Koralov, *Reinforced diffusions as models of memory-mediated animal movement*](https://doi.org/10.1098/rsif.2022.0700) | Their general radial model and Euler prescription already include the **nonlinear model class**. The candidate contribution is the path law and horizon/start control for this specialization, not the force ansatz. |
 | [Cruz-Suarez, *Weighted-memory random walks*, Theorems 2 and 3](https://doi.org/10.1088/1751-8121/aea8ab) | Fixed-scale geometrical memory already gives a Brownian path limit and explicit variance for a one-dimensional walk that samples a previous **increment** and keeps or reverses its sign. The geometrically weighted increment sum in that proof is not a bounded radial force over past **positions** with Gaussian innovations. The Brownian class alone is not a novelty claim. |
 | [Maillard and Schöpfer, *A functional central limit theorem for regenerative chains*, Sections 1.2 and 2](https://arxiv.org/abs/0801.2263) | An FCLT from fading dependence is known. The cited statement uses a finite alphabet. Our Gaussian coupling and moment bounds address the unbounded increments directly; the renewal/martingale strategy is not a new general method. |
 | [Bernard and Wu, *Stochastic linearization: the theory*](https://doi.org/10.1239/jap/1032265219) | Only the publisher abstract was accessible in this check. It reports rigorously founded statistical linearizations; it does not settle theorem-level overlap for the separate weak-noise coefficient. No claim to priority in rigorous linearization is appropriate. |
 
 For review, lead with the scope of the **full nonlinear** path limit,
 including empty initialization and growing horizon, not with a new
-relaxation law. The local radius data address a different observable;
+force or relaxation law. The local radius data address a different observable;
 they are not a test of this limit. The weak-noise formula remains a
 separate coefficient calculation under a stricter contraction domain
 that does not cover the active archived gains. The uniformity here is

@@ -1,6 +1,6 @@
 # Paper I: observable-matched linear relaxation
 
-Stand: 2026-12-01.
+Stand: 2026-12-06.
 
 ## Wissenschaftlicher Reifegrad
 
@@ -18,8 +18,11 @@ ist der vorrangige Kandidat fuer die fachliche Sichtung: Bei festem positivem
 Rauschen und geometrischem Vergessen gilt er auch fuer den leeren Start der
 Implementierung und fuer beliebig langsam wachsende Speicherhorizonte. Das
 betrifft die volle Kraftregel, nicht nur den linearen Vergleich. Die
-Brownsche Grenzklasse ist in verwandten Modellen bekannt; offen bleiben
-die unabhaengige Beweispruefung und die Bewertung des konkreten Mehrwerts.
+[Modellklasse und Euler-Vorschrift bei Fagan, McBride und Koralov](https://doi.org/10.1098/rsif.2022.0700)
+enthalten auch den nichtlinearen Kraftansatz als Spezialisierung. Der
+Beitragskandidat ist damit der Pfadgrenzwert mit einheitlicher Start- und
+Horizontkontrolle, keine neue Modellklasse. Die unabhaengige
+Beweispruefung und die Bewertung des konkreten Mehrwerts bleiben offen.
 
 Der neue [Gaussprojektions-Audit](../research/gaussian_projection_audit_2026-10-24.md)
 reproduziert den gesamten ersten Transportkorrekturterm mit etablierter
@@ -38,6 +41,8 @@ offen. Eine exakte lineare Reduktion folgt aus dem Projektionsbefund nicht.
 Der [Aging-Volltextabgleich](../research/aging_full_text_comparison_2026-10-25.md)
 ist inzwischen moeglich: Die ungekuerzte lineare Referenz entspricht nach
 expliziter Parameter- und Startzuordnung dem Euler-Schema der Quelle.
+Der leere Simulatorstart entspricht diesem Schema erst ab dem ersten
+Update, weil der Simulator $x_0$ nicht ablegt.
 Der kontinuierliche Transportkoeffizient folgt im skalierten
 Zeitschrittgrenzwert. Die nichtlineare Vollkraft ist dadurch nicht
 identifiziert. Der lineare Teil ist als bekannter Ausgangspunkt einzuordnen;

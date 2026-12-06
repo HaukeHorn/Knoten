@@ -95,8 +95,16 @@ independent coordinates; it is not a nonlinear dimensional extension.
 
 Initialization must match as well:
 
-- Empty history: retain only $1\leq j\leq n$. This is the source's
-  non-convolution Euler scheme.
+- Source empty past: retain only $1\leq j\leq n$, including the
+  source's starting point at age $n$. This is the non-convolution
+  Euler scheme in Section 6.
+- Native empty buffer: the first increment is free and the first
+  stored position is $x_1$, not $x_0$. With the simulator's indices
+  only $1\leq j\leq n-1$ contribute, before applying a horizon cutoff.
+  The exact source match is for the translated path $x_{k+1}-x_1$
+  and innovations $\xi_{k+2}$. The first native increment has no
+  counterpart in this matching, and is negligible on the diffusive
+  scale. The flat and stationary starts below are distinct conventions.
 - Flat prehistory $x_k=x_0$ for $k<0$: add the tail
   $-g q^{n+1}(x_n-x_0)$ to the empty-history drift. After translating
   $x_0$ to zero, this is the source's full-past convolution scheme.

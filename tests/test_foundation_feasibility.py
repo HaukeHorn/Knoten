@@ -5,6 +5,7 @@ from itertools import product
 
 import numpy as np
 import pytest
+from scipy.integrate import quad
 
 from emergenz_knoten.analytic import local_scalar_memory_modes
 from emergenz_knoten.kernels import (
@@ -188,3 +189,39 @@ def test_a_hidden_one_direction_visit_can_saturate_the_observed_transport_budget
                     for i, j in product(range(2), repeat=2))
     assert visits == available / 2
     assert chsh == 2 + 2 * available == 2 + 4 * visits
+
+
+@pytest.mark.parametrize("m", [2, 3, 5])
+def test_bell_chain_forces_a_local_error_but_has_the_singlet_reference_rate(m):
+    def errors(a, b):
+        return (a[0] == b[-1]) + sum(a[j] != b[j] for j in range(m)) + sum(
+            a[j + 1] != b[j] for j in range(m - 1)
+        )
+
+    assert min(errors(bits[:m], bits[m:]) for bits in product(range(2), repeat=2 * m)) == 1
+    a = 2 * np.arange(m) * np.pi / (2 * m)
+    b = (2 * np.arange(m) + 1) * np.pi / (2 * m)
+    quantum = (
+        (1 + np.cos(a[0] - b[-1])) / 2
+        + np.sum((1 - np.cos(a - b)) / 2)
+        + np.sum((1 - np.cos(a[1:] - b[:-1])) / 2)
+    )
+    assert quantum == pytest.approx(2 * m * np.sin(np.pi / (4 * m)) ** 2)
+    assert quantum < np.pi**2 / (8 * m)
+
+
+def test_gaussian_shift_moment_gives_a_finite_chain_witness():
+    shift, order = 0.6, 3
+    moment = quad(
+        lambda z: np.exp(order * (shift * z - shift**2 / 2) - z**2 / 2)
+        / np.sqrt(2 * np.pi),
+        -np.inf,
+        np.inf,
+    )[0]
+    budget = shift**2 / 2
+    assert moment == pytest.approx(np.exp(order * (order - 1) * budget))
+    local = 0.7
+    limit = np.pi**4 * np.exp(6 * budget) / (32 * local**3)
+    m = int(limit) + 1
+    bound = np.exp(-3 * budget) * local**1.5 / np.sqrt(2 * m)
+    assert bound > np.pi**2 / (8 * m)

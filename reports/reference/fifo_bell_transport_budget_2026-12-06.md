@@ -114,7 +114,7 @@ Pinsker und die vier Korrelationen mit Werten in $[-1,1]$
 geben fuer das ungekappte Protokoll
 
 $$
-|S|\le\min\!\left\{4,;2+2p(D-2r)+
+|S|\le\min\!\left\{4,\;2+2p(D-2r)+
                4\sqrt{TU_r^2/\sigma^2+MA_r^2/\nu^2}\right\}.
 $$
 

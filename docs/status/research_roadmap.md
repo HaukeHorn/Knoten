@@ -167,6 +167,10 @@ quantifiziert die Abweichung von dieser Schranke bei seltenen
 Besuchen und endlicher Gauss-Messgenauigkeit. Mit festem
 Zeitfenster und wachsendem Abstand reicht der Vertrag nicht fuer
 den Singulett-Score; eine native Quanten-Messregel folgt nicht.
+Die [verkettete Gegenprobe](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_singlet_chain_bound_2026-12-06.md)
+schliesst die ideale Singulett-Statistik ueber alle Einstellungen
+fuer dasselbe feste, endliche verrauschte Protokoll aus, auch
+wenn eine einzelne CHSH-Ueberschreitung moeglich ist.
 
 Fuer jeden konkretisierten Uebergang werden fuenf Punkte ergaenzt:
 Inputannahmen, benoetigte Aussage, kleinster entscheidender Test oder Beweis,

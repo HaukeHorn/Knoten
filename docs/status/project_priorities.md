@@ -45,9 +45,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    Der [alternierende H=2-Nahgrenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_alternating_pair_limit_2026-12-03.md)
    liefert zwei getrennt praeparierbare Ortskoordinaten mit
    reziproker Drift gegen einen transportgleichen Nullvergleich.
-   Die effektiven Orte sind keine autonom erneuerten Traeger:
-   Ihre Trennung schrumpft physisch und beide haengen von
-   abwechselnden Writes desselben Kopfes ab.
+   Die [endliche Fortsetzung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_finite_alternating_pair_2026-12-03.md)
+   zeigt eine stabile rauschfreie Paarantwort bei physischem
+   Abstand und einem festen Parametersatz fuer jedes endliche H.
+   Beide Orte haengen weiter von abwechselnden Writes desselben
+   Kopfes ab; die Hauptfrage unabhaengiger Traeger bleibt offen.
 
    Der [abgeleitete Ein-Schreiber-Grenzwert](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fifo_slow_memory_averaging_2026-12-01.md)
    liefert bei langsamem Vergessen eine nichtlineare Spurgleichung

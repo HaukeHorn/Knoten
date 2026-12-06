@@ -96,6 +96,10 @@ trennt eine extensive Hoehenphase von den transienten Eigenmemory-
 Beitraegen. Auch ein gemeinsamer statischer Pol genuegt nicht:
 Zeitantwort und dieselbe Kopplung in mechanischer Beschleunigung
 und quantenmechanischer Phase muessen getrennt kontrolliert werden.
+Der [Zwei-Bahnqubit-Vergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/retarded_scalar_two_probe_entanglement_2026-12-06.md)
+fixiert zusaetzlich die gemischte Phase und den Kontrast fuer
+eine Verschraenkungspruefung aus derselben Kopplung. Das
+quantisierte skalare Feld ist Referenz, nicht aus FIFO gewonnen.
 
 | Stufe | Frage und gefordertes Ergebnis | Status / Entscheidungspunkt |
 | --- | --- | --- |

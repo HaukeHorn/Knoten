@@ -2,6 +2,7 @@
 
 from math import isfinite, pi, sin
 
+import numpy as np
 from scipy.integrate import quad
 from scipy.special import spherical_jn
 
@@ -74,3 +75,40 @@ def vacuum_dephasing(
             weight, 0, float("inf"), weight="cos", wvar=duration, **options
         )[0]
     return charge**2 * integral / (2 * pi**2)
+
+
+def two_probe_density(
+    radius: float,
+    positions_a: np.ndarray,
+    positions_b: np.ndarray,
+    charges: tuple[float, float],
+    duration: float,
+) -> np.ndarray:
+    """Return the two held path qubits (00, 01, 10, 11) after tracing out vacuum."""
+    a, b = np.asarray(positions_a, dtype=float), np.asarray(positions_b, dtype=float)
+    if any(probe.shape != (2, 3) or not np.isfinite(probe).all() for probe in (a, b)):
+        raise ValueError("each probe requires two finite positions in R^3")
+    qa, qb = charges
+    if not all(isfinite(q) for q in (qa, qb)):
+        raise ValueError("finite charges are required")
+    distances = np.linalg.norm(a[:, None] - b[None, :], axis=2)
+    phases = qa * qb * np.array(
+        [integrated_source_kernel(d, radius, duration) for d in distances.ravel()]
+    )
+    gamma_a = vacuum_dephasing(radius, np.linalg.norm(a[1] - a[0]), qa, duration)
+    gamma_b = vacuum_dephasing(radius, np.linalg.norm(b[1] - b[0]), qb, duration)
+    # Polarize the two-arm exponent to obtain the real field-displacement inner product.
+    cross = -qa * qb * sum(
+        sign * vacuum_dephasing(radius, d, 1.0, duration)
+        for sign, d in zip((1, -1, -1, 1), distances.ravel(), strict=True)
+    )
+    if min(gamma_a, gamma_b) < 0:
+        raise ArithmeticError("negative single-probe dephasing at quadrature precision")
+    cap = 2 * np.sqrt(gamma_a * gamma_b)
+    if abs(cross) > cap + 1e-8 * abs(qa * qb):
+        raise ArithmeticError("field overlap is unresolved at quadrature precision")
+    cross = np.clip(cross, -cap, cap)
+    da = np.subtract.outer([0, 0, 1, 1], [0, 0, 1, 1])
+    db = np.subtract.outer([0, 1, 0, 1], [0, 1, 0, 1])
+    gamma = gamma_a * da**2 + gamma_b * db**2 + cross * da * db
+    return np.exp(1j * np.subtract.outer(phases, phases) - gamma) / 4

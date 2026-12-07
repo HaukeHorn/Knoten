@@ -38,6 +38,10 @@ aus. Zusaetzlich ist Speicherenergie allein wegen des Austauschs mit
 dem Wellenfeld keine erhaltene Quelle. Vor einem Gravitationsbenchmark
 sind beide Tensorpolarisationen und eine gemeinsame Quellenbilanz
 aus der Dynamik herzuleiten, nicht im Readout festzulegen.
+Der [gemeinsame Quelltest](../../reports/reference/einstein_common_source_benchmark_2026-12-07.md)
+fixiert dafuer eine einzige Normierung am Ruhepaar und prueft
+zusaetzlich die Richtung des Energieflusses. Eine separate
+Dichtekraft plus freie Tensorwelle besteht ihn nicht.
 
 ## Drei unterschiedliche Wege
 

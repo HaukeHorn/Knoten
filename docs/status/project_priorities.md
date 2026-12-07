@@ -43,7 +43,11 @@ Auftraege oder Ausfuehrungsfreigaben.
    nichtlokale Traeger oder einen anders kontrollierten Grenzwert.
    Wiederoeffnung nur mit einer konkret abgeleiteten zusaetzlichen
    Traegerkoordinate, deren Kopplung nicht durch die bisherigen
-   Kontrollen erklaert wird. Ein autonomes Feld, gemeinsames Schreiben
+   Kontrollen erklaert wird. Eine [exakte Vorhersage aller lokalen Writes](../../reports/reference/fifo_local_prediction_identifiability_2026-12-07.md)
+   ist im verrauschten endlichen FIFO keine lokale Verdichtung:
+   Sie benoetigt im Allgemeinen fast die gesamte Historie. Dieser
+   Ausschluss trifft nicht approximative kollektive Variablen.
+   Ein autonomes Feld, gemeinsames Schreiben
    oder ein postulierter dynamischer Kernel erfordert eine neue
    [Architekturentscheidung](architecture_decision.md). Als Referenz
    fuer echte Paarbindung durch gemeinsames Wellengedachtnis dienen

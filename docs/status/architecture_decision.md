@@ -42,6 +42,11 @@ Der [gemeinsame Quelltest](../../reports/reference/einstein_common_source_benchm
 fixiert dafuer eine einzige Normierung am Ruhepaar und prueft
 zusaetzlich die Richtung des Energieflusses. Eine separate
 Dichtekraft plus freie Tensorwelle besteht ihn nicht.
+Im vorhandenen [kollektiven Richtungsabschluss](../../reports/reference/collective_orientation_tensor_readout_2026-12-07.md)
+kann sogar eine abklingende Vektormode ein transversales
+Tensorbild erzeugen. Das ist keine neue Eigenmode:
+Eine getrennte Quadrupol-Praeparation muss auf kuenftige
+Ablagen zurueckwirken, nicht nur den Readout aendern.
 
 ## Drei unterschiedliche Wege
 

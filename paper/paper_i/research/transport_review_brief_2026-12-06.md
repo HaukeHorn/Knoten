@@ -52,13 +52,25 @@ ungekuerzten Speichers beibehaelt. Schon mit $H=2$ gibt es das
 $N^{3/2}$-Regime; es zeigt fuer sich kein langes Gedaechtnis.
 Weil $x_n/R_N$ exakt der Prozess mit Einheitsbreite und Rauschamplitude
 $\varepsilon/R_N$ ist, entspricht die zweite Skalierung einem
-kritischen Schwachrauschgrenzwert. Es wird kein Zeitpunkt angegeben,
-ab dem eine einzelne Bahn bei fester Breite diffusiv aussieht.
+kritischen Schwachrauschgrenzwert.
 Die [endliche Fehlerschranke](critical_saturation_crossover_2026-12-06.md#a-finite-critical-window-at-fixed-width)
-kontrolliert aber davor die RMS-Abweichung vom kritischen linearen
+kontrolliert die fruehe RMS-Abweichung vom kritischen linearen
 Pfad. Auf der kritischen Skala tragen die drei Fehler die Faktoren
 $(\varepsilon N/R)^2$, $N\sum_{j\ge H}j w_j$ und $N^{-1/2}$ fuer
 Kraftsaettigung, Trunkierung und leeren Start.
+
+**Verbindung fuer zwei Speicherplaetze.** Fuer $H=2$ kann der
+[Langzeitkoeffizient aus der kritischen Grenzgleichung](critical_diffusion_bridge_2026-12-07.md)
+tatsaechlich auf die diskrete Regel zurueckuebertragen werden.
+Im Grenzwert kleinen Rauschens geht die Positionskovarianz pro
+Schritt, geteilt durch $R^2$, gegen die integrierte Korrelation
+der kubisch gedaempften Geschwindigkeit. In einer Dimension
+ergibt das rund $1{,}95$ in der Kovarianzkonvention hier.
+[Lindner, Gl. (13)](https://doi.org/10.1007/s10955-007-9438-2)
+berechnet den kontinuierlichen Koeffizienten bereits; der
+Beitrag ist die kontrollierte Uebertragung samt Annaeherung
+des mittleren Verschiebungsquadrats vom leeren Start. Keine
+quantitative spaete Schranke fuer laengere Speicher.
 
 ## Abgrenzung zu unmittelbaren Vorarbeiten
 
@@ -94,11 +106,11 @@ Kraftsaettigung, Trunkierung und leeren Start.
    gleichmaessiger Diffusionsaussage und expliziter kritischer Reduktion
    ueber die bekannte Normalform hinaus genug, oder ist sie eine
    nuetzliche, aber routinemaessige Spezialisierung?
-3. **Welche Luecke entscheidet?** Reicht die quantitativ kontrollierte
-   kritische Fruehzeit bei fester Breite zusammen mit den getrennten
-   Grenzwerten, oder muss auch die spaetere Annaherung an die Diffusion
-   quantitativ abgeschaetzt werden? Die bisherigen Radiusdaten koennen
-   diese Frage nicht beantworten.
+3. **Welche Luecke entscheidet?** Reicht die quantitative Verbindung
+   fuer den kuerzesten nichttrivialen Speicher zusammen mit den allgemeineren
+   Pfadgrenzwerten, oder muss auch die spaetere Annaeherung an die
+   Diffusion bei laengerem Speicher abgeschaetzt werden? Die
+   bisherigen Radiusdaten koennen diese Frage nicht beantworten.
 
 Die eingefrorene Manuskriptfassung bleibt die lineare Baseline. FIFO-
 Orbits, Wechselwirkung und das Fernziel gehoeren nicht zu diesem Beitrag.

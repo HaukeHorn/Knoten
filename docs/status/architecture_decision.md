@@ -52,6 +52,10 @@ ist diese Rueckwirkung am Einzeltraeger moeglich. Eine
 transversale Formmodulation kann in der isotrop gepoolten
 Positionsspur trotzdem exakt verschwinden; ein separater
 Nachweis kollektiver Uebertragung bleibt noetig.
+Der [Zwei-Write-Formvergleich](../../reports/reference/fifo_pair_shape_transfer_2026-12-07.md)
+zeigt die Uebertragung im gesetzten Paar: Die erste
+Bewegung bleibt gleich, erst Bs zweite Ablage kennt A's
+Form. Die Paarrelation bleibt dabei ein Input.
 
 ## Drei unterschiedliche Wege
 

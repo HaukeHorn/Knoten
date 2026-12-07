@@ -114,3 +114,8 @@ Die [lineare Phasenspur](shared_memory_receiver_phase_record_2026-12-06.md)
 zeigt am isolierten Empfaenger ein nichtverschwindendes lokales
 Zeitmittel bei abgeglichenen Anfangsimpulsen. Sie setzt noch keinen
 zweiten dynamischen Traeger in A voraus.
+
+Der [Zwei-Kern-Test bis zur Signallaufzeit](shared_memory_two_carrier_arrival_2026-12-06.md)
+schliesst die bedingte Fortsetzungsfrage fuer dieses Zeitfenster und
+vergleicht den lokalen Empfaenger mit demselben Sender ohne B.
+Ein bleibender relativer Zustand des Paars bleibt offen.

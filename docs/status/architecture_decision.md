@@ -21,6 +21,17 @@ Abkuerzungen nicht tragen. Der klassische Publikationsstrang und die
 fundamentale Forschungsfrage koennen parallel bestehen; ein negatives
 Ergebnis auf einem Pfad entscheidet nicht automatisch den anderen.
 
+**Stand der klassischen Bruecke.** Im unveraenderten Ein-Schreiber-FIFO
+ist kein Paar nach den Kriterien der Projektprioritaeten nachgewiesen.
+Der getrennte [3D-Referenzvergleich](../../reports/reference/shared_memory_two_carrier_arrival_2026-12-06.md)
+erreicht eine kausale Kernantwort in B, setzt jedoch den gemeinsamen
+Zustand und seine lokale Dynamik voraus. Eine eigene Speichervariable
+ist [nicht aus der Traegerform identifizierbar](../../reports/reference/shared_memory_carrier_identification_2026-12-07.md):
+Eine lokale Sofortkontrolle kann statische Energie und Profil bei
+einer festen Frequenz exakt abgleichen. Eine Vertiefung von B sollte
+deshalb nur einen dynamischen Nachlauftest gegen diesen Vergleich
+vorbereiten. Sie waere keine Wahl einer fundamentalen Mikrodynamik.
+
 ## Drei unterschiedliche Wege
 
 | Weg | Was bleibt / kommt hinzu? | Erstes entscheidendes Ergebnis | Gegenbefund und Konsequenz |

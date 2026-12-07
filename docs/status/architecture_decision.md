@@ -47,6 +47,11 @@ kann sogar eine abklingende Vektormode ein transversales
 Tensorbild erzeugen. Das ist keine neue Eigenmode:
 Eine getrennte Quadrupol-Praeparation muss auf kuenftige
 Ablagen zurueckwirken, nicht nur den Readout aendern.
+Im [vollen FIFO](../../reports/reference/fifo_shape_scalar_pooling_2026-12-07.md)
+ist diese Rueckwirkung am Einzeltraeger moeglich. Eine
+transversale Formmodulation kann in der isotrop gepoolten
+Positionsspur trotzdem exakt verschwinden; ein separater
+Nachweis kollektiver Uebertragung bleibt noetig.
 
 ## Drei unterschiedliche Wege
 

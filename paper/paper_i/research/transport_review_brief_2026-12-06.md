@@ -2,6 +2,10 @@
 
 Stand: 2026-12-07. Diskussionsgrundlage fuer Olaf Lechtenfeld.
 
+Die [englische Lesefassung als PDF](transport_discussion.pdf) buendelt
+Modell, die drei Saetze und ihre Beweise fuer eine fachliche Sichtung.
+Sie ist eine separate Diskussionsfassung, keine neue Einreichungsfassung.
+
 **Leitfrage:** Laesst sich innerhalb derselben beschraenkten Kraftregel
 der Unterschied zwischen gewoehnlicher Langzeitdiffusion und einer
 kritischen, nichtlinearen Zwischenskala kontrolliert herleiten?

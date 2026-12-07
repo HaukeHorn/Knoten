@@ -32,6 +32,13 @@ einer festen Frequenz exakt abgleichen. Eine Vertiefung von B sollte
 deshalb nur einen dynamischen Nachlauftest gegen diesen Vergleich
 vorbereiten. Sie waere keine Wahl einer fundamentalen Mikrodynamik.
 
+**Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
+schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals
+aus. Zusaetzlich ist Speicherenergie allein wegen des Austauschs mit
+dem Wellenfeld keine erhaltene Quelle. Vor einem Gravitationsbenchmark
+sind beide Tensorpolarisationen und eine gemeinsame Quellenbilanz
+aus der Dynamik herzuleiten, nicht im Readout festzulegen.
+
 ## Drei unterschiedliche Wege
 
 | Weg | Was bleibt / kommt hinzu? | Erstes entscheidendes Ergebnis | Gegenbefund und Konsequenz |

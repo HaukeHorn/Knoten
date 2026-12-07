@@ -16,6 +16,9 @@ oder Paarwechselwirkung.
 Die [Folgepruefung bei fester Ladung](shared_memory_rotating_carrier_stability_2026-12-06.md)
 trennt ein energetisch koerzives Intervall von einer wachsenden
 radialen Mode nahe der oberen Frequenzkante. Ein Paartest bleibt offen.
+Der [Grenztest fuer statische Fernantwort](shared_memory_gap_closure_2026-12-07.md)
+zeigt, dass beim Schliessen der Luecke keine endlichen rotierenden
+Traeger dieses Typs erhalten bleiben.
 
 ## Ein Raum, eine lokale Energie, keine eingesetzte Paarenergie
 
@@ -62,8 +65,9 @@ endliches Energieprofil $f\in H^1(\mathbb R^3)$.
 **Lineare Speicheranregung ($h=0$).** Multipliziere die Profilgleichung
 mit $f$ und kombiniere die Identitaet mit der Raumskalierung in drei
 Dimensionen. Es bleibt
-$c^2\|\nabla f\|_2^2+(3b/4)\|f\|_4^4=0$; der Massenterm und der
-sextische Term fallen heraus. Also $f=0$, unabhaengig von $A_z$.
+$c^2\|\nabla f\|_2^2+(3b/4)\|f\|_4^4+k\|f\|_6^6=0$.
+Der Massenterm faellt heraus. Da $k\ge0$, folgt $f=0$
+unabhaengig von $A_z$.
 Auch die Resonanz $z=\Omega^2$ erzeugt kein Schlupfloch: Die
 Speichergleichung erzwingt $f=0$, und die $u$-Gleichung dann $p=0$.
 Zwei Komponenten und eine Erhaltungsgroesse allein reichen nicht.

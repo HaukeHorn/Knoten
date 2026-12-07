@@ -70,6 +70,11 @@ At $r=\infty$, set $\beta=0$. The finite-horizon version holds if
 $N\sum_{j\ge H_N}j w_j\to0$. This is a sufficient condition for
 the critical scaling, not required by the fixed-width diffusion theorem.
 
+The [horizon-specific critical limit](critical_memory_cutoff_2026-12-07.md)
+removes the growth condition when the gain is calibrated on the actual
+retained first age moment. It also gives the linear drift that survives
+when the gain differs from that value by order $1/N$.
+
 **Control of omissions.** Write $S_n=\max_{k\le n}|v_k|$ ($S_0=0$).
 The first age moment satisfies $\lambda\sum_j j w_j=1$, so for any
 width or horizon $S_n\le\varepsilon\sum_{k=1}^n|\xi_k|$.

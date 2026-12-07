@@ -1,6 +1,6 @@
 # Paper I: Fachliche Sichtung des nichtlinearen Transports
 
-Stand: 2026-12-06. Diskussionsgrundlage fuer Olaf Lechtenfeld.
+Stand: 2026-12-07. Diskussionsgrundlage fuer Olaf Lechtenfeld.
 
 **Leitfrage:** Laesst sich innerhalb derselben beschraenkten Kraftregel
 der Unterschied zwischen gewoehnlicher Langzeitdiffusion und einer
@@ -40,10 +40,16 @@ $$
 Fuer $r=\infty$ verschwindet die kubische Daempfung; es bleibt
 integrierte Brownsche Bewegung.
 
-Die zweite Aussage gilt fuer einen leeren, ungekuerzten Speicher. Fuer
-endliches $H_N$ genuegt in diesem Grenzwert
-$N\sum_{j\ge H_N}j w_j\to0$. Die gleichmaessige Horizontkontrolle des
-ersten Satzes gilt nicht automatisch in der zweiten Skalierung.
+Die Koeffizienten oben gelten fuer den ungekuerzten Speicher.
+Der [erweiterte Grenzwert](critical_memory_cutoff_2026-12-07.md)
+gilt auch bei festem endlichem $H\ge2$ oder beliebig langsam wachsendem
+Horizont, wenn die kritische Steigung fuer das tatsaechliche Fenster
+auf $1/\sum_{j<H}j w_j$ gesetzt wird. Eine Abweichung der
+linearen Rueckkopplung von Ordnung $N^{-1}$ bleibt als linearer
+Driftterm sichtbar. Die fruehere Bedingung $N\sum_{j\ge H_N}j w_j\to0$
+unterdrueckt diesen Term, wenn man die kritische Steigung des
+ungekuerzten Speichers beibehaelt. Schon mit $H=2$ gibt es das
+$N^{3/2}$-Regime; es zeigt fuer sich kein langes Gedaechtnis.
 Weil $x_n/R_N$ exakt der Prozess mit Einheitsbreite und Rauschamplitude
 $\varepsilon/R_N$ ist, entspricht die zweite Skalierung einem
 kritischen Schwachrauschgrenzwert. Es wird kein Zeitpunkt angegeben,
@@ -82,7 +88,8 @@ Kraftsaettigung, Trunkierung und leeren Start.
    gleichmaessige Kontrolle der Martingalvarianz ueber die Horizonte
    zu pruefen. Im kritischen Grenzwert ist es der Ersatz der Lagvektoren
    durch die langsame Geschwindigkeit, zunaechst gestoppt und dann
-   mit entfernter Stoppschranke.
+   mit entfernter Stoppschranke. Fuer die endlichen Horizonte kommt
+   die gleichmaessige Invertierbarkeit des Lagfilters hinzu.
 2. **Ist das ein eigener Beitrag?** Liefert die Kombination aus
    gleichmaessiger Diffusionsaussage und expliziter kritischer Reduktion
    ueber die bekannte Normalform hinaus genug, oder ist sie eine

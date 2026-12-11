@@ -126,6 +126,9 @@ zunaechst einen **gemeinsamen** axialen Drift. Das ist ein
 konkreter Grund, bewegliche Zentren nicht per Ansatz zu
 verbieten; der Readout an einer einzelnen Momentaufnahme
 beweist keine gemeinsame Helixloesung.
+Der [anschliessende Drift- und Phasentest](fifo_coaxial_drift_phase_lock_2026-12-11.md)
+prueft den freien konstanten Axialdrift und schliesst ihn
+als Rettung des langsamen schwach gekoppelten Astes aus.
 
 **Entscheidung.** Nicht weiter nach einem konstanten
 Phasenversatz oder einem gegenlaeufigen Partner in

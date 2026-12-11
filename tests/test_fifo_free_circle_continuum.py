@@ -137,3 +137,26 @@ def test_shared_read_axial_restoration_does_not_stabilize_relative_phase(omega):
     )[0]
     phase_split = -2 * (left @ response) / (left @ derivative[:, 1])
     assert omega**2 * phase_split == pytest.approx(1 / 6, rel=0.12)
+
+
+@pytest.mark.parametrize("tau", [0.2, 1.4, 2.4])
+def test_common_drift_leaves_a_relative_phase_residual(tau):
+    omega = 0.010
+    force, gain, hessian, rotate = _circle(omega)
+    separation = omega * np.sqrt(10 - tau**2)
+    d0, _ = _zero_planar_data(omega, hessian, rotate)
+    left = np.array([1.0, -d0[0, 0] / d0[1, 0]])
+
+    def cross(shift):
+        def weighted_read(s):
+            angle = omega * (s + shift)
+            return np.exp(-s) * gain * force(s + shift, separation) * np.array([
+                1.0, 2 * np.sin(angle / 2) ** 2, np.sin(angle)
+            ])
+
+        return quad_vec(weighted_read, 0, np.inf, epsabs=1e-13)[0]
+
+    positive, negative = cross(tau), cross(-tau)
+    assert (positive[0] + negative[0]) / 2 == pytest.approx(0, abs=0.006)
+    projected = left @ (positive[1:] - negative[1:]) / (2 * omega**2 * tau)
+    assert projected == pytest.approx((2 + tau**2) / 6, rel=0.02)

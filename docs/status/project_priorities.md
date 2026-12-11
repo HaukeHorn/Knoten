@@ -49,7 +49,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    Ausschluss trifft nicht approximative kollektive Variablen.
    Ein autonomes Feld, gemeinsames Schreiben
    oder ein postulierter dynamischer Kernel erfordert eine neue
-   [Architekturentscheidung](architecture_decision.md). Als Referenz
+   [Architekturentscheidung](architecture_decision.md). Der
+   [Test auf raeumliche Vervielfachung](../../reports/reference/fifo_local_response_budget_2026-12-11.md)
+   fordert dabei eine feste lokale Antwort auch bei wachsender
+   Systemgroesse. Ein nur zeitlich wechselnder Kernel mit beschraenktem
+   integriertem Kraftbudget kann das fuer eine feste Dichte lokaler
+   Antworten nicht leisten. Als Referenz
    fuer echte Paarbindung durch gemeinsames Wellengedachtnis dienen
    [die Walking-Droplet-Experimente](https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.3.013604):
    Das physische, angetriebene Medium ist dort bereits vorhanden.

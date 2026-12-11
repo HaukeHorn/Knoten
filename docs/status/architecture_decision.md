@@ -1,6 +1,6 @@
 # Entscheidung nach R0/B1
 
-Stand: 2026-12-01; Vorlage vom 2026-10-21 mit Praezisierung zur Paarfrage.
+Stand: 2026-12-11; Vorlage vom 2026-10-21 mit Praezisierung zur Paarfrage.
 Entscheidungsvorlage, keine
 Modellfreigabe und keine neue Physikevidenz. Die aktive Arbeitsfolge steht
 in den [Projektprioritaeten](project_priorities.md).
@@ -42,6 +42,12 @@ Der [gemeinsame Quelltest](../../reports/reference/einstein_common_source_benchm
 fixiert dafuer eine einzige Normierung am Ruhepaar und prueft
 zusaetzlich die Richtung des Energieflusses. Eine separate
 Dichtekraft plus freie Tensorwelle besteht ihn nicht.
+Der [Friedberg--Lee--Sirlin-Vergleich](../../reports/reference/fls_carrier_common_source_2026-12-11.md)
+zeigt die Staerke dieses Tests: Ein 3D-Kern mit masselosem Fernfeld
+hat sogar eine exakt zur Ruheenergie proportionale skalare
+Quelle. Dieselbe Regel laesst jedoch die Energie reiner Pulse
+des Vermittlerfelds als Quelle aus. Der statische Test allein
+wuerde diese Grenze uebersehen.
 Im vorhandenen [kollektiven Richtungsabschluss](../../reports/reference/collective_orientation_tensor_readout_2026-12-07.md)
 kann sogar eine abklingende Vektormode ein transversales
 Tensorbild erzeugen. Das ist keine neue Eigenmode:

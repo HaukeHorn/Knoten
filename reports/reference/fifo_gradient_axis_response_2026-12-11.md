@@ -105,3 +105,8 @@ komplementaere Quantenmessung.
 Die [Festtests](../../tests/test_fifo_gradient_axis_response.py)
 benutzen die archivierte Gauss-Hesse-Matrix mit vier geometrisch
 gewichteten alten Punkten, ohne Bahnintegration.
+
+Der [orientierte Gegenvergleich](fifo_oriented_axis_selection_2026-12-11.md)
+findet orthogonale Kopfantworten fuer vorbereitete gerichtete
+Historien. Er zeigt zugleich, warum dieselbe einzelne Ablagespur
+nicht rasch zwischen den fertigen Antworten umschalten kann.

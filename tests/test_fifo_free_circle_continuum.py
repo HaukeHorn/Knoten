@@ -139,13 +139,14 @@ def test_shared_read_axial_restoration_does_not_stabilize_relative_phase(omega):
     assert omega**2 * phase_split == pytest.approx(1 / 6, rel=0.12)
 
 
-@pytest.mark.parametrize("tau", [0.2, 1.4, 2.4])
-def test_common_drift_leaves_a_relative_phase_residual(tau):
-    omega = 0.010
+def _coaxial_read_coefficients(omega, separation, tau):
     force, gain, hessian, rotate = _circle(omega)
-    separation = omega * np.sqrt(10 - tau**2)
-    d0, _ = _zero_planar_data(omega, hessian, rotate)
+    d0, derivative = _zero_planar_data(omega, hessian, rotate)
     left = np.array([1.0, -d0[0, 0] / d0[1, 0]])
+    normal_slope = 1 + gain * quad(
+        lambda t: t * np.exp(-t) * force(t),
+        0, np.inf, epsabs=1e-14,
+    )[0]
 
     def cross(shift):
         def weighted_read(s):
@@ -157,6 +158,28 @@ def test_common_drift_leaves_a_relative_phase_residual(tau):
         return quad_vec(weighted_read, 0, np.inf, epsabs=1e-13)[0]
 
     positive, negative = cross(tau), cross(-tau)
-    assert (positive[0] + negative[0]) / 2 == pytest.approx(0, abs=0.006)
+    axial = (positive[0] + negative[0]) / 2
     projected = left @ (positive[1:] - negative[1:]) / (2 * omega**2 * tau)
+    return axial, projected, normal_slope, left @ derivative[:, 1]
+
+
+@pytest.mark.parametrize("tau", [0.2, 1.4, 2.4])
+def test_common_drift_leaves_a_relative_phase_residual(tau):
+    omega = 0.010
+    separation = omega * np.sqrt(10 - tau**2)
+    axial, projected, _, _ = _coaxial_read_coefficients(omega, separation, tau)
+    assert axial == pytest.approx(0, abs=0.006)
     assert projected == pytest.approx((2 + tau**2) / 6, rel=0.02)
+
+
+@pytest.mark.parametrize(("distance", "tau"), [(1.3, 0.7), (3.7, 0.4), (2.1, 2.3)])
+def test_slow_phase_gap_ratio_increases_off_axial_balance(distance, tau):
+    omega = 0.010
+    axial, projected, normal_slope, phase_slope = _coaxial_read_coefficients(
+        omega, omega * distance, tau
+    )
+    log_gap_rate = -2 * omega**2 * axial / normal_slope
+    log_phase_rate = -2 * omega**3 * projected / phase_slope
+    assert log_phase_rate - log_gap_rate / 3 == pytest.approx(
+        (2 + tau**2) / 12, rel=0.05
+    )

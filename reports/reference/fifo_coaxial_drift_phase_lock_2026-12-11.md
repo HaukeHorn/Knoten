@@ -174,4 +174,7 @@ Form, nicht bloss einen freien konstanten Pitch.
 Bei [umlaufenden Walking Droplets](https://doi.org/10.1103/PhysRevFluids.2.053601)
 ist die zusaetzliche Aufprallphase ein physischer
 Rueckwirkungskanal. Sie wurde hier weder eingefuehrt
-noch aus dem FIFO abgeleitet.
+noch aus dem FIFO abgeleitet. Die
+[anschliessende langsame Dynamik](fifo_coaxial_slow_pair_flow_2026-12-11.md)
+gibt Abstand und Phase frei und prueft, ob sie in
+diesem Schnitt gemeinsam oszillieren koennen.

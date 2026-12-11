@@ -32,6 +32,13 @@ einer festen Frequenz exakt abgleichen. Eine Vertiefung von B sollte
 deshalb nur einen dynamischen Nachlauftest gegen diesen Vergleich
 vorbereiten. Sie waere keine Wahl einer fundamentalen Mikrodynamik.
 
+Die [skalare verteilte Altersdichte](../../reports/reference/distributed_fifo_gradient_limit_2026-12-11.md)
+ist keine Alternative fuer autonome rotierende Traeger:
+Bei beschraenktem attraktivem Kern und linearer Diffusion fehlen
+lokalisierte Gleichgewichte. Monoton alternde Gewichte schliessen
+auch Wiederkehr aus. Verteiltes Schreiben darf daher nicht mit
+dem Nachweis eines aktiven Traegermechanismus gleichgesetzt werden.
+
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals
 aus. Zusaetzlich ist Speicherenergie allein wegen des Austauschs mit

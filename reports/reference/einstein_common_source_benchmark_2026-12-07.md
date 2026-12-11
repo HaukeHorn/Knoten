@@ -12,6 +12,11 @@ normierte lineare Antwort muss auch gleich- und gegenlaeufige
 Energiefluesse unterscheiden. Kein Readout nur aus Energiedichte
 und raeumlichem Druck kann das.
 
+Der [erhaltene Quadrupol-Paartest](einstein_quadrupole_pair_2026-12-11.md)
+benutzt dieselbe Normierung in einem getrennten Quantenreferenzarm.
+Er berechnet eine gemischte Phase und kontrolliert den Kontrast,
+ohne im einzelnen Zweig Gesamtmasse oder Schwerpunkt zu aendern.
+
 ## Eine Normierung, drei erhaltene Testquellen
 
 In $3+1$ Dimensionen, mit $c=1$ und Signatur $(-,+,+,+)$,

@@ -99,3 +99,8 @@ Operationen und die Messregel gesetzt. Weitere 720-Grad-Bilder
 oder ein besserer Basisreadout testen diese fehlenden Schritte
 nicht. Die [festen Algebra- und Nulltests](../../tests/test_fifo_4d_delayed_spin.py)
 benutzen die archivierten Generatoren und aendern keinen Update.
+
+Der [Gausskraft-Gegencheck](fifo_gradient_axis_response_2026-12-11.md)
+leitet zwei verschiedene antisymmetrische Reihenfolgeantworten
+aus vorbereiteten Fenstern ab. Zwei solche eingefrorenen kleinen
+Gradientenschritte liefern aber keine reine Phasenschleife.

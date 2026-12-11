@@ -57,6 +57,11 @@ trennt die exakt vorzeichenblinden 3D-Rahmen vom Zugriff auf alle vier
 internen Komponenten. Sie zeigt, wann die Altersgewichte den Kontrast
 ausmitteln und warum ein mitlaufender Empfaenger ihn bewahren kann.
 
+Der [Zwei-Achsen-Test](../../reports/reference/fifo_4d_controlled_axes_2026-12-11.md)
+trennt davon ein nichtklassisches Zweiersignal: Kohaerent geschaltete
+reelle Achsen wuerden eine gemeinsame Phase liefern; Waehlen von
+Wartezeiten der vorhandenen Regel liefert sie nicht.
+
 ```bash
 python -m experiments.current.reference.fifo_4d_delayed_spin
 pytest -q tests/test_fifo_4d_delayed_spin.py

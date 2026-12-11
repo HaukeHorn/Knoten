@@ -17,33 +17,45 @@ _DECAY = np.exp(-0.5)
 _ETA_SCALAR, _ETA_VECTOR = 16 / (3 * _DECAY), 12 * np.sqrt(2) / _DECAY
 
 
-def _readout_jacobian(path):
+def _readout(path, *, gain_scale=1.0):
     positions = path[1:]
-    directions = np.diff(path, axis=0) / np.sqrt(2)
+    steps = np.diff(path, axis=0)
+    directions = steps / np.linalg.norm(steps, axis=1, keepdims=True)
     weights = np.full(len(positions), 1.0 / len(positions))
 
     def update(x):
         return (
             x
-            - _ETA_SCALAR
+            - gain_scale * _ETA_SCALAR
             * gaussian_gradient(x, positions, weights, sigma=1.0, amplitude=-1.0)
-            + _ETA_VECTOR
+            + gain_scale * _ETA_VECTOR
             * vector_memory_force(x, positions, directions, weights, sigma=1.0)
         )
 
-    np.testing.assert_allclose(update(np.zeros(4)), 0.0, rtol=0, atol=1e-14)
+    return update
+
+
+def _readout_jacobian(update, probe):
     step = 1e-5
     return np.column_stack(
-        [(update(step * e) - update(-step * e)) / (2 * step) for e in np.eye(4)]
+        [
+            (update(probe + step * e) - update(probe - step * e)) / (2 * step)
+            for e in np.eye(4)
+        ]
     )
 
 
-def test_same_positions_different_oriented_axes_and_closed_tangent_loop():
+def _cycle_paths():
     e1, e2, e3, e4 = np.eye(4)
     sites = np.vstack((np.eye(4), -np.eye(4)))
     path_z = sites[list(_CYCLE)]
     transform = np.column_stack((e1, e4, e3, -e2))
     path_x = path_z @ transform.T
+    return path_x, path_z, sites
+
+
+def test_same_positions_different_oriented_axes_and_closed_tangent_loop():
+    path_x, path_z, sites = _cycle_paths()
     axes = []
     for path, generator in (
         (path_x, GENERATORS[0]),
@@ -54,7 +66,9 @@ def test_same_positions_different_oriented_axes_and_closed_tangent_loop():
         for site in sites:
             assert np.count_nonzero(np.all(path[1:] == site, axis=1)) == 3
         np.testing.assert_array_equal(np.sum(np.diff(path, axis=0) ** 2, axis=1), 2)
-        jacobian = _readout_jacobian(path)
+        update = _readout(path)
+        np.testing.assert_allclose(update(np.zeros(4)), 0.0, rtol=0, atol=1e-14)
+        jacobian = _readout_jacobian(update, np.zeros(4))
         np.testing.assert_allclose(jacobian, generator, rtol=0, atol=2e-9)
         axes.append(jacobian)
 
@@ -62,6 +76,43 @@ def test_same_positions_different_oriented_axes_and_closed_tangent_loop():
     np.testing.assert_allclose(
         ax @ az @ minus_ax @ minus_az, -np.eye(4), rtol=0, atol=8e-9
     )
+
+
+def test_one_history_contains_two_independently_prepared_local_readouts():
+    path_x, path_z, _ = _cycle_paths()
+    distance, repeats = 6.0, 3
+    probe_a, probe_b = np.zeros(4), distance * np.eye(4)[3]
+    path_z += probe_b
+    responses = {}
+    for sign_a in (1, -1):
+        for sign_b in (1, -1):
+            route_a, route_b = path_x[::sign_a], path_z[::sign_b]
+            history = np.vstack(
+                (
+                    route_a[0],
+                    np.tile(route_a[1:], (repeats, 1)),
+                    route_b[0],
+                    np.tile(route_b[1:], (repeats, 1)),
+                    route_a[0],
+                )
+            )
+            update = _readout(history, gain_scale=2)
+            responses[sign_a, sign_b] = [
+                _readout_jacobian(update, probe) for probe in (probe_a, probe_b)
+            ]
+
+    mass = 24 * repeats / (48 * repeats + 2)
+    cross_bound = (
+        4 * mass * _ETA_VECTOR * (distance + 1) * np.exp(-0.5 * (distance - 1) ** 2)
+    )
+    nominal = np.stack((4 * mass * GENERATORS[0], 4 * mass * GENERATORS[2]))
+    for other in (1, -1):
+        delta_a = np.subtract(responses[1, other], responses[-1, other])
+        delta_b = np.subtract(responses[other, 1], responses[other, -1])
+        np.testing.assert_allclose(delta_a[0], nominal[0], rtol=0, atol=2e-9)
+        np.testing.assert_allclose(delta_b[1], nominal[1], rtol=0, atol=2e-9)
+        assert np.linalg.norm(delta_a[1], ord=2) <= cross_bound
+        assert np.linalg.norm(delta_b[0], ord=2) <= cross_bound
 
 
 def test_finite_geometric_history_matches_head_block_with_self_orientation():

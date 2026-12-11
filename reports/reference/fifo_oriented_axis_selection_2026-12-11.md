@@ -123,3 +123,8 @@ Anteile, nicht ein neuer Kreislauf. Die
 [Festtests](../../tests/test_fifo_oriented_axis_selection.py)
 benutzen die vorhandenen Kraftfunktionen und den endlichen
 Kopf-Jacobian, keine Bahnintegration.
+
+Der [Zwei-Adressen-Vergleich](fifo_oriented_local_addresses_2026-12-11.md)
+zeigt die selektive Auslese innerhalb derselben vorbereiteten
+Spur. Fortgesetzte lokale Erneuerung und eine von der Auslese
+unterscheidbare gegenseitige Wirkung bleiben offen.

@@ -43,7 +43,12 @@ Auftraege oder Ausfuehrungsfreigaben.
    nichtlokale Traeger oder einen anders kontrollierten Grenzwert.
    Wiederoeffnung nur mit einer konkret abgeleiteten zusaetzlichen
    Traegerkoordinate, deren Kopplung nicht durch die bisherigen
-   Kontrollen erklaert wird. Eine [exakte Vorhersage aller lokalen Writes](../../reports/reference/fifo_local_prediction_identifiability_2026-12-07.md)
+   Kontrollen erklaert wird. Zwei
+   [selektiv auslesbare orientierte Anteile](../../reports/reference/fifo_oriented_local_addresses_2026-12-11.md)
+   sind in einer vorbereiteten Spur moeglich. Ohne lokale Erneuerung
+   belegt das keine eigenstaendigen Traeger, und die direkte
+   Fernkopplung nimmt mit dem Abstand ab. Eine
+   [exakte Vorhersage aller lokalen Writes](../../reports/reference/fifo_local_prediction_identifiability_2026-12-07.md)
    ist im verrauschten endlichen FIFO keine lokale Verdichtung:
    Sie benoetigt im Allgemeinen fast die gesamte Historie. Dieser
    Ausschluss trifft nicht approximative kollektive Variablen.

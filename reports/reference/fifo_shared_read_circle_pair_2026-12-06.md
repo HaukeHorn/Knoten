@@ -142,8 +142,11 @@ Die axiale Kraftbilanz hat dann kein $D>0$: Der
 Faktor $e^{-(\ell_r-\ell_a)D^2/2}$ verkleinert den Quotienten
 weiter. Das betrifft insbesondere $\theta=\pi$ und den
 Fortsetzungsversuch nahe den gewaehlten langsamen
-Einzelkreisen. Mit $\omega$ schrumpfende, nichtnullige
-Phasenversatze sind dadurch nicht allgemein ausgeschlossen.
+Einzelkreisen. Der spaetere
+[exakte Axialtest](fifo_coaxial_pair_phase_constraint_2026-12-11.md)
+schliesst Zwischenphasen auch dann aus, wenn sie mit
+$\omega$ schrumpfen. Er gilt bei festen koaxialen Zentren
+auch fuer verschiedene Radien und schliesst Gegenrotation aus.
 
 [Arbelaiz, Oza und Bush](https://doi.org/10.1103/PhysRevFluids.3.013604)
 zeigen bei Walking Droplets ebenfalls die Bedeutung der

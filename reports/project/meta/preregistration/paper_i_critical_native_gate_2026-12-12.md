@@ -64,4 +64,7 @@ eine beliebige Abweichung vom freien Arm.
 Der [Runner](../../../../paper/paper_i/scripts/critical_native_gate.py)
 hat einen getrennten Modus `--reference-only`, der keine Bahnen startet.
 Der native Modus `--native-approved-output` bleibt bis zur einmaligen
-Freigabe gesperrt. Kein Folgegate wird hiermit freigegeben.
+Freigabe gesperrt. Er startet genau einen Prozess mit fester Frist;
+`summary.json` erscheint erst nach vollstaendiger Auswertung. Der
+Abbruch nach einer gescheiterten Nullkontrolle ist mit Stellvertreterdaten
+geprueft, nicht am Grundmodell. Kein Folgegate wird hiermit freigegeben.

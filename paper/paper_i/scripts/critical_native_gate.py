@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
-from subprocess import check_output
+from subprocess import check_output, run
+import sys
 
 
 BASE = "9ce9dbf6f387a34b7251ebe984fcaa89bf33b3ef"
@@ -15,6 +17,7 @@ PANEL_STARTS = (10_000, 90_000)
 COUNT = 2048
 ALPHA_TAIL = 0.05 / (2 * 8)
 REFERENCE_GRIDS = ((4, 16, 512), (4, 32, 1024), (5, 32, 1024), (5, 64, 2048))
+TIME_LIMIT_SECONDS = 300
 
 
 def reference_row(radius: int, spatial_rate: int, time_rate: int) -> list[float]:
@@ -146,9 +149,22 @@ def run_native(output: Path, rows: list[list[float]]) -> None:
         np.save(output / "critical_positions.npy", critical, allow_pickle=False)
         result["critical"] = intervals(critical, free=False)
         result["outcome"] = classify(result["critical"]["intervals"], rows[-1], 0.20)
-    with (output / "summary.json").open("x", encoding="utf-8") as handle:
+    pending = output / "summary.json.pending"
+    with pending.open("x", encoding="utf-8") as handle:
         json.dump(result, handle, allow_nan=False, indent=2)
         handle.write("\n")
+    pending.replace(output / "summary.json")
+
+
+def run_bounded(output: Path) -> None:
+    env = os.environ.copy()
+    for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+                "BLIS_NUM_THREADS", "NUMEXPR_NUM_THREADS", "NUMBA_NUM_THREADS"):
+        env[key] = "1"
+    run(
+        [sys.executable, str(Path(__file__).resolve()), "--native-worker", str(output.resolve())],
+        env=env, timeout=TIME_LIMIT_SECONDS, check=True,
+    )
 
 
 def main() -> None:
@@ -156,12 +172,14 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--reference-only", action="store_true")
     mode.add_argument("--native-approved-output", type=Path)
+    mode.add_argument("--native-worker", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
-    rows = reference()
     if args.reference_only:
-        print(json.dumps({"grids": REFERENCE_GRIDS, "values": rows}, indent=2))
+        print(json.dumps({"grids": REFERENCE_GRIDS, "values": reference()}, indent=2))
+    elif args.native_worker is not None:
+        run_native(args.native_worker, reference())
     else:
-        run_native(args.native_approved_output, rows)
+        run_bounded(args.native_approved_output)
 
 
 if __name__ == "__main__":

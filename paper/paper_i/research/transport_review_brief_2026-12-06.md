@@ -87,6 +87,14 @@ Langzeitkoeffizienten durch $C/(n\varepsilon/R)$, gleichmaessig in $H$.
 Die bisherige PDF-Fassung von 2026-12-07 und das Manuskript bleiben
 unveraendert.
 
+**Erster nativer Abgleich.** [I-TRANSPORT-01](../../../reports/project/meta/preregistration/paper_i_critical_native_gate_2026-12-12.md#ergebnis-des-freigegebenen-aufrufs)
+besteht fuer $d=1,H=2,\varepsilon/R=1/64$ an den festen Zeiten
+$n\varepsilon/R=1,4$ in zwei Replikatgruppen. Freie Kontrolle und
+kubisches Vorhersageband bestehen; die ungesaettigte lineare
+Gegenrechnung liegt ausserhalb der Intervalle. Das ist eine
+numerische Pruefung eines festen Regimes, nicht des Langzeitexponenten
+oder des Grenzwerts fuer beliebige Horizonte.
+
 ## Abgrenzung zu unmittelbaren Vorarbeiten
 
 - [Fagan, McBride und Koralov, Gl. (2.3)](https://doi.org/10.1098/rsif.2022.0700):

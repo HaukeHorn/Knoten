@@ -1,7 +1,8 @@
 # Gate I-TRANSPORT-01: Kritischer Uebergang im kleinsten nativen Speicher
 
-Stand: 2026-12-12. Praeregistriert; einmaliger Aufruf **technisch abgebrochen**
-(siehe Abschluss unten). Kein physikalisches oder numerisches Ergebnis.
+Stand: 2026-12-12. Praeregistriert; der freigegebene Aufruf am
+vorgeprueften Ausgabeort hat **bestanden**. Der fruehere technische
+Abbruch vor dem ersten Modellschritt bleibt unten dokumentiert.
 Ein Claim aus dem [Claim-Register](../../../../docs/status/paper_claims.md#claim-register):
 Der [analytische kritische Uebergang vom leeren Start](../../../../paper/paper_i/research/critical_empty_start_crossover_2026-12-12.md)
 soll in einem festen Regime am nativen Update sichtbar sein. Ein Pass
@@ -81,7 +82,34 @@ Urteil: `technical-inconclusive`, keine Aussage ueber den Transportclaim.
 **Lernpunkt:** Den Ausgabeort mit Anlegen, Schreiben und atomarem
 Umbenennen vor der Lauf-Freigabe pruefen. Genau diese Operationen
 wurden danach in einem temporaeren Ordner unter dem freigegebenen
-Projektwurzelpfad geprueft, ohne Aufruf des Grundmodells. Ein neuer
-einmaliger Aufruf mit diesem Ausgabeort braucht eine eigene Freigabe;
-Regel, Seeds, Kriterien und Budget bleiben unveraendert. Kein 2D-Gate
-eroeffnet, kein fachlicher Abschluss im Viererzaehler.
+Projektwurzelpfad geprueft, ohne Aufruf des Grundmodells. Der Aufruf
+unten erhielt eine eigene Freigabe. Regel, Seeds, Kriterien und Budget
+blieben unveraendert. Dieser technische Abbruch zaehlt nicht.
+
+## Ergebnis des freigegebenen Aufrufs
+
+**Urteil: `pass` fuer genau $d=1,H=2,\varepsilon/R=1/64$.**
+Beide Replikatgruppen mit je 2048 Seeds bestanden die freie Nullkontrolle.
+Die vier Intervalle der freien Varianz relativ zum exakten Soll liegen
+insgesamt zwischen `0.8667` und `1.1075`, innerhalb `0.85..1.15`.
+Der kritische Arm wurde daher wie vorgesehen ausgefuehrt.
+
+| $n\varepsilon/R$ | Kubische Referenz | Gruppe 1: Mittel [Intervall] | Gruppe 2: Mittel [Intervall] | Lineare Gegenprobe |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0.23770 | 0.24156 [0.22403, 0.25910] | 0.22847 [0.21250, 0.24443] | 0.32557 |
+| 4 | 1.07183 | 1.06237 [0.99092, 1.13382] | 1.03819 [0.97087, 1.10552] | 5.30212 |
+
+Alle vier kritischen Intervalle liegen im vorregistrierten Band von
+20 Prozent um die Referenz; die groesste relative Mittelwertabweichung
+betraegt 3.88 Prozent. Die ungesaettigte lineare Gegenrechnung liegt
+an beiden Zeiten ausserhalb beider Intervalle. Die acht Intervalle
+wurden aus den archivierten Endpunkten ohne erneuten Lauf nachgerechnet.
+[Maschinelles Ergebnis](../../../../paper/paper_i/evidence/critical_native_gate_2026-12-12/summary.json),
+[freie Endpunkte](../../../../paper/paper_i/evidence/critical_native_gate_2026-12-12/free_positions.npy),
+[kritische Endpunkte](../../../../paper/paper_i/evidence/critical_native_gate_2026-12-12/critical_positions.npy).
+
+**Lernpunkt:** Im kleinsten nichttrivialen nativen Speicher trennt die
+vorab festgelegte Varianzprobe kubische Saettigung von freier Diffusion
+und ungesaettigter kritischer Spreizung; der naechste Vergleich kann
+allein die Dimension aendern. Das belegt weder einen beobachteten
+asymptotischen Diffusionsexponenten noch Formation oder Wechselwirkung.

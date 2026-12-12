@@ -44,30 +44,30 @@ Claim-Bezug und Aussagekraft pruefen, redundante oder ergebnisblinde
 Folgeversuche streichen und erst dann das naechste Gate waehlen.
 Technische Abbrueche zaehlen dabei nicht als fachliche Abschluesse.
 Bei einem Widerspruch oder Richtungswechsel frueher kuratieren.
-Der Zaehler fuer diese Runde startet bei **0/4**.
+Der fachliche Zaehler fuer diese Runde steht bei **1/4**.
 
 ## Naechster Pruefpunkt
 
-**[Gate I-TRANSPORT-01](../../reports/project/meta/preregistration/paper_i_critical_native_gate_2026-12-12.md), technischer Abbruch vor dem ersten Modellschritt:**
-Den analytischen Paper-I-Uebergang im kleinsten nichttrivialen nativen Modell pruefen:
-$d=1$, $H=2$, leerer Start, rein abstossender Gausskernel, exakt
-kritische Kopplung. Messgroesse ist die normierte Ortsvarianz zu
-vorab fixierten Zeiten $n\varepsilon/R$, verglichen mit der
-analytischen Vorhersage. Erst die freie $\eta=0$-Varianz als
-Nullkontrolle absichern; danach am unveraenderten Update den
-kritischen Arm auswerten. Kein breiter Scan; ein laengerer Speicher
-ist erst der naechste einzelne Schritt. Die dazugehoerigen Claims
-und ihre Grenzen stehen im [Register](paper_claims.md#claim-register).
-Ein beschreibbarer Ausgabeort ist vorgeprueft; ein erneuter Aufruf
-braucht eine eigene Freigabe. Der fachliche Zaehler bleibt bei 0/4.
+**[Gate I-TRANSPORT-01](../../reports/project/meta/preregistration/paper_i_critical_native_gate_2026-12-12.md#ergebnis-des-freigegebenen-aufrufs)
+abgeschlossen (`pass`).** Freie Kontrolle und kritischer Vergleich
+bestehen bei $d=1,H=2$ an beiden vorab gewaehlten Messzeiten. Der
+fruehere technische Abbruch vor dem ersten Modellschritt zaehlt nicht.
+
+**Naechster Schritt: nur die Dimension auf 2 erhoehen.** $H=2$, Kernel,
+Rauschskala, Kopplung und Messzeiten bleiben gleich; vor einem eigenen
+Gate die 2D-Grenzvorhersage pro Koordinate festlegen. Querbewegung wird
+in diesem Zweiplatzfall durch die Innovation ermoeglicht; der
+Memory-Drift bleibt parallel zum letzten Schritt. Ein laengerer
+Speicher oder ein eigendynamisches Abbiege-Gate waere ein spaeterer,
+getrennter Schritt. Ein 2D-Lauf ist noch nicht freigegeben.
 
 **Was wir aus den Umwegen behalten.** Eine Zwei-Peak-Spur ist noch
 kein Paar: Der Ringbefund trennt Auslesekoordinaten, aber nicht die
 lokale Erneuerung. Ein fehlerhafter P5-D-Ergebnisweg entscheidet
-keine Physik. Die neuen Transportsaetze liefern konkrete
-Vorhersagen, noch keine numerische Replikation im kritischen Regime.
-Weitere analytische Verfeinerungen und Varianten von Feld- oder
-Vektormodellen sind kein Ersatz fuer diesen ersten Abgleich.
+keine Physik. Der native 1D-Transportabgleich betrifft ein festes
+Regime; weitergehende Transportsaetze und alle Knotenbehauptungen
+werden dadurch nicht numerisch bestaetigt. Kein Wechsel in
+Feld- oder Vektormodellvarianten aus diesem Gate.
 
 ## Eine Liste
 

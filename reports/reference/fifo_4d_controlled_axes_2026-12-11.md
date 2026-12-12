@@ -89,6 +89,13 @@ liefert $\mathcal W=2$. Der Ein-Achsen-Arm und vollstaendig
 dephasierte Zweige liefern bei gleichen Basiswahrscheinlichkeiten
 $\mathcal W=0$. Auch die beiden Auslesematrizen sind reell.
 
+Die Schranke setzt lokale Pauli-Messungen voraus, nicht nur
+die Bezeichnung zweier klassischer Abfragen als $X,Z$. Die
+[Bell-Gegenprobe](fifo_4d_axis_bell_threshold_2026-12-12.md)
+benutzt dieselbe Schleife mit zwei Einstellungen pro Seite,
+die vor Ort unabhaengig gewaehlt werden, und gibt die
+Vorhersage bei schraegen Achsen an.
+
 **Was noch aus Memory kommen muesste.** Zwei getrennt steuerbare
 Ports und eine operationell definierte komplementaere Auslese.
 Die Aufteilung in unabhaengig zugaengliche Teilsysteme folgt

@@ -1,9 +1,551 @@
 # Paper-Claims und Status
 
-Stand: 2026-09-17.
+Stand: 2026-11-16 (bedingter orbitaler Bindungssatz; seine strikte Stabilitaetsvoraussetzung bleibt offen).
 
 Diese Datei ist das aktive Claim-Register. Sie trennt Modelldefinition,
 strukturelle Resultate, numerische Beobachtungen und Future Work.
+Seit 2026-12-12 gilt fuer neue oder neu bewertete Eintraege der
+[Gate-Zyklus](project_priorities.md#arbeiten-in-lernschritten): eine
+Claim-Frage pro Schritt, eigener Status fuer analytische und native
+numerische Evidenz und ein Lernpunkt beim Abschluss. Aeltere Befunde
+bleiben in ihrem urspruenglichen Geltungsbereich erhalten.
+
+Der [orbitale Bindungsanschluss](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_orbital_binding_2026-11-16.md)
+ist eine Implikation fuer feste innenliegende exakte Vierzyklen,
+gefuellten Speicher, nichtverschwindende Schritte und epsilon=0:
+Strikte Schur-Stabilitaet aller acht Formmultiplikatoren impliziert
+lokale exponentielle orbitale Anziehung und persistente lokale
++1-Defektbindung. Die strikte Voraussetzung ist nicht nachgewiesen.
+Die Konstruktion behaelt neun nichtlineare Formkoordinaten und braucht
+keine inverse FIFO-Karte. Ein konkreter Radius, Entstehung aus leerer
+Memory, gaussische Rauschlebensdauer, Ladung, Masse und Quantenstruktur
+folgen nicht. Die Lyapunov-Metrik ist keine physikalische Energie;
+Spiegelungsphasen sind weder Gegenladung noch Spin 1/2.
+
+Die [Pruefvorbereitung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/flat_memory_stability_preflight_2026-11-16.md)
+ist ein Methodenbefund, kein Resultat fuer den festen positiven
+Vertreter. Das Intervallkriterium kann nur hinreichendes lokales
+Formwachstum am analytischen reell parametrisierten Orbit bescheinigen.
+Die gerundete Implementierung und ihre Eigenwerte bleiben Diagnostik;
+bestandene notwendige Kriterien sind kein Stabilitaetszertifikat.
+Synthetische Runnertests und der alte negative Kontrollorbit ersetzen
+nicht die ausstehende Autorenfreigabe oder Zielauswertung. Keine neue
+Trajektorie, Ladungsidentifikation oder Aenderung an Paper I.
+
+Der [Acht-Formmoden-Abgleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_shape_quotient_2026-11-16.md)
+leitet am exakten nichtplanaren H_s=H_v=4-Vierzyklus die Faktoren
+lambda*(lambda^2-1)*(lambda^2+1)^2 und den monischen Restgrad acht
+her. Nur die nachgewiesenen Symmetrierichtungen und die redundante
+aelteste Schrittlaenge werden entfernt; weitere Null- oder
+Einheitskreiswurzeln bleiben im Formquotienten. Produktbetrag ueber
+eins oder Spurbetrag ueber acht beweisen Wachstum, kleinere Werte
+allein keine Stabilitaet. Die geschlossenen Formeln setzen den
+angegebenen Gausskernel voraus. Gemeinsame reskalierte Modelle
+besitzen gleiche Ableitungen; das ist keine weitere Symmetriemode
+bei festen Parametern und kein Massenbegriff. Der schnelle
+Vergessensgrenzfall ist bei fester Geometrie instabil, betrifft aber
+nicht den innenliegenden hohen-q-Zieltest. Keine Auswertung des
+angefragten positiven Vertreters oder neue Teilchenbehauptung.
+
+Der [positive Vierphasen-Existenzsatz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/flat_memory_cycle_2026-11-16.md)
+gilt fuer konsistente gefuellte rauschfreie H_s=H_v=4-Historien,
+Einheitsdeposition und den bereits zulaessigen rein attraktiven
+Skalarkernel mit Delta-Deposition und sigma_att=sigma_vector.
+0<h<r/2 liefert eine offene Geometriefamilie; skalare Retention
+und positive Gains sind daraus abgeleitete Bedingungen, nicht
+unabhaengige Vorhersagen. Die eindeutige regulaere Feldnullstelle
+hat +1-Index und fuer q>exp(-tau_*) eine strikte Innenlage in der
+Memory-Huelle entlang der exakten Bahn. Dies beweist keine
+Stoerungsstabilitaet, kein Erhaltungsprinzip und keinen elektrischen
+Quellenport. Die minimale Klasse besitzt weiterhin keine regulaere
+-1-Gegenladung. Uneigentliche Ein-Schritt- und eigentliche
+Zweischrittrotation sind zu unterscheiden. Der Satz widerspricht
+weder dem regulaeren Tetraederausschluss noch dem Fixraum-No-go.
+Keine neue Simulationsregel, keine Parametersuche und kein Ziellauf;
+ein voller lokaler Stabilitaetstest ist nur angefragt. Keine
+Teilchenidentifikation, Quantenstatistik oder Aenderung an Paper I.
+
+Die [volle lokale History-Ableitung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_history_response_2026-11-16.md)
+gilt fuer deterministische gefuellte konsistente Alignment-Historien
+mit nichtverschwindenden aktiv gewichteten Einheitsdepositionen.
+Sie ist keine Aenderung der Regel oder Stabilitaetsklassifikation.
+Die exakte Nichtinvarianz des Abstand-plus-Axialtranslation-Unterraums
+ist am bereits bekannten negativen-Gain-Kontrollorbit bewiesen, nicht
+fuer jede Zweiphasenloesung. Isolierte Achsenableitungen definieren
+ohne Abschlussnachweis keine Floquet-Multiplikatoren. Eine vorgegebene
+Zwischenphase darf die wirkliche Zwischenhistorie nicht ersetzen.
+Der Literaturabgleich prueft die Methodik eines anderen Agentenmodells,
+nicht dessen Stabilitaetszertifikat oder einen FIFO-Transfer.
+Kein positiver Existenzbefund, kein allgemeines Instabilitaets-No-go,
+keine elektrische Ladung und keine Aenderung an Paper I.
+
+Der [Zweiphasen-Rueckstellsatz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_two_phase_balance_2026-11-16.md)
+gilt fuer beschraenkte rauschfreie relative Zweiphasenwiederkehr mit
+verschiedenen Achsenhoehen, nativen Einheitsrichtungen, positivem
+geometrischem Vergessen und Gauss-Vektorreadout. Die positive
+Determinantenreserve ist bewiesen fuer H_v=2N oder 2N+1 mit Q^N=I,
+den getrennten untrunkierten Vergleich und eine hinreichende
+endliche Tailklasse. Beliebige Resthorizonte sind nicht pauschal
+klassifiziert. Der Ausschluss des reinen Vektorkanals verlangt
+eta_vector>=0; die repulsive Skalar-Erweiterung eta_scalar>=0.
+Negative Gains bleiben ausserhalb dieses Ausschlusses. Die attraktive
+Staerkeschranke setzt nichtnegative Skalaramplituden voraus und
+verwendet bei Gaussdeposition effektive Parameter. Sie ist kein
+Gain-Vorschlag und keine hinreichende Existenz-/Stabilitaetsbedingung.
+Die vier Querkomponenten, Defekt-/Kernbindung und volle History-
+Stabilitaet sind nicht damit erledigt. Kein Beweis externer QFT-
+Notwendigkeit, keine Ladung und keine Aenderung an Paper I.
+
+Der [Fixraum-/Phasensatz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_rigid_regeneration_2026-11-16.md)
+betrifft regulaere Punktdefekte des positiv gewichteten gerichteten
+Gaussreadouts. Der Ein-Schritt-Ausschluss setzt eine gemeinsame
+eigentliche Rotation und ungerade Dimension voraus, nicht bloss
+irgendeine wiederkehrende Bahn. Fuer m-Schritt-Wiederkehr ist
+min(m,H)>=dim ker(I-Q)+1 notwendig. Die positive Jacobian-Reserve
+erzwingt zudem eine Mindestabweichung von starrer Ein-Schritt-
+Regeneration. Kein Existenz-/Stabilitaetssatz fuer m=2, keine neue
+Simulationsregel oder Wahl der Zweiphasenparameter. Die zwei
+Altersklassen sind weder zwei Teilchen noch Spin 1/2. Uneigentliche
+Transformationen, gerade Dimension ohne Fixraum und nichtstarre
+Zustaende werden durch den Ein-Schritt-Satz nicht ausgeschlossen.
+Der Literaturvergleich betrifft ein anderes Mehragentensystem;
+dessen Stabilitaetszertifikat wurde nicht reproduziert. Keine
+allgemeine Alignment-Instabilitaet, Dimensionsauswahl oder elektrische
+Quellenwirkung abgeleitet. Keine Aenderung an Paper I.
+
+Der [Fortsetzungs-/Skalierungsbefund](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_defect_transport_2026-11-16.md)
+ist dreigeteilt: hinreichendes Ein-Schritt-Kontraktionskriterium fuer
+einen regulaeren Defekt samt Kernrelativfehler; Unstetigkeit der
+Einheitsdeposition am Nullinkrement bei festem Gewicht; O(sqrt(h))-
+L2-Grenze des erzeugten Vektorfelds bei idealem unabhaengigem
+Gaussrauschen epsilon=sigma_B sqrt(h), q=exp(-gamma h), festem M/ell
+und gleichmaessig beschraenktem vorhersehbarem Drift. Die letzte
+Aussage schliesst keine beliebige Anfangshistorie ein; der Anschluss
+an bewegte Orte verlangt Straffheit und folgt erst aus dem separaten
+Kompaktheitsargument. Weder universelles Verschwinden topologischer
+Indizes noch ein alternativer normierter Grenzprozess ist bewiesen.
+Keine physikalische Zeitinterpretation, Gain-/Massenreskalierung oder neue Deposition
+gewaehlt. Ein-Schritt-Eindeutigkeit ist keine Mehrschritt-Stabilitaet,
+der geometrische Memory-Schwerpunkt keine physikalische Masse.
+Keine elektrische Ladung, QFT-Ableitung oder Aenderung an Paper I.
+
+Die [Zwei-Term-Inkompatibilitaet](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/nonminimal_kernel_obstruction_2026-11-16.md)
+gilt fuer den festen geometrischen/vektoriellen Zeugen a=1,b=5,
+sigma_vector=1,q=99/100, starre Achtfolge, rauschfreies Alignment
+und Horizonte aus ganzen Perioden. Sie erfasst alle nativen skalaren
+Retentionsfaktoren, konstanten reellen Gains und Double-Gaussian-
+Parameter einschliesslich isotroper Gaussdeposition. Die notwendigen
+Kraftwerte sind keine angepassten Modellparameter; ihre formale
+Bewegungsbilanz ist kein Existenzpass des unvereinbaren nativen Kernels.
+Andere Geometrien, Vektorbreiten/Retentionsfaktoren, Resthorizonte,
+mehr Kernelterme oder nichtperiodische Zustaende sind nicht durch
+diesen Satz klassifiziert. Kein allgemeiner Ausschluss dynamischer
+Defekte, keine Notwendigkeit externer QFT-Felder und keine Aenderung
+an Paper I. Das endliche rationale Zertifikat ist kein unabhaengiger
+mathematischer Review oder maschinenverifizierter Gesamtbeweis.
+
+Der [Zweischalen-Ausschluss](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/nonminimal_memory_recurrence_2026-11-15.md)
+setzt die angegebene starre Tetraederfolge, Einheitsrichtungen,
+rauschfreies Alignment, gleiche Retention 0<q=s<1 und H_s,H_v aus
+ganzen Achtperioden voraus. Er gilt fuer jeden konstanten reellen
+Vektorgain und radialen glatten skalaren Kernel, nicht fuer alle
+Memory-Orbits. Die Residualschranke >7/3 betrifft die beiden festen
+Phasen bei a=1,b=5,sigma_vector=1,q=99/100, keine parameterunabhaengige
+Umgebung deformierter Orbits. Die notwendige Retention s<1/4000 bei
+getrenntem Vergessen ist kein vollstaendiger Existenznachweis oder
+physikalisch begruendeter Parameterwert. Unvollstaendige Perioden,
+andere Geometrien und nichtperiodische gebundene Zustaende bleiben offen.
+Keine Herleitung der Notwendigkeit externer Felder, keine neue
+Stabilitaetsklassifikation und keine Aenderung an Paper I.
+
+Der [nichtminimale Existenzsatz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/nonminimal_memory_defects_2026-11-15.md)
+betrifft feste konstruierte gefuellte H=8-Historien mit q=99/100,
+Einheitsrichtungen und sigma_vector=1. Er beweist einen lokalisierten
+regulaeren -1-Defekt und einen separaten lokalisierten +1-Kontrollfall
+bei gleichen Parametern. H=8 ist ausreichend, nicht als minimal bewiesen.
+Der zusaetzliche Grad +2 im aeusseren Ring des negativen Kontrollfelds
+ist keine bestimmte Zahl regulaerer Einzeldefekte und keine Neutralitaet.
+Kleine statische Stoerungsrobustheit und negativer Ortsjacobian des
+eingefrorenen Felds sind weder native zeitliche Erhaltung noch volle
+Formstabilitaet. 3D bleibt Input; Indexquantisierung ist keine Herleitung
+elektrischer Ladung, Materie, Spin oder QFT. Gausskernel erlauben keinen
+automatischen Transfer statistischer Zufallsfeld-Abschirmtheoreme.
+Keine neue Regel, Zielsimulation oder Aenderung an Paper I.
+
+Der [Rekurrenzbefund](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_defect_recurrence_2026-11-14.md)
+trennt drei Aussagen: Die Vorzeichenklassifikation betrifft alle
+minimalen bahnkonsistenten Gaussreadouts mit positiven Gewichten;
+der Existenz-Ausschluss nur regulaere Tetraeder-Vierperioden mit
+nichtnegativem Vektorgain und Horizonten aus ganzen Vierperioden;
+das Instabilitaetszertifikat nur den vollstaendig angegebenen negativen
+Gain-Kontrollfall mit H_s=H_v=4. Die Klasse mit negativem Vektorgain wird weder
+allgemein ausgeschlossen noch als neue physikalische Kopplung gewaehlt.
+H>=5 in 3D ist fuer beide Indexvorzeichen eine notwendige Huerde;
+die neue H=8-Konstruktion schaerft sie nicht auf ein Minimum.
+Speicherbeitrag ist kein Teilchenlabel. R mit
+det R=-1 ist keine eigentliche Rotation und liefert keinen Spinbefund.
+Keine Herleitung von Elektrizitaet, QFT oder Gravitation und keine
+Aenderung an Paper I.
+
+Der [Simplex-Defektsatz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_defect_charge_2026-11-14.md)
+betrifft eine konstruierte bahnkonsistente Historie, keinen nativen
+Attraktor. Sein Index +1 bleibt bei kleinen Zustandsstoerungen lokal
+erhalten, nicht automatisch beim diskreten Update. Der Verlustsatz
+gilt fuer H_vector=4, regulaere Tetraeder-Eckenfolge, positiven
+Alignment-Gain und ausgeschalteten skalaren Drift/Rauschen, mit der
+angegebenen offenen Inkrementreserve. Kein allgemeiner Ausschluss
+anderer Sektoren. Drei Richtungen reichen nicht fuer einen regulaeren
+3D-Punktdefekt; dies ist keine Aussage gegen drei zusammengesetzte
+Knoten. Dimension, negative Gegenladung, physikalischer Strom und
+elektrische Kopplung sind nicht hergeleitet. Keine Aenderung an Paper I.
+Die ergaenzte Skalar-Schwelle gilt nur fuer den angegebenen einen
+Schritt aus regulaerer Geometrie. Die erneut existierende Nullstelle
+muss nicht nahe der Historie bleiben; im festen Kontrollfall liegt
+sie weit ausserhalb. Keine iterative Anwendung der Schwelle oder
+Behauptung eines lokalisierten, geschuetzten Kerns.
+
+Die [Normalantwort-Fortsetzung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_core_phase_bridge_2026-11-11.md#6-dynamischer-anschluss-normalantwort-und-ladung)
+betrifft den rauschfreien, gefuellten, bahnkonsistenten Alignment-Kanal
+an planaren Historien mit nichtverschwindenden aktiven Schritten.
+Der Ein-Schritt-Jacobian ist kein Floquet-Nachweis und die binary64-
+Auswertung kein Intervallzertifikat. Kippfaktoren gelten nur am wirklichen
+Kreisorbit; positive Translationssteigung beweist keine Stabilitaet.
+Die Intensitaetsbilanz widerlegt nur deren automatische Erhaltung,
+nicht alle denkbaren Ladungsdefinitionen. Ein stetiger erhaltener Wert
+ist im Einzugsgebiet eines einzelnen periodischen Attraktors konstant;
+ein fester Artenwert wird dadurch nicht ausgeschlossen. Keine neue
+Memory-Regel, kein ausgefuehrtes Zielpanel und keine Teilchenidentifikation.
+
+Der [Memory-/Kernphasenanschluss](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_core_phase_bridge_2026-11-11.md)
+leitet einen komplexen Modenreadout, keine Quantenamplitude oder lokale
+Eichsymmetrie her. Seine Nichtabschluss- und Entwindungsbeispiele gelten
+fuer die angegebene endliche Displacement-Klasse; keine allgemeine
+Unmoeglichkeit kollektiver Topologie und kein beobachteter Zerfall.
+Der Witten-Referenzvertrag setzt Felder, Raumzeit und Kopplungen voraus.
+Seine On-shell-Erhaltung ist nicht native FIFO-Erhaltung, klassische
+Ladung nicht automatisch quantisiert. Vakuumkontrolle und lineare
+Kondensationsbedingung beweisen keine stabile Schleife oder Spin 1/2.
+Keine Referenzparameter gewaehlt und keine neue Ausfuehrungsfreigabe.
+
+Die [Mischkopplungsfortsetzung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/field_stabilization_channels_2026-11-10.md#6-konkreter-anschluss-mischkopplung-mit-kernstrom)
+schliesst einen A-Strom kinematisch, nicht die vollstaendige Wirkung
+oder gekoppelte Dynamik. Bulk-Teilcharge ist keine Gesamtladung. Die
+Herleitung setzt Defektgeometrie, regulaeres X ohne Monopole und den
+angegebenen Rand voraus. Kompakter Kernzustand und dessen erlaubte
+Perioden waeren Inputs; kein Ladungsquant, Elektronenspin oder
+Fermionfeld daraus emergiert. Kein allgemeines No-go fuer topologische
+Ladung und keine Uebernahme von Weak-Gravity-Vermutungen als Beweis.
+
+Der [Feld-/Quellenabgleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/field_stabilization_channels_2026-11-10.md)
+beweist weder allgemeine Feld-Destabilisierung noch die Notwendigkeit
+zweier Eichfelder. Die Schur-Kruemmung gilt fuer eine stationaere
+Energieklasse, nicht unmittelbar fuer FIFO-Orbits. Nullraum und
+Quellenprojektion betreffen kanonisch normierte lineare abelsche
+Referenzkanaele; das Neutralitaetskorollar setzt ausschliesslich minimale
+Stroeme der kondensierten Spezies voraus. Nichtminimale oder weitere
+geladene Quellen bleiben offen. Keine native Ladungs-, Spin-, QFT- oder
+Gravitationsherleitung; kein neuer Lauf und keine Aenderung an Paper I.
+
+Der [datengebundene Einstieg](../reference/hydrogen_benchmark.md#datengebundener-einstieg-statt-freier-parametersuche)
+reduziert den geplanten Modellvergleich durch reale Referenzbedingungen,
+leitet aber keine FIFO-Parameter aus QCD ab. Ein angepasstes
+Massenverhaeltnis ist keine Massenvorhersage. Insbesondere gelten weder
+Pauli als klassischer Zusatz-Abstossungskernel noch laufende Quarkmassen
+als additive Proton-Massenanteile. Ein-Knoten-plus-Feld und AAB/uud sind
+offene Modellansaetze; der vorbereitete antipodale Paarlauf bleibt
+ungestartet und ist seit dem 2026-11-09 vorerst zurueckgestellt.
+
+Die [neue Paar-Intervallmethode](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/antipodal_pair_method_2026-11-08.md)
+zertifiziert einen kleinen konstruierten H=2-Testorbit und dessen
+gemeinsame normale Instabilitaet. Das ist eine Methoden-Gegenprobe,
+kein physikalisch ausgewaehlter Knoten oder H1200-Befund. Der lokale
+Nullstellennachweis betrifft nur Radius und Winkel in einer festen Box;
+keine globale Eindeutigkeit, volle Stabilitaet oder neue Quantenaussage.
+Der [folgende Einmal-Laufvorschlag](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/antipodal_pair_attempt_proposal_2026-11-08.md)
+ist nur vorbereitet und technisch klein getestet. Seine vorgeschlagenen
+gleichen additiven Gains erhoehen die Zeilensumme auf 0.30; sie sind
+kein schon akzeptierter physikalischer Parameter oder Stabilitaetsbefund.
+Kein neuer H1200-Root, kein Spektrum oder Ziellauf daraus berichtet.
+
+Der [kollektive Stabilitaetsabgleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/collective_memory_stability_2026-11-07.md)
+beweist eine gemeinsame Instabilitaetsuebertragung nur fuer identische
+deckungsgleiche Historien mit gleicher gesamter Lesestaerke. Der
+N-Ausdruck ist eine deklarierte algebraische Verallgemeinerung des
+vorhandenen Paars, kein neuer implementierter Vielknotennachweis.
+Phasenversetzte Zielpolygone bleiben Ansaetze mit offener Existenz- und
+Stabilitaetspruefung. Ihr negatives Steigungskriterium ist hinreichend
+fuer Instabilitaet; ein nichtnegativer Wert ersetzt keinen vollen Modentest.
+Die antipodale Paaranalyse ergaenzt einen hinreichenden Abklingsatz nur
+fuer den gemeinsamen Normalblock sowie die uebrigen Blockformeln;
+kein bekannter nativer Orbit besteht damit schon die Gesamtpruefung.
+Die Gegenpruefung vom 2026-11-08 schliesst die Positivitaetsvoraussetzung
+dieses Satzes fuer den identischen Ankerkernel im Bereich
+$r\theta<6/13$, $H-1\geq\lceil\pi/\theta\rceil$ mit positiven
+Altersgewichten aus. Dies ist kein Instabilitaetsbeweis: Signierte
+Koeffizienten koennen ein stabiles Spektrum besitzen. Die Archivzuordnung
+liest ausschliesslich gespeicherte Parameter; kein neuer Paarroot,
+Koeffizientensatz oder Bahnlauf und keine neue Modellregel.
+Eine vorhandene attraktive Kreuzantwort bei festgehaltener Geometrie
+ist keine Stabilisierung eines tatsaechlichen Orbits. Orbitierende
+Troepfchenpaare aus der Referenz haben andere Dynamik und aeusseren
+Antrieb; geometrische Ortsphase und Auftreffphase bleiben getrennt.
+Die archivierte H=1200-Instabilitaet erzwingt weder weitere Knoten noch
+ein quantisiertes Feld. Klassischer Schwingungsstillstand aus der gelesenen
+Referenz ist kein Knoten-, Spin-, Quark- oder Quantenfeldresultat.
+Keine neue Modellregel oder Zielsimulation; keine Aenderung an Paper I.
+
+Der [lineare Memory-Quantenvergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/linear_memory_quantum_closure_2026-11-06.md)
+gilt fuer seinen expliziten kontinuierlichen Zweizustandsprozess,
+nicht bereits als kontrollierter Langzeittransfer vom nichtlinearen FIFO.
+Gleiches $p,j$ identifiziert keine allgemeine gemischte Quantendichtematrix;
+der Doppel-Praeparationskontrast betrifft die gepruefte reine skalare
+Phasenzuordnung. Die diffusive freie Ausbreitung schliesst den festen
+linearen Ortsreadout als exakte geschlossene freie Quantendynamik fuer
+alle Zeiten aus, nicht offene Systeme, andere Readouts oder singulaere
+Grenzgaenge. Keine neue Modellwahl, Quantisierung oder Zielsimulation.
+
+Der [stochastische Quantenabgleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/stochastic_quantum_bridge_2026-11-06.md)
+enthaelt Referenzalgebra und einen begrenzten Primaerquellenabgleich,
+keine native Schroedinger-Herleitung. OU-Imaginarzeit und unitarrer
+Referenzpropagator, stationaere Dichte und Transienten sowie lokale
+Stroemung und globaler Phasensektor bleiben getrennt. Die Ringkontrolle
+gilt fuer ihren festen spinlosen Randvertrag, nicht als allgemeines
+No-go fuer stochastische Quantenmodelle. Fruehe historische Zusagen
+werden unter Beruecksichtigung der spaeteren Korrekturen desselben
+Chats eingeordnet; keine neue Quanten-, Massen- oder Wasserstoffbehauptung.
+
+Die [Umlaufgrenzen](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/loop_flux_limits_2026-11-05.md)
+sind bedingte Readout- und Ensembleaussagen. Gleichgewichtung im
+Langmemory-Grenzgang setzt eine periodische Historie voraus; endlicher
+Tail, Punkt-/Linienfehler und Normierung bleiben explizit. Der
+spektrale Ausschluss gilt fuer unabhaengig platzierte, euklidisch
+geschlossene Loops mit endlichem staerkegewichteten Geometriemoment,
+nicht fuer alle kollektiven Phasen oder Quantenfelder. Ein passendes
+normiertes Winkelbild allein ist kein Coulomb-Nachweis. Keine neue
+Stabilitaets-, Ladungs-, Quanten- oder Gravitationsbehauptung.
+
+Der [kollektive Ladungsabgleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/collective_charge_constraints_2026-11-05.md)
+enthaelt bedingte Graphalgebra und ein Gegenbeispiel fuer den naiven
+FIFO-Linienflussanschluss. Globale Neutralitaet, lokale Defekte,
+Ganzzahligkeit, freie Energie, aeussere Dimension und Quantenstruktur
+sind verschiedene Anforderungen. Weder der Graph noch eine passende
+Zustandsverteilung oder ein Quantenfeld wurde aus Memory hergeleitet.
+Der fehlende Fernschwanz einzelner Gaussquellen schliesst kollektive
+Phasen nicht allgemein aus. Keine neue Dynamik oder Zielsimulation;
+kein Claim zu elektrischer Ladung, Spin, Bindung oder Gravitation.
+
+Der [topologische Bestandsabgleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/topological_state_contract_2026-11-04.md)
+liefert ein explizites Gegenbeispiel gegen die automatische Interpretation
+der gerichteten Gaussmemory als globales S2-Feld mit festem Rand. Er
+schliesst nicht alle speziell konstruierten Felder oder effektiven
+Sektoren aus. Bekannte Hopf-Energien und FR-Quantisierung sind hier
+Referenzannahmen, keine Memory-Ableitungen. Keine neue Zielsimulation,
+physikalische Ladung, Spinquantisierung oder Modellwahl.
+
+Die [Grenzfallanalyse](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/fading_memory_limits_2026-11-04.md)
+schliesst unter ihren Volltraeger-/Zustandsraumannahmen auch fuer
+untrunkierte exponentielle Memory nichtkonstante stetige exakte
+Invarianten aus. Stetigkeit bezieht sich auf Ort und Wasserstein-2-
+Memory, nicht auf beliebige moegliche physikalische Zustandsraeume.
+Unstetige Informationslabels sind ausdruecklich nicht ausgeschlossen;
+ein Gegenbeispiel wird angegeben. Keine globale Mischung, keine
+ungezwungene Bahnkontraktion und keine universelle Widerlegung
+topologischer Ladungen. Kein neuer Ziellauf oder Modellast.
+
+Die [Strom-/Invariantenpruefung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_current_invariants_2026-11-04.md)
+trennt exakte FIFO-Massenerhaltung von elektrischer Ladung. Gerade
+Umverteilungspfade sind eine gewaehlte Stromdarstellung, kein neuer
+Transportmechanismus; divergenzfreie Anteile sind nicht festgelegt.
+Der Ausschluss nichtkonstanter exakter Zustandsinvarianten gilt nur fuer
+festes endliches H, uneingeschraenkte Koordinaten, endlichen Drift und
+ideales unabhaengiges vollrangiges Gaussrauschen bei Erhaltung fuer
+jeden Start. Keine Aussage fuer entartete/rauschfreie oder unendliche
+Grenzen; kein allgemeines No-go fuer effektive Ladung oder Gegenladungen
+bei konstantem Gesamtwert. 19 konstruierte Kontrollen ergaenzen, ersetzen
+aber nicht den analytischen Beweis. Keine neue Dynamik oder Zielbahn.
+
+Die [Energie-/Fernfeld-Bestandspruefung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/interaction_structure_inventory_2026-11-02.md)
+ist ein begrenzter Code-/Theorieaudit der benannten vorhandenen
+Architekturen. 15 kleine Kontrollen pruefen Quellenzaehler, statische
+Antworten, Parameterrand und Energiekonventionen. Kein allgemeines
+No-go fuer kollektive Phasen oder andere Modelle. Gaplosigkeit,
+positive Feldenergie und eine passende Ladungs-/Paarvorzeichenregel
+sind verschiedene Anforderungen. Keine neue Memory-Dynamik oder
+abgeleitete elektrische Ladung, Masse, Bindung oder Gravitation.
+
+Der [Gaussvergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_pair_gaussian_readout_2026-11-02.md)
+ist analytisch exakt fuer den nichtlinearen Readout des deklarierten
+linearen Vergleichs, numerisch in binary64 ausgewertet. Die native
+Verteilung wird nicht als gaussverteilt vorausgesetzt. 17 kleine Kontrollen
+und die feste Erwartungswertrechnung erzeugen keine Zielbahnen.
+Die winzige Vergleichskorrektur ist nicht gegen den vorhandenen
+Modelltransferfehler aufgeloest. Nullmittel-Blindheit ist eine
+Observablengrenze, keine Abwesenheit von Kopplung. Keine neue
+Masse, Energie, Ladung, Bindung, Quantisierung oder native Signifikanz.
+
+Die [endliche Bahnschranke](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_pair_path_envelope_2026-11-01.md)
+ist ein bedingter analytischer Nichtaustrittssatz fuer das identische,
+reziproke, global attraktive Gauss-Paar mit geometrischem FIFO und
+idealen unabhaengigen Gaussinnovationen. Die feste numerische
+Auswertung schliesst, ist aber kein Rundungszertifikat des Simulators.
+18 kleine Tests sind keine neuen Zielbahnen. Nullsetzen seltener
+Budgetverletzungen mit expliziter Verzerrungskontrolle ist keine
+nachtraegliche Auswahl guter Laeufe. Das Beispielpanel bleibt fuer den
+gewaehlten Hoeffding-Nachweis zu klein; kein Signifikanz-, Stationaritaets-,
+Unabhaengigkeits-, Bindungs-, Teilchen- oder Emergenzclaim.
+
+Der [Geometrie-/Statistikanschluss](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_pair_geometry_statistics_2026-11-01.md)
+liefert algebraische Fehlerbilanzen und einen bedingt erwartungstreuen
+Vergleich unabhaengiger Gesamtlaeufe. 16 kleine Kontrollen sind keine
+nativen Paarbefunde. Die allgemeine Hoeffding-Anwendung ist gueltig unter
+ihren Annahmen, aber fuer das kleine Beispielpanel uninformativ. Kein
+Signifikanz-, Unabhaengigkeits-, Langzeit- oder neuer Emergenzclaim.
+
+Die [lineare Fehlpositivkontrolle](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_pair_diagnostic_preflight_2026-10-29.md)
+ist eine algebraische Identifizierbarkeitsgrenze des mittleren Readouts,
+kein Gegenbeweis gegen eine effektive lineare Wechselwirkung. 14 neue
+kleine Tests pruefen die Aufspaltung in Rand-/Produktkontrastterme.
+Die archivierte Anfangsgeometrie liefert nur eine Ein-Zustands-Restschranke.
+Weder ein kleiner Mittelwertfehler noch die `expm1`-Auswertung liefern
+statistische Power, Unabhaengigkeit, physikalische Masse oder neue Dynamik.
+
+Der [Paararchiv-Audit](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_pair_archive_audit_2026-10-29.md)
+stellt fehlende dichte gemeinsame Bahndaten in den geprueften Ausgaben
+fest, keinen Fail der Mittelungshypothese. Neun neue synthetische Checks
+decken Dateistruktur, FIFO-Rekonstruktion und Informationsverlust ab.
+Die endliche Fensteridentitaet samt Randterm ist algebraisch, kein
+Stationaritaets- oder Ergodizitaetsnachweis. Keine neuen Emergenzclaims.
+
+Die [endliche Paarantwort](../reference/memory_pair_finite_separation.md)
+liefert eine Tayloridentitaet mit kontrolliertem Rest und einen
+**bedingten** statistischen Anschluss an die bekannte Wolkenfaltung.
+Stationaere, zwischen den Traegern unabhaengige innere Prozesse mit
+festgehaltenen Referenzcentern liefern eine reziproke mittlere Antwort
+nach deklarierter Normierung. Phasengekoppelte Gegenbeispiele zeigen,
+dass Stationaritaet allein nicht reicht. Zehn synthetische Checks sind
+keine nativen stabilen Bahnen, kein Ergodizitaets-/Mittelungsbeweis und
+keine neue Hamilton-, Massen-, Bindungs- oder Quantenherleitung.
+
+Die [Lesepotential-/FIFO-Bilanz](../reference/memory_pair_energy.md) ist
+eine exakte algebraische Identitaet mit acht synthetischen Kontrollen.
+Das zugrunde liegende Lesepotential ist im allgemeinen nativen Modell
+keine erhaltene oder monoton fallende Gesamtenergie; ein konstruiertes
+Gegenbeispiel benoetigt weder Bewegung noch Rauschen. Der engere Ausschluss
+einer konstant-diagonalen reinen Gradientenrealisierung betrifft nur den
+lokalen Vierzustandsvergleich in den angegebenen Koordinaten. Keine
+allgemeine Unmoeglichkeit einer physikalischen Energie, keine Waerme-,
+Massen- oder Bindungsvorhersage und keine neue Paper-I-Behauptung.
+
+Die [Memory-Paarreduktion](../reference/memory_pair_reduction.md) ist ein
+begrenztes analytisches Resultat: exakte Center-Identitaet mit FIFO-Rand
+und nichtlinearem Rest, bedingte reziproke Filterenergie und Anwendung
+einer bekannten Vierzustands-Spektralschranke. 14 synthetische Checks
+pruefen die Zuordnung. Weder physikalischer Kraft-/Arbeitsport noch
+Teilchenmasse, Spin oder Quantenzustand sind damit hergeleitet. Der
+attraktive lokale kontinuierliche Abschluss besitzt keine freie schwach
+gedaempfte komplexe Normalmode; auf das volle FIFO, negative Kruemmungen
+und nichtlineare endliche Abstaende wird dies nicht uebertragen.
+Keine Erweiterung der Paper-I- oder Emergenzclaims.
+
+Der gekoppelte Gauss-Solver ist an synthetischen Aufgaben und dem
+exakten 6D-Oszillator verifiziert. Diese Methodenbefunde sind weder
+eine AL1-Nukleonloesung noch neue Materie-/Emergenzclaims. Die separat
+genehmigten [AL1-Ziellaeufe](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/nucleon_al1_attempt1_2026-10-28.md)
+sind danach einmalig ausgefuehrt worden. Beide bestehen die endliche
+Konsistenzpruefung; $E_N=930.733$ MeV und $E_\Delta=1242.106$ MeV sind
+Modellenergien mit eingesetzten Quarkmassen und Energieoffset. Die
+Reihenfolge ist nur fuer die getesteten endlichen Sektoren gestuetzt.
+Keine Kontinuumsfehlerschranke, Quanten-/Confinementherleitung oder
+Memory-Emergenz. Der grosse nichtrelativistische Geschwindigkeitsproxy
+und das verschlechterte magnetische Verhaeltnis bleiben Gegenbefunde
+zur physikalischen Praezisionsdeutung. Keine weitere Ausfuehrung genehmigt.
+
+Der [AL1-Referenzvertrag](../reference/nucleon_spatial_reference.md)
+enthaelt eine analytisch und synthetisch gepruefte Nichtabgeschlossenheit
+des festen Spin-/Flavor-Produktansatzes sowie einen statischen
+Energieoffset-Abgleich mit DeepQuark. Beide Aussagen sind Methodenbefunde
+innerhalb vorausgesetzter Quantenphysik. Sie selbst berechnen noch keinen
+raeumlichen Nukleonzustand; dieser stammt aus dem oben getrennt
+berichteten Panel. Kein atomarer Beitrag wurde berechnet, keine
+Erweiterung der Paper-I- oder Emergenzclaims.
+
+Die [Quark-Referenzkontrolle](../reference/matter_reference_contract.md)
+ist nach ausdruecklicher Autorenentscheidung implementiert und geprueft.
+Spinoren, Flavor/Ladungen, Farbe, S-Wellen-Symmetrie und Sektorwahl sind
+Inputs. Reproduzierte Zustandsalgebra und das bekannte einfache
+Momentenverhaeltnis $-2/3$ sind **Referenzresultate**, keine Ableitung aus
+Memory. Die rund 2.67-prozentige Abweichung des Verhaeltnisses vom
+Messvergleich bleibt stehen. Keine raeumliche Quarksimulation, kein
+Confinement-, Massen-, Elektronen- oder Zerfallsnachweis.
+
+Der [Wasserstoff-Zielbenchmark](../reference/hydrogen_benchmark.md) ist
+Future Work: Masse aus Knotengroesse und Spin aus FIFO sind ungepruefte
+Mechanismushypothesen. Das Massenverhaeltnis, magnetische Momente und
+atomare Spektren sind Referenzziele, keine Modellresultate. Ein gesetzter
+Coulomb-/Quantenbaustein oder Teilchenparameter ist als Input auszuweisen;
+ein gebundenes klassisches Paar ist noch kein Wasserstoffatom. Der
+Benchmark erweitert weder die Claims von Paper I noch Ausfuehrungsfreigaben.
+Er gehoert zum Paper-III-Programm. Eine effektive aeussere 3D-Beschreibung
+legt die innere Knotendimension nicht fest; die zugehoerige Abbildung und
+geschlossene effektive Dynamik sind offen. Neutron/Betazerfall bleibt eine
+Anschlussanforderung, kein aus FIFO-Instabilitaet hergeleiteter Prozess.
+
+Der [direkte Paar-Audit](../reference/hydrogen_pair_audit.md) liefert
+begrenzte analytische Aussagen mit 16 synthetischen Kontrollen:
+Bidirektionale Kopplung garantiert keine allgemeine Punkt-/Centerbalance;
+endlich viele feste Gaussbreiten liefern fuer lokalisierte Quellen keinen
+asymptotischen Coulomb-Schwanz; reine 3D-Projektion ist nicht allgemein
+abgeschlossen. Keine behauptete Verletzung eines bereits definierten
+Gesamtimpulses, kein Ausschluss aller kollektiven Feldmechanismen und
+keine neue Produktions-, Massen- oder Bindungsevidenz.
+
+Der begrenzte [R0-Audit](../reference/foundation_feasibility.md) liefert
+bedingte analytische Grenzen, keinen neuen Produktionspass: Die Kreisphase
+ist eine Raumrotation; direkte Gaussquellen haben bei zugelassener
+Quellenintervention keinen harten raeumlichen Antwortrand; Bell-lokale,
+messwahlunabhaengige klassische Messmodelle bleiben mit Memory beschraenkt.
+Andere Formmoden, relative Orientierungen, effektive Lokalitaet und anders
+begruendete Messarchitekturen werden dadurch nicht allgemein ausgeschlossen.
+Die [B1-Bestandsanalyse](../reference/operational_contract.md) spezifiziert
+die klassische Frozen-Source-Antwort und ihre bedingte Verteilung.
+Es fehlt weiterhin ein gemeinsamer physikalischer Mehrsystem-/Messvertrag
+fuer die Programme II/III. B1 fuehrt keine neue Modellregel ein und
+autorisiert weder einen Quantenclaim noch eine physikalische Interpretation
+des direkten Fernzugriffs als Ueberlichtkommunikation.
+
+Die [FIFO-Strukturauswahl](../reference/fifo_structure_candidate.md)
+liefert ein abgeleitetes Orientierungsreadout, keine neue Dynamik. Der
+nichtentartete 3D-Rahmenbereich hat $SO(3)$-Wegtopologie, aber der volle
+FIFO-Konfigurationsraum erlaubt ihre Kontraktion ueber entartete Zustaende.
+Bei frei zugaenglichem $d\geq4$ entfaellt diese Wegklasse bereits im
+nichtentarteten Zweirahmenraum; sie ist kein dimensionsunabhaengiger Befund.
+Das ist keine intrinsische Knotenchiralitaet, Hopf-Ladung, fermionische
+Quantisierung oder schwache Wechselwirkung. Die Uebertragung der ebenen
+Kreisloesung nach 3D ist algebraisch; Normalstabilitaet ist nicht Teil
+des bisherigen 2D-G5-Passes.
+Der [Normaltest-Prototyp](../reference/fifo_normal_stability_contract.md)
+liefert eine exakte Symmetriedivision und eine bekannte Intervall-Schur-
+Pruefung samt erneutem Existenzzertifikat und Rootbox-Anbindung. Am
+H=1200-Anker bestehen beide Rootpruefungen, die Schur-Pruefung bleibt
+wegen Intervallaufweitung unentschieden. Die separat freigegebene
+[Archivauswertung](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/dynamics/rotation/fifo_archived_normal_slope_2026-10-26/report.md)
+liefert nun $S=1+\sum_j j c_j<0$ mit exakten rationalen Grenzen in beiden
+80-/120-dps-Datensaetzen. Unter der urspruenglichen Intervall-Vertrauensbasis
+ist damit mindestens eine reelle normale Formmode mit Multiplikator
+groesser als eins belegt. Dieser Kreis ist kein linear stabiler 3D-Baustein.
+Keine neue Simulation; keine genaue Wachstumsrate, nichtlineare Folgeentwicklung,
+allgemeine FIFO-Instabilitaet oder physikalische Teilchenidentifikation.
+
+Die [starre Strukturklassifikation](../reference/fifo_rigid_structure_limits.md)
+ist ein analytischer Befund, kein neuer Loesungsast: Punkt, Gerade, Kreis
+und Helix erschoepfen die festen eigentlichen Raumbewegungen der nativen
+Ein-Punkt-Historie in 3D. Eine Helix kann geometrisch haendig sein, hat aber
+keine dadurch geschuetzte Ladung. $S\ne0$ am Kreis schliesst eine beliebig
+nahe Helixfortsetzung aus; Existenz eines fernen Asts, dessen Stabilitaet
+und nichtstarre Attraktoren sind offen. Keine Quanten- oder Gravitationsaussage.
+Dies ist keine Klassifikation aller Memory-Verteilungen: Kugel-/Torusformen
+in 3D und mehrere Rotationsebenen in hoeheren Dimensionen bleiben moegliche,
+noch nicht als stabile Loesungen etablierte Strukturklassen.
 
 ## Paper 0: Mathematical Anchor
 
@@ -98,26 +640,149 @@ hochgestuft wird. Ein `inconclusive` schaltet keine neue Sprache frei.
 
 ## Paper I: Minimal Dynamical Foundation
 
-Status: mathematisch mit Paper 0 synchronisiert; der aktuelle kleine-Radius-Ast traegt als co-moving linearer skalarer Relaxationsbefund, noch nicht als nichtlineare Metastabilitaetsevidenz.
+Status 2026-10-19: Die Fassung vom 2026-10-09 ist eine reproduzierbare Baseline,
+keine bestaetigte PRE-einreichungsreife Arbeit. Linearer Kurvaturkollaps,
+Markov-Einbettung und unterdrueckte, aber fortbestehende Diffusion werden
+nicht als neue allgemeine Mechanismen beansprucht. Der
+[Neuheitsaudit](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/pre_reassessment_2026-10-19.md)
+grenzt die bereits bekannte Architektur von einer noch zu pruefenden
+kernelabhaengigen nichtlinearen Vorhersage ab. Die Transportformel ist
+analytisch, nicht anhand der Radiusdaten validiert. Die formale
+Schwachrauschrechnung ist Forschungsarbeit, noch kein Manuskriptbefund.
+
+Fortschreibung 2026-10-21: Die
+[Stationaritaetsnotiz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/finite_memory_stationarity_2026-10-21.md)
+gibt ein explizites Minorisierungsargument fuer die relative stationaere
+Verteilung bei festem endlichem $H$ und positivem Rauschen. Ihre Existenz
+beweist weder praktische Durchmischung noch die globale stationaere
+Schwachrauschentwicklung. Der algebraisch konstruierte koexistierende
+Zweierzyklus ist ein Gegencheck, kein FIFO-Produktionsbefund und kein
+neuer Formationsclaim. Diese Resultate sind noch nicht in die eingefrorenen
+Manuskripte uebernommen; ein unabhaengiges Fachreview steht aus.
+Die spaetere Ergaenzung durch positive Mittelung begruendet bei festem
+endlichem $H$ die stationaere Momententwicklung bis $\varepsilon^4$ mit
+Rest $O(\varepsilon^6)$ auch fuer die archivierten Modellkoeffizienten.
+Das ist eine Kleinrauschaussage, keine Validierung ihrer konkreten
+Rauschstaerke. Die Konstanten sind praktisch unbrauchbar; der Beweis
+kontrolliert weder den nichtlinearen Transport noch $H\to\infty$ und
+gilt nicht fuer den lokal repulsiven vorbereiteten FIFO-Anchor.
+Die separate
+[Kontraktionsnotiz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/weak_noise_validity_2026-10-21.md)
+begruendet stationaere quadratische Momente durch Ordnung $\varepsilon^4$
+mit Rest $O(\varepsilon^6)$ unter $|\eta|G_2q/\alpha<1$, auch bei
+ungekuerztem exponentiellem Gedaechtnis. Keine aktive archivierte Zelle
+erfuellt diese hinreichende Schranke. Die anschliessende Analyse des
+Einzelinnovations-Einflusses begruendet mit einem summierbaren Rest die
+Transportkorrektur bis Ordnung $\varepsilon^4$ in demselben Bereich.
+Fuer ungekuerztes Gedaechtnis liegt der Koeffizient explizit vor; die
+gematchten Kernel haben entgegengesetzte fuehrende Transportkorrekturen
+relativ zur linearen Referenz, nicht notwendig zur Brownian-Kontrolle.
+Numerische Validierung, unabhaengiges Fachreview, die allgemeine
+Gueltigkeitsfrage, FIFO-Branchtransfer und hinreichende Publikationsneuheit
+bleiben offen.
+
+Externes Modellreview vom 2026-10-21, gegengeprueft am 2026-10-22:
+Die ungekuerzten Transportkoeffizienten wurden reproduziert. Der
+[Panel-Gegencheck](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/external_review_audit_2026-10-22.md)
+zeigt jedoch eine endliche-Lag/Langzeit-Verwechslung, einen unzulaessigen
+Transfer der Kraftrest-Diagnostik auf den Transportfehler und eine
+unvollstaendige Powerrechnung. Dies ist keine Widerlegung der
+asymptotischen Formel, aber auch kein positiver Readiness-Befund.
+Ein signifikant falsches Vorzeichen darf nach bestandenen Voraussetzungen
+nicht pauschal als inconclusive behandelt werden. Externes Modellreview
+ersetzt kein unabhaengiges menschliches Fachreview.
+
+Die anschliessende
+[gepaarte Transportreferenz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/paired_transport_feasibility_2026-10-22.md)
+liefert einen bekannten Zweilaengen-Schaetzer mit explizitem
+Koeffizientenbias und eine modellbezogene Langblock-Varianz einschliesslich
+des dritten Gauss-Chaos. Das ist weder eine neue statistische Methode
+noch endliche-Lauf-Power oder Transportevidenz. Insbesondere rechtfertigt
+die asymptotische Koordinatenunabhaengigkeit keinen Faktor $1/d$ bei
+endlicher Blocklaenge. Die anschliessende
+[finite-Stichproben-Schranke](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/finite_block_transport_bound_2026-10-22.md)
+umgeht diese Annahme mit Moment- und Kopplungsgrenzen. Sie kontrolliert
+nur den fuehrenden stationaeren Koeffizienten, nicht bereits den
+vollstaendigen nichtlinearen Schaetzer. Das anschliessende
+[Gesamtfehlerbudget](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/finite_noise_transport_budget_2026-10-23.md)
+ergaenzt explizite nichtlineare Schaetzer-/Transportreste und die Kopplung
+eines vollstaendig vorgefuellten flachen Starts. Es ergibt einen
+hinreichenden kleinen Rauschbereich in exakter Arithmetik; die numerische
+Auswertung ist kein Intervall- oder Implementierungszertifikat. Der
+Kontrast liegt am oberen Rand nur bei etwa $9.54\,10^{-10}$ des linearen
+Hintergrunds. Das belegt weder praktische Nachweisbarkeit noch deren
+Unmoeglichkeit, bestaetigt nicht $\varepsilon=0.007$ und deckt keinen
+Start mit leerem Speicher ab. Fachreview und Neuheitsvergleich fehlen.
+
+Die [exakte Restrekursion](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/paired_residual_precision_2026-10-23.md)
+umgeht die Subtraktion des gemeinsamen linearen Hintergrunds und besteht
+kleine deterministische Hochpraezisions-Gegenchecks, einschliesslich eines
+H=600-Ein-Schritt-Tests. Das ist eine numerische Methodenpruefung, kein
+stochastischer Transportbefund oder Langlauf-Fehlerzertifikat. Der
+Referenzcode ist im Mikrobenchmark fuer Milliarden Updates teuer;
+eine optimierte Laufzeit wurde nicht gemessen. Keine neue Publikations-
+oder Physikbehauptung folgt daraus.
+
+Die [Fehlerfortpflanzungsnotiz](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/paired_error_propagation_2026-10-23.md)
+kontrolliert bedingt die Verstaerkung vorgegebener lokaler Defekte. Der
+separate Summationsbaum begrenzt nur Rundungsfehler relativ zu seinen
+binary64-Eingaben. Beides ist kein Langlaufzertifikat: lokale Fehler,
+Laggrenzen und die vollstaendige Statistik-/Innovationsschnittstelle
+fehlen als validierte Voraussetzungen. Die neue
+[Entscheidungsvorlage](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/paper_i_decision_brief_2026-10-23.md)
+empfiehlt daher eine fachliche Bewertung des analytischen Beitrags vor
+weiterer Runneroptimierung; sie behauptet keine Publikationsreife.
+
+Der [Gaussprojektions-Audit](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/gaussian_projection_audit_2026-10-24.md)
+reproduziert den vollstaendigen $D_4$ durch etablierte statistische
+Linearisierung, nicht nur sein Vorzeichen. Das ist kein Nachweis, dass
+der gesamte Gueltigkeitssatz bereits publiziert wurde, aber ein
+Mittelwerttest dieses Koeffizienten kann die beiden Beschreibungen nicht
+unterscheiden. Die Restvarianz verschwindet nicht; exakte Gaussdynamik
+oder ein gaussreines Fehlerbudget folgt aus der Identitaet ebenfalls nicht.
+
+Der [begrenzte Antworttheorie-Audit](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/linear_response_scope_audit_2026-10-24.md)
+liefert keinen Neuheitsbeweis: Totalvariations-Mischung scheitert am vollen
+Historienzustand, nicht die Kontraktion in der gewichteten Metrik.
+Die nun ergaenzte konkrete Poissonrechnung liefert intern die stationaere
+Verteilungsantwort, zeitliche Korrelationsantwort und quantitative
+Restordnung auf einem zweiten Weg. Ein Satz ueber eine erste Ableitung
+allein wuerde den $O(\varepsilon^6)$-Rest nicht rechtfertigen; die benoetigten
+Observablen- und Restabschaetzungen sind deshalb explizit ausgefuehrt.
+Dies ist keine unabhaengige Beweispruefung, neue allgemeine Methode oder
+Erweiterung auf die archivierten aktiven Modellzellen.
+
+Der [Aging-Volltextvergleich](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/paper/paper_i/research/aging_full_text_comparison_2026-10-25.md)
+schliesst nun die bisherige Zugriffsluecke. Bei ungekuerztem exponentiellem
+Gedaechtnis entspricht unsere lineare Regel exakt dem Euler-Schema der
+Quelle, wenn Parameter, Rauschen und Start gematcht sind. Kontinuierlicher
+und diskreter Diffusionskoeffizient sind erst im skalierten Grenzwert
+identisch. Die Quelle liefert keine nichtlineare Schwachrauschentwicklung;
+das bestaetigt weder deren Neuheit noch die gesamten allgemeinen Saetze
+des Preprints. Gepruefte Vorzeichen-/Koeffizientenfehler der gelieferten
+Fassung werden nicht uebernommen. Keine neue Produktions- oder Physikevidenz.
+
+Der kleine-Radius-Ast traegt als kontrollierter co-moving
+linearer Relaxationsbefund. Paper I definiert Modell und Messstatistik
+selbststaendig. Die neue Auswertung verwendet fuer Theorie und Daten dieselben
+stationaeren zweiten Momente; die Daten sind terminale Stichproben, kein
+Nachweis nichtlinearer Metastabilitaet.
 
 Der reviewed P4-R-S-Skalenpass gehoert nicht zu diesem Hauptclaim. Er stammt
 aus einem rauschfreien deterministischen `d=2`-Ast mit vorbereitetem Orbit und
 explizit konstruiertem Source-/Write-Port. Fuer Paper I ist er derzeit nur als
-getrennte technische Notiz, Supplement-Option oder eng markierter Outlook
-tragbar; Abstract und Hauptschluss bleiben frei von Schleifenmaterie-, Spin-,
-Traegheits- und Masseaussagen. Die reviewed N0-Klammer ist inzwischen eng in
-beide Diskussionsfassungen aufgenommen: Sie berichtet eine finite-time
-Phasenkohaerenzgrenze in der dimensionslosen Koordinate
-`chi=epsilon/(R sqrt(alpha))`, nicht einen physikalischen Rauschpegel oder
-stochastische Formation.
+Evidenz fuer das separate FIFO-/Rotating-Wave-Paper vorgesehen. Abstract,
+Hauptschluss und Discussion von Paper I verwenden weder diesen Befund noch
+die reviewed N0-Klammer als Evidenz fuer die stochastische Relaxationsbranch.
 
 Aktuell tragbar:
 
 - Minimalmodell mit relaxierendem Memory;
 - sichtbarer Prozess nichtmarkovsch, augmentierter Zustand markovsch;
 - interne Speicherskala `alpha^{-1}` in der normierten Konvention;
-- Knotenbegriff als diagnostischer Kandidat, nicht beobachtete Metastabilitaet;
-- Relaxationsraten nur als Stabilitaets- oder mass-like proxies.
+- zwei getrennte Radiusobservablen mit passender linearer finite-H-Referenz;
+- Konsistenz der terminalen RMS-Radien mit den gesetzten Modellparametern;
+- kein beobachteter nichtlinearer Metastabilitaets- oder Masseclaim.
 
 Noch nicht tragbar:
 
@@ -134,11 +799,17 @@ keinen endlichen Phasenuebergang.
 Der enge Kernel-Core-Audit und die seed-gematchte Ablation zeigen, dass die
 bisherige (1,35)-Referenz im gesampelten Taylor-Regime bis etwa 1e-8 relativ
 durch den attraktiven Ein-Kernel-Punkt (0,26) reproduziert wird. Fuer
-A_att>=5 folgt der dynamische Radius der exakten linearen
-Memory-Center-Vorhersage mit 0.94 Prozent medianem und 3.44 Prozent maximalem
-relativen Fehler. Die erweiterte Reconciliation ueber neun aktive
-`N=30M/300M`-Slices reduziert den maximalen finite-memory Radiusfehler auf
-`1.16%`. Der direkte Familienvergleich zeigt bei q=3 die exakte
+A_att>=5 war historisch eine Naehe zur linearen Positionsradius-Formel
+berichtet worden. Die damaligen Fehlerzahlen vergleichen jedoch
+Memory-Wolkenmediane mit Positions-RMS und sind keine Validierung identischer
+Observablen. Die korrigierte terminale RMS-Auswertung von 2026-10-09 ergibt
+ueber neun aktive `N=30M/300M`-Slices 0.076% mediane und 0.984% maximale
+Memory-Wolken-Abweichung; fuer den Positionsradius sind es 0.090% und 0.761%.
+Acht eta-zero-Kontrollslices erreichen maximal 2.122% Memory-Wolken-Abweichung.
+Je Slice liegen fuenf Seeds mit 10001 konsekutiven terminalen Messungen vor.
+Seed-IQRs sind keine Konfidenzintervalle, N ist nicht die Messfensterlaenge.
+Die Referenz ist unabhaengig per Impulsantwort und Spektralintegral geprueft.
+Der direkte Familienvergleich zeigt bei q=3 die exakte
 Reparametrisierung `A_eff=A_att-9`; auf dieser Achse kollabieren Ein- und
 Zweiskalen-KPIs numerisch.
 
@@ -254,6 +925,10 @@ werden, weil sie diese orientierte Dimension bereits voraussetzt.
 | --- | --- | --- |
 | Sichtbarer Prozess ist nichtmarkovsch | strukturell gut | in Paper 0/I konsistent halten |
 | Augmentierter Zustand ist markovsch | strukturell gut | Markov-Kern/Operator sauber zitieren |
+| Externe Innovation $\varepsilon\xi_n$ im Minimalmodell | Input: bei festem vollen Ausgangszustand wird pro Update eine unabhaengige Gaussinnovation angenommen; $\varepsilon$ setzt ihre Skala. Bei $\varepsilon=0$, leerem Start und glattem radialem Kernel bleibt die exakte Bahn in Ruhe. | Replay bei identischen Innovationen von unabhaengigen Replikaten trennen. Ein rauschfreier, exakt symmetrischer Start ist eine Nullkontrolle, keine Teilchenquelle. |
+| Zufall aus nicht aufgeloester eigener Dynamik | Hypothese, weder aus der eingesetzten Innovation abgeleitet noch durch Seed-Streuung belegt. [Mori--Zwanzig](https://doi.org/10.1073/pnas.97.7.2968) ist ein Referenzprinzip, kein Nachweis fuer dieses Modell. | Erst nach der nativen Baseline eine konkrete endogene Zustandsregel und eine unterscheidbare Residualvorhersage vorab festlegen. Residualstruktur allein kann auch falscher Drift, Offset oder Abtastung entspringen. |
+| Kritischer Uebergang zur Spaetdiffusion vom leeren Start | [Analytisch](../../paper/paper_i/research/critical_empty_start_crossover_2026-12-12.md) fuer rein repulsiven Gausskernel, festes $q$, schwaches Rauschen und exakt kritischen Gain; endliche Varianz hat Fehler $C/(n\varepsilon/R)$ gegen den Langzeitwert. [Nativ gestuetzt](../../reports/project/meta/preregistration/paper_i_critical_native_gate_2026-12-12.md#ergebnis-des-freigegebenen-aufrufs) fuer $d=1,H=2,\varepsilon/R=1/64$ bei $n\varepsilon/R=1,4$ in zwei Gruppen: Nullkontrolle und kubisches Band bestanden, lineare Gegenrechnung ausserhalb der Intervalle. | Einzeln die Dimension auf 2 erhoehen, bei sonst gleicher Regel und eigener 2D-Vorhersage. Keine numerische Bestaetigung fuer allgemeine Horizonte, andere Gains, spaeten Diffusionsexponenten, Knotenbildung oder Wechselwirkung. |
+| Eine nichtkollineare alte Ablage kann eine Querantwort erzeugen | Geometrisch und mit [nativen Updates](../../tests/test_core.py) in 2D geprueft: $H=2$ ohne Querdrift, $H=3$ bei gespiegelter dritter Ablage mit entgegengesetztem Querschritt bei $\varepsilon=0$. Fuer den rein repulsiven Dreiplatzfall ist $v_{n+1}=a_nv_n+b_nv_{n-1}$ mit $a_n,b_n>0$. Daher gilt $\det(v_n,v_{n+1})=-b_n\det(v_{n-1},v_n)$, auch am zweiten nativen Update kontrolliert. | Lernpunkt: Der Querschritt kommt aus der vorbereiteten Geometrie, aber in genau diesem Modell wechseln alle nichtverschwindenden Drehschritte den Sinn. Kein Scan fuer gleichsinnigen Umlauf mit rein repulsivem $H=3$; keine Aussage gegen signierte Kernel oder Rauschen. Kein geoeffnetes Folgegate. |
 | Memory-Faser kontrahiert pfadweise | beweisbar | Normannahmen klar nennen |
 | Spektrale rho-Reprasentation ist zum exponentiellen Memory aequivalent | strukturell und numerisch gestuetzt in 1D: Historie, Kontraktion, Masse und Kraft getestet; O(M)-Zustand | nur als Reprasentation claimen; periodische Box und Trunkierung offen ausweisen |
 | Readkernel kann in signiertes Potentialmemory verschoben werden | analytisch exakt fuer lineare translationsinvariante Faltung; Drei-Seed-Audit bestaetigt Pfad, Feld und Gradient bis maximal `1.43e-14` | als Faktorisierungs-Nichtidentifizierbarkeit berichten; Dirac-Identitaet von konstantem kraftfreiem Kernel trennen und nicht mit Felddynamik verwechseln |

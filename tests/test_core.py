@@ -32,7 +32,7 @@ from emergenz_knoten import (
     simulate_finite_memory_numba,
     zero_mean_attractive_amplitude,
 )
-from emergenz_knoten.core import finite_memory_step  # noqa: E402
+from emergenz_knoten.core import finite_memory_step, update_history  # noqa: E402
 
 
 def test_covariance_dimension_synthetic_clouds() -> None:
@@ -408,6 +408,88 @@ def test_reference_simulation_runs() -> None:
     samples = result["samples"]
     assert samples.shape == (20, 3)
     assert np.isfinite(samples).all()
+
+
+def test_radial_euler_mapping_matches_native_post_write_start() -> None:
+    horizon = 3
+    cfg = SimulationConfig(
+        steps=7,
+        dim=2,
+        alpha=0.32,
+        eta=0.45,
+        epsilon=0.3,
+        memory_mass=1.3,
+        sigma_rep=0.7,
+        sigma_att=1.4,
+        amplitude_rep=0.9,
+        amplitude_att=0.6,
+        sample_every=1,
+        max_memory=horizon,
+    )
+    h = 0.37
+    decay = -np.log(1 - cfg.alpha) / h
+    weight_scale = cfg.eta * cfg.memory_mass * cfg.alpha / h**2
+    sigma = cfg.epsilon / np.sqrt(h)
+    innovations = np.random.default_rng(42).standard_normal((cfg.steps, cfg.dim))
+
+    # The source starts with the native first recorded mark, not native x_0.
+    positions = [cfg.epsilon * innovations[0]]
+    for xi in innovations[1:]:
+        x = positions[-1]
+        drift = np.zeros(cfg.dim)
+        for age, past in enumerate(reversed(positions[-horizon:])):
+            delta = past - x
+            r = np.linalg.norm(delta)
+            if r == 0.0:
+                continue
+            radial_force = r * (
+                cfg.amplitude_att / cfg.sigma_att**2 * np.exp(-0.5 * (r / cfg.sigma_att) ** 2)
+                - cfg.amplitude_rep / cfg.sigma_rep**2 * np.exp(-0.5 * (r / cfg.sigma_rep) ** 2)
+            )
+            drift += weight_scale * np.exp(-decay * age * h) * radial_force * (delta / r)
+        positions.append(x + h**2 * drift + sigma * np.sqrt(h) * xi)
+
+    actual = simulate_finite_memory(cfg, seed=42)["samples"]
+    np.testing.assert_allclose(actual, positions, rtol=0.0, atol=2e-15)
+    np.testing.assert_allclose(
+        actual[:2], np.cumsum(cfg.epsilon * innovations[:2], axis=0)
+    )
+    assert np.linalg.norm(actual[2] - actual[1] - cfg.epsilon * innovations[2]) > 1e-4
+
+
+def test_native_transverse_drift_needs_a_noncollinear_older_point() -> None:
+    position = np.array([0.0, 0.0])
+    config = SimulationConfig(
+        dim=2, eta=4.0, epsilon=0.0, alpha=0.5,
+        amplitude_rep=1.0, sigma_rep=1.0, amplitude_att=0.0,
+    )
+    straight = np.exp(-0.5)
+    older = 0.5 * np.exp(-1.0)
+    for sign in (-1, 1):
+        history = np.array([[0.0, 0.0], [-1.0, 0.0], [-1.0, sign]])
+        for horizon, expected in (
+            (2, [straight, 0.0]),
+            (3, [straight + older, -sign * older]),
+        ):
+            weights = exponential_memory_weights(config.alpha, horizon)
+            actual = finite_memory_step(
+                position, history[:horizon], weights, config,
+                rng=np.random.default_rng(42),
+            )
+            np.testing.assert_allclose(actual, expected, rtol=0.0, atol=2e-15)
+            if horizon == 3:
+                shifted, _ = update_history(history.copy(), actual, horizon)
+                next_position = finite_memory_step(
+                    actual, shifted, weights, config, rng=np.random.default_rng(42),
+                )
+                newest_step = actual - position
+                next_step = next_position - actual
+                first_turn = newest_step[1]  # The incoming step was (1, 0).
+                second_turn = np.linalg.det([newest_step, next_step])
+                older_lag = actual - history[1]
+                factor = config.eta * weights[2] * np.exp(-0.5 * (older_lag @ older_lag))
+                assert first_turn * second_turn < 0.0
+                np.testing.assert_allclose(second_turn, -factor * first_turn, atol=2e-15)
 
 
 def test_zero_memory_mass_matches_eta_zero_for_same_seed() -> None:

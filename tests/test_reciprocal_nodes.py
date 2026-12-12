@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 
 from emergenz_knoten import FiniteMemoryState, SimulationConfig
+from emergenz_knoten.kernels import ScalarReadoutKernel
 from emergenz_knoten.reciprocal_nodes import reciprocal_pair_response
 
 
@@ -131,3 +134,57 @@ def test_reciprocal_pair_is_translation_equivariant() -> None:
         original.shape_tensors,
         atol=1e-12,
     )
+
+
+def test_source_shape_changes_second_write_after_matched_first_writes() -> None:
+    q, radius, sigma, cross_eta = 0.8, 0.6, 0.9, 0.15
+    weights = (1 - q) * q ** np.arange(5)
+    w1, w2, w3 = weights[1:4]
+    cosine = (w3**2 - w1**2 - w2**2) / (2 * w1 * w2)
+    source = np.zeros((5, 3))
+    source[1, 1] = radius
+    source[2, 1:] = radius * np.array([cosine, np.sqrt(1 - cosine**2)])
+    source[3] = -(w1 * source[1] + w2 * source[2]) / w3
+    rotated = source[:, [0, 2, 1]] * np.array([1.0, -1.0, 1.0])
+
+    receiver = np.zeros((5, 3))
+    receiver[1:3, 0] = [0.2, -0.2 * w1 / w2]
+    config = replace(_config(epsilon=0.1), dim=3)
+    first, second = [
+        reciprocal_pair_response(
+            FiniteMemoryState(np.zeros(3), marks, weights),
+            FiniteMemoryState(np.zeros(3), receiver, weights),
+            config,
+            initial_center_separation=[1.0, 0.0, 0.0],
+            first_noise=np.zeros((2, 3)),
+            second_noise=[[0.0, 0.5, 0.0], [0.0, 0.0, 0.0]],
+            sample_steps=[0, 1, 2],
+            cross_eta=cross_eta,
+            cross_readout=ScalarReadoutKernel(sigma, sigma, 1.0, 0.0),
+        )
+        for marks in (source, rotated)
+    ]
+
+    np.testing.assert_allclose(first.positions[:2], second.positions[:2], atol=1e-14)
+    np.testing.assert_allclose(
+        first.positions[:, 0, 1], second.positions[:, 0, 1], atol=1e-14
+    )
+    for arm in (1, 2):
+        x = first.positions[1, arm, 1] - first.positions[0, arm, 0]
+        delta = x - source[1:4]
+        delta_rotated = x - rotated[1:4]
+        exp = np.exp(-np.sum(delta**2, axis=1) / (2 * sigma**2))
+        exp_rotated = np.exp(-np.sum(delta_rotated**2, axis=1) / (2 * sigma**2))
+        expected = cross_eta * q / sigma**2 * (
+            weights[1:4] @ (exp[:, None] * delta)
+            - weights[1:4] @ (exp_rotated[:, None] * delta_rotated)
+        )
+        observed = first.positions[2, arm, 1] - second.positions[2, arm, 1]
+        assert np.linalg.norm(observed[1:]) > 1e-5
+        np.testing.assert_allclose(observed, expected, atol=1e-14, rtol=1e-12)
+        np.testing.assert_allclose(
+            first.memory_centers[2, arm, 1] - second.memory_centers[2, arm, 1],
+            weights[0] / np.sum(weights) * expected,
+            atol=1e-14,
+            rtol=1e-12,
+        )

@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\hypersetup{
+  pdftitle={Critical Spreading and Long-Time Diffusion in a Walk with Fading Spatial Memory},
+  pdfauthor={H. Horn}
+}
+\setlength{\emergencystretch}{2em}
+
+\title{Critical Spreading and Long-Time Diffusion\\
+       in a Walk with Fading Spatial Memory}
+\author{H. Horn}
+\date{Discussion draft for scientific review, 7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An exponentially weighted walk repelled by its past positions has
+different transport laws on two time scales. With a fixed, bounded
+Gaussian force and positive noise, its position has a nondegenerate
+Brownian limit from empty memory, including along arbitrarily slowly
+growing memory cutoffs. In a joint limit near the linear instability,
+the rescaled position instead integrates a velocity diffusion with
+cubic damping. The critical gain is the inverse first age moment of
+the retained memory, and an error of order one over the observation
+horizon survives as linear drift. At two memory slots we connect the
+two time scales: the late diffusion coefficient at weak noise is
+the Green--Kubo coefficient of the cubic velocity diffusion, with a
+finite-time mean-square bound for an empty start.
+\end{abstract}
+
+\section{Question and model}
+Replacing a bounded repulsive force by its linearization can change
+the long-time transport law. The linear comparison at its critical
+gain has an integrated-Brownian contribution, so the position variance
+grows cubically in the number of updates. A bounded force cannot sustain
+that scaling at fixed parameters. The issue is when the critical
+linear prediction ceases to apply, and whether the resulting nonlinear
+velocity law predicts the eventual diffusion of the original walk.
+
+The force family is a specialization of the age-weighted radial model
+and Euler rule of Fagan, McBride, and Koralov~\cite{fagan}. The
+untruncated linear exponential comparison has a direct counterpart in
+Mili\v{s}i\'c, Meunier, and Roux~\cite{aging}. We retain the bounded force
+and distinguish finite-horizon truncation, critical weak-noise scaling,
+and the fixed-parameter long-time limit. Neither the force ansatz nor
+the linear critical exponent is a contribution of this work.
+
+Let $x_0=v_0=0$ in $\R^d$, $v_{n+1}=x_{n+1}-x_n$, and let $\xi_n$ be
+independent standard $d$-dimensional Gaussians. Choose $0<q<1$,
+$\alpha=1-q$, $w_j=\alpha q^j$, a force multiplier $\lambda>0$,
+width $R>0$, innovation amplitude $\varepsilon>0$, and horizon
+$H\in\{2,3,\ldots,\infty\}$. An empty start means that $x_1$, not
+$x_0$, is the first position deposited. Retained weights are not
+renormalized. The update is
+\begin{equation}
+v_{n+1}=\lambda\!\!\sum_{0\le j<\min(n,H)}\!\!
+  w_j (x_n-x_{n-j})
+  \exp\!\left(-\frac{|x_n-x_{n-j}|^2}{2R^2}\right)
+  +\varepsilon \xi_{n+1}.
+\label{eq:update}
+\end{equation}
+For $k\ge1$ put $\mu_{k,H}=\sum_{1\le j<H}j^kw_j$. The linear
+velocity recursion has feedback weights
+$\lambda\sum_{\ell\le j<H}w_j$ at lag $\ell\ge1$. They sum to
+$\lambda\mu_{1,H}$, so a constant velocity is marginal precisely
+at $\lambda=\mu_{1,H}^{-1}$. In particular,
+$\mu_{1,\infty}^{-1}=\alpha/q$.
+
+\Needspace{9\baselineskip}
+\section{Fixed-parameter diffusion}
+\begin{theorem}\label{thm:diffusion}
+Fix $q$, $\lambda$, $R$, and $\varepsilon>0$. For any sequence of
+horizons $H_N\to\infty$, fixed within each run of~\eqref{eq:update},
+the position $N^{-1/2}x_{\lfloor Nt\rfloor}$ converges from an empty
+start to Brownian motion of covariance $A_\infty t\,I_d$,
+$A_\infty>0$. This also holds with a single fixed horizon $H$, using
+$A_H>0$ instead. For each horizon, $A_H$ is the absolutely convergent
+stationary velocity correlation sum
+\begin{equation}
+A_H=\E[v_{0,1}^2]+2\sum_{k\ge1}\E[v_{0,1}v_{k,1}],
+\qquad A_H\longrightarrow A_\infty .
+\label{eq:kubo}
+\end{equation}
+The convergence is in Skorokhod $J_1$ on every bounded time interval.
+\end{theorem}
+
+\subsection*{Proof}
+The drift is bounded by $B=\lambda R e^{-1/2}$ uniformly in $H$.
+Under a common suffix of $k$ new increments, two relative histories
+have the same age displacements for ages $j<k$. This remains true
+when one history started empty. Their conditional Gaussian means
+differ by at most $2Bq^k$, so a maximal coupling fails with
+probability at most $a_k=2\Phi(Bq^k/\varepsilon)-1$, where $\Phi$
+is the standard normal distribution function. A success extends the
+suffix; a failure can reset it to zero. The dominating reset chain has
+probability $\prod_{j\ge0}(1-a_j)>0$ of never resetting on each attempt.
+The finite-attempt length distribution is
+$a_k\prod_{j<k}(1-a_j)$ at $k+1$. Its exponentially weighted
+sum is strictly below one at some weight greater than one,
+since $a_k=O(q^k)$. Summing the resulting geometric series bounds
+the last reset time by an exponential tail, uniformly in $H$.
+In particular, the coupled positions differ by a random amount
+bounded in $L^2$, uniformly in time and horizon: apply the fourth
+moment bound for each Gaussian increment and sum the fourth roots
+of the reset-tail probabilities.
+
+For the filled relative history $Z_n=(v_n,v_{n-1},\ldots)$,
+stationary laws exist by tightness of time averages in the product
+topology. Coordinate moments are bounded by the Gaussian innovation
+and $B$, and the transition is Feller by the uniform age tail of
+the drift. The coupling implies uniqueness: any finite block of
+increments in a stationary law can be read arbitrarily far in the
+future. Rotational symmetry gives zero stationary mean to the
+conditional drift $f_H$ and the increments. If $P_H$ is the history transition,
+the same coupling gives
+$\sup_Z|P_H^\ell f_H(Z)|\le C r_0^\ell$ for some $r_0<1$ independent of
+$H$: at time $\ell$ either the most recent $\lfloor\ell/2\rfloor$
+increments match, leaving only the geometric age tail, or the last
+reset time exceeded half the window. Thus
+$g_H=\sum_{\ell\ge0}P_H^\ell f_H$ is a uniformly bounded corrector.
+The increments
+\[
+m_i=v_i+g_H(Z_i)-g_H(Z_{i-1})
+\]
+are martingale differences with bounded conditional fourth moments,
+and their sum differs from the position by a bounded endpoint term.
+
+For the growing-horizon limit one also needs uniform concentration
+of the martingale bracket. For histories sharing $k$ increments,
+the probability of any future mismatch before a fixed number of
+steps is at most $\sum_{j\ge k}a_j=O(q^k)$. For the first $k$ terms
+of the corrector this gives an oscillation bounded by $Ckq^k$;
+for the remaining terms use $Cr_0^k$. For
+$\E[m_i m_i^\top\mid Z_{i-1}]$, couple the next increment:
+on success use the corrector's suffix bound, and on failure use
+Cauchy--Schwarz and the conditional fourth moment. This bracket
+observable consequently has exponentially small suffix oscillation.
+A coupling after half a lag, as for the drift, makes each entry of
+its stationary lag covariance exponentially small uniformly in $H$.
+The variance of its averaged value is therefore $O(N^{-1})$.
+Convergence of the bracket uniformly on compact time intervals
+then follows from boundedness and a finite time grid.
+
+The matrix $\E[m_im_i^\top]$ is isotropic and strictly positive:
+for each unit vector $e$ its quadratic form is bounded below by
+$\E[(|\varepsilon e^\top\xi_i|-2\|g_H\|_\infty)_+^2]>0$.
+Expansion of the stationary position variance identifies it
+with~\eqref{eq:kubo}; the velocity correlation tails are uniformly
+summable by the drift coupling. The stationary filled-history laws
+for $H\to\infty$ are tight. Since the drift differs from the
+untruncated drift by at most $Bq^H$, each subsequential limit
+is invariant for the untruncated transition and hence is the
+unique stationary law. Fixed-lag correlations converge by uniform
+fourth moments; uniform tail summability gives $A_H\to A_\infty$.
+The martingale functional limit theorem~\cite[Theorem 2.1]{whitt}
+now applies, since the fourth moments also give Lindeberg.
+The empty-start coupling transfers this limit to~\eqref{eq:update}.
+
+\section{Critical weak-noise scaling}
+\begin{theorem}\label{thm:critical}
+Keep $q$ and $\varepsilon>0$ fixed. Let $H_N\to H_*\in
+\{2,3,\ldots,\infty\}$, $R_N/N\to r\in(0,\infty]$, and
+$N(\lambda_N\mu_{1,H_N}-1)\to \kappa\in\R$.
+Write $b_*=(\mu_{2,H_*}+\mu_{1,H_*})/(2\mu_{1,H_*})$.
+Then, from empty memory,
+\[
+\left(N^{-1/2}v_{\lfloor Nt\rfloor},
+      N^{-3/2}x_{\lfloor Nt\rfloor}\right)
+\Longrightarrow
+\left(V_t,\int_0^t V_s\,ds\right)
+\]
+in $J_1$ on bounded intervals, where $V_0=0$ and
+\begin{equation}
+dV_t=
+\left[\frac{\kappa}{b_*}V_t
+ -\frac{\mu_{3,H_*}}{2r^2\mu_{1,H_*}b_*}|V_t|^2V_t\right]dt
++\frac{\varepsilon}{b_*}\,dW_t .
+\label{eq:cubic}
+\end{equation}
+For $r=\infty$ the cubic term vanishes.
+\end{theorem}
+
+The width scaling is equivalently a weak-noise scaling: $x/R_N$
+obeys the unit-width recursion with noise $\varepsilon/R_N$.
+Exactly retuning $\lambda_N=\mu_{1,H_N}^{-1}$ gives $\kappa=0$
+without a lower bound on the growth rate of $H_N$. If instead
+the untruncated gain is kept, the missing first age moment is
+$T_H=q^H(H+q/\alpha)$ and $\lambda_N\mu_{1,H_N}-1=-(\alpha/q)T_{H_N}$.
+A finite positive limit of $NT_{H_N}$ gives linear damping
+in~\eqref{eq:cubic}. The unretuned case $NT_{H_N}\to\infty$ is not
+covered by this scaling.
+
+\subsection*{Proof}
+Suppress the row index. Extend $x_n=v_n=0$ for $n\le0$ only for
+bookkeeping. Put $\gamma=\lambda\mu_{1,H}$,
+$p_\ell=\sum_{\ell\le j<H}w_j/\mu_{1,H}$,
+$b_\ell=\sum_{k\ge\ell}p_k$, $b_H=\sum_{\ell\ge1}b_\ell$, and
+$y_n=b_H^{-1}\sum_{\ell\ge1}b_\ell v_{n+1-\ell}$.
+Let $E_n$ be the saturation deficit of the auxiliary flat-history
+force, and $L_n$ the saturated force of unwritten slots
+($n\le j<H$). Summation of the displacement lags gives exactly
+\begin{equation}
+b_H(y_{n+1}-y_n)=(\gamma-1)\sum_{\ell\ge1}p_\ell v_{n+1-\ell}
++\varepsilon\xi_{n+1}-E_n-L_n .
+\label{eq:projection}
+\end{equation}
+The filter mapping $v_n$ to $y_n$ has generating function
+$F_H(\zeta)=(1-\sum p_\ell\zeta^\ell)/(b_H(1-\zeta))$.
+It is one at $\zeta=1$ and has no zeros on the unit disk:
+the positive lag weights sum to one, and $p_1>0$ rules out
+equality at another point of the unit circle. The exponential
+lag tail gives convergence to $(1-q)/(1-q\zeta)$ uniformly on
+compact disks inside $|\zeta|<1/q$ as $H\to\infty$. The limit is
+zero-free there. Shrinking the disk for the finitely many remaining
+horizons gives a common analytic disk of radius greater than one
+for $(F_H^{-1}-1)/(1-\zeta)$, with uniform bounds on a smaller
+disk still larger than the unit disk. Cauchy's estimate makes
+its coefficients uniformly absolutely summable. Hence
+$|v_n-y_n|\le C\max_{j\le n}|y_j-y_{j-1}|$.
+
+On $n\le NT$ the positive velocity weights in the force bound
+$S_n=\max_{j\le n}|v_j|$ by
+$S_{n+1}\le\max(1,\gamma)S_n+\varepsilon|\xi_{n+1}|$.
+Since $\gamma=1+O(N^{-1})$, $\E|x_n|\le C_T n^2$.
+Thus $|L_n|\le\lambda q^n|x_n|$ has bounded expected sum.
+With probability going to one the largest $L_n$ and
+innovation on the window are $O(N^{1/4})$. Stop at
+$|y_n|>M\sqrt N$. If previous velocities are bounded by
+$(M+1)\sqrt N$, the third age moment and $1-e^{-u}\le u$
+give $|E_n|=O_M(N^{-1/2})$; the detuning term is the same order.
+Equation~\eqref{eq:projection} and the inverse-filter bound give
+$v_n-y_n=o_P(\sqrt N)$ up to the stop, closing the velocity bound
+by induction on that event.
+
+For any fixed $j$, the normalized displacement lag equals
+$j y_n/\sqrt N+o_P(1)$ after the first $j$ steps, before exit.
+The third age moment controls the tail of the lag substitution
+in the rescaled saturation, and the fifth age moment controls
+its Taylor remainder, $O_M(N^{-1})$ in $\sqrt N E_n$.
+The corresponding detuning average has the uniformly summable
+$p_\ell$ tail. Therefore the drift in the rescaled
+Eq.~\eqref{eq:projection} converges in its cumulative time sum
+to the drift of~\eqref{eq:cubic}. The summed empty-start term
+divided by $\sqrt N$ vanishes. Couple the Gaussian innovations
+to Brownian increments on the grid; Gronwall on bounded balls
+gives convergence of the stopped paths. The It\^o drift of
+$|V|^2$ is bounded above by $C(1+|V|^2)$ even when $\kappa>0$,
+which gives an exit bound $C_T/M^2$ and removes the stop.
+Summing velocities gives the position limit.
+
+Reductions near delay instabilities are known~\cite{lingala}.
+Here the coefficients, the empty-start error and the horizon
+dependence come from the discrete positive age weights.
+The critical position scale already occurs at $H=2$, where the
+velocity is Markovian once the buffer fills; the scale itself
+does not identify long memory.
+
+\section{The connection at two memory slots}
+\begin{theorem}\label{thm:bridge}
+Take $H=2$ and $\lambda=w_1^{-1}$. Put $h=\varepsilon/R$.
+Then $A_2(R,\varepsilon)/R^2\to \mathcal A_d>0$ as $h\downarrow0$, with
+\begin{equation}
+\mathcal A_d=2\int_0^\infty \E_\pi[U_1(0)U_1(t)]\,dt,\qquad
+dU=-\frac12|U|^2U\,dt+dW,\quad
+\pi(du)\propto e^{-|u|^4/4}du .
+\label{eq:bridge}
+\end{equation}
+For the empty start, $n\ge2$ and $0<h\le1$,
+\[
+\left|\frac{\E[x_{n,1}^{\,2}]}{nR^2}
+       -\frac{A_2(R,\varepsilon)}{R^2}\right|\le \frac{C_d}{nh}.
+\]
+\end{theorem}
+
+\subsection*{Proof}
+The first two velocities are independent free innovations. The
+filled update in units of $\sqrt{\varepsilon R}$ is
+$u'=u e^{-h|u|^2/2}+\sqrt h\,\xi=u+h b_h(u)+\sqrt h\,\xi$.
+To pass from compact-window convergence to the stationary
+correlation integral, use blocks of $m=\lceil1/h\rceil$ steps.
+With $s=|u|^2$ the conditional second and fourth moments are
+$se^{-hs}+dh$ and
+$s^2 e^{-2hs}+2(d+2)h s e^{-hs}+d(d+2)h^2$, respectively.
+They give a uniform block drift for the weights $1+|u|^2$
+and $1+|u|^4$: for $s\ge1$,
+$1-e^{-jhs}\ge (1-e^{-j})h$ for $j=1,2$ and $0<h\le1$.
+
+To minorize the block transition on compact sets, use
+$b_h=-\nabla\Psi_h$ with the convex potential
+$\Psi_h(u)=(e^{-h|u|^2/2}-1+h|u|^2/2)/h^2$.
+Relative to the driftless Gaussian walk the log density ratio of
+a path is
+$\sum_{i<m} b_h(u_i)\cdot(u_{i+1}-u_i)
+-\frac h2\sum_{i<m}|b_h(u_i)|^2$.
+Convexity bounds the first sum below by
+$\Psi_h(u_0)-\Psi_h(u_m)$, with $0\le\Psi_h(u)\le |u|^4/8$.
+On paths inside a fixed ball the second sum is uniformly bounded,
+since $mh\le2$ and $|b_h(u)|\le |u|^3/2$.
+The reference endpoint density is uniformly positive from any
+given compact start set to the unit ball over $1\le mh\le2$.
+Conditioned on such endpoints, a Gaussian bridge stays in a
+sufficiently large fixed ball with probability bounded below,
+uniformly in $h$. Integrating the density ratio on that event
+gives a uniform minorization. Together with the drift, the
+weighted Harris bound~\cite[Theorem 1.3]{harris} yields, for
+$|f(u)|\le1+|u|^{2p}$, $p=1,2$,
+\[
+|P_h^k f(u)-\pi_h f|\le C e^{-ckh}(1+|u|^{2p}),\qquad
+\sup_{0<h\le1}\pi_h(1+|u|^{2p})<\infty .
+\]
+The remaining steps after an integer block use the same moment bound.
+
+The invariant laws are tight from these moments. Brownian coupling
+on compact time windows shows that any subsequential stationary
+limit solves the SDE in~\eqref{eq:bridge}; its confining reversible
+density is the unique invariant law. Uniform fourth moments give
+convergence of the time-$t$ correlations. In stationarity the
+discrete coordinate correlation $C_h(k)=\E_{\pi_h}[u_1(0)u_1(k)]$
+is bounded by $Ce^{-ckh}$. Thus
+$h[C_h(0)+2\sum_{k\ge1}C_h(k)]\to\mathcal A_d$ by dominated
+convergence, and the left side is $A_2/R^2$.
+Reversibility makes the continuous correlation nonnegative
+and continuous at its positive value at time zero.
+
+The stationary finite-time variance incurs error at most
+$(2h/n)\sum_{k\ge1} k|C_h(k)|=O((nh)^{-1})$. For the empty start,
+the lag-$\ell$ product observable $u_1(P_h^\ell u_1)(u)$ is
+bounded by $C e^{-c\ell h}(1+|u|^4)$. Applying the fourth-moment
+mixing bound at time $i$ gives an error $C e^{-c(i+\ell)h}$
+in each expected product, since the initial moment is bounded.
+Summing these errors and multiplying by $h/n$ gives the same
+order. The independent first increment and the one-step
+difference in the number of filled observations are smaller.
+
+\section{What the comparison establishes}
+Theorems~\ref{thm:diffusion} and \ref{thm:critical} separate
+ordinary long-time diffusion from a near-critical time window
+with a cubic velocity drift. Theorem~\ref{thm:bridge} proves a
+quantitative relation between the two for $H=2$: at fixed $R$
+the positive-noise long-time covariance tends to
+$\mathcal A_d R^2$ as the noise vanishes, while setting
+$\varepsilon=0$ first leaves the empty-start walk at rest.
+This statement is about the position's second moment, not a
+uniform-in-noise path limit over the whole crossover.
+
+Lindner already obtained the continuous cubic-friction
+coefficient~\cite[Eq.~(13)]{lindner}. With his mass set to one,
+friction coefficient $1/2$, and noise parameter $1/2$, his
+diffusivity is half our covariance, giving $\mathcal A_1\simeq1.95$.
+The new comparison concerns its transfer to the discrete
+bounded force, not the continuous value. Extending the quantitative
+late-time bound to longer memory requires uniform weak-noise
+control of the stationary lag vector.
+
+\begin{thebibliography}{9}
+\bibitem{fagan}
+W.~F.~Fagan, F.~McBride, and L.~Koralov,
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10050924/}{Reinforced diffusions as models of memory-mediated animal movement},
+J. R. Soc. Interface \textbf{20}, 20220700 (2023).
+\bibitem{aging}
+V.~Mili\v{s}i\'c, N.~Meunier, and R.~Roux,
+\href{https://doi.org/10.2139/ssrn.6659876}{Self-interacting diffusions with aging},
+SSRN 6659876 (2026).
+\bibitem{whitt}
+W.~Whitt,
+\href{https://arxiv.org/abs/0712.1929}{Proofs of the martingale FCLT},
+Probab. Surv. \textbf{4}, 268--302 (2007).
+\bibitem{lingala}
+N.~Lingala and N.~Sri Namachchivaya,
+\href{https://arxiv.org/abs/1403.3029v4}{Perturbations of linear delay differential equations at the verge of instability},
+Phys. Rev. E \textbf{93}, 062104 (2016).
+\bibitem{harris}
+M.~Hairer and J.~C.~Mattingly,
+\href{https://arxiv.org/abs/0810.2777}{Yet another look at Harris' ergodic theorem for Markov chains},
+arXiv:0810.2777 (2008).
+\bibitem{lindner}
+B.~Lindner,
+\href{https://link.springer.com/article/10.1007/s10955-007-9438-2}{Diffusion coefficient of a Brownian particle with a friction function given by a power law},
+J. Stat. Phys. \textbf{130}, 523--533 (2008).
+\end{thebibliography}
+\end{document}

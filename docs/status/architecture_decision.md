@@ -68,6 +68,11 @@ trennt Ladungsbindung von Groessenstabilitaet: Selbst ein positiver
 Verwindungsterm schuetzt kein lokales Energieminimum, wenn die
 Traegerdrehfrequenz ueber der Unterkante der ladungstragenden
 Fernfeldmoden liegt. Ein neutraler lueckenloser Kanal bleibt offen.
+Der [Symmetrietest der Achsenladung](../../reports/reference/oriented_memory_charge_symmetry_2026-12-12.md)
+zeigt die Grenze spontaner Ausrichtung: Gemeinsame weiche Kippungen
+koennen die Achsenladung tragen. Eine davon unabhaengige Drehung
+zwischen Alterskanaelen haette neutrale Kippmoden, ist aber keine exakte
+Symmetrie der unveraenderten FIFO-Schreibkante.
 
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals

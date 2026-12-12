@@ -77,9 +77,12 @@ des mittleren Verschiebungsquadrats vom leeren Start. Keine
 quantitative spaete Schranke fuer laengere Speicher.
 Nachtrag 2026-12-12: Die [stationaere Geschwindigkeitsgrenze](critical_stationary_velocity_2026-12-12.md)
 gilt inzwischen auch bei laengerem und beliebig wachsendem Horizont.
-Sie kontrolliert Korrelationen auf festen reskalierten Zeitfenstern;
-zum integrierten Diffusionskoeffizienten fehlt weiterhin der uniforme
-Rest fuer grosse reskalierte Zeiten.
+Die [gleichmaessige Korrelationsschranke](critical_covariance_tail_2026-12-12.md)
+schliesst auch den Rest fuer grosse reskalierte Zeiten ein. Damit gilt
+der Transfer des Langzeitkoeffizienten fuer feste und beliebig
+wachsende Horizonte beim jeweils exakt kritischen Gain. Eine
+gleichmaessige endliche Varianzschranke vom leeren Start ist nur
+fuer $H=2$ belegt. PDF und Manuskript bleiben unveraendert.
 
 ## Abgrenzung zu unmittelbaren Vorarbeiten
 

@@ -457,6 +457,28 @@ def test_radial_euler_mapping_matches_native_post_write_start() -> None:
     assert np.linalg.norm(actual[2] - actual[1] - cfg.epsilon * innovations[2]) > 1e-4
 
 
+def test_native_transverse_drift_needs_a_noncollinear_older_point() -> None:
+    position = np.array([0.0, 0.0])
+    config = SimulationConfig(
+        dim=2, eta=4.0, epsilon=0.0, alpha=0.5,
+        amplitude_rep=1.0, sigma_rep=1.0, amplitude_att=0.0,
+    )
+    straight = np.exp(-0.5)
+    older = 0.5 * np.exp(-1.0)
+    for sign in (-1, 1):
+        history = np.array([[0.0, 0.0], [-1.0, 0.0], [-1.0, sign]])
+        for horizon, expected in (
+            (2, [straight, 0.0]),
+            (3, [straight + older, -sign * older]),
+        ):
+            weights = exponential_memory_weights(config.alpha, horizon)
+            actual = finite_memory_step(
+                position, history[:horizon], weights, config,
+                rng=np.random.default_rng(42),
+            )
+            np.testing.assert_allclose(actual, expected, rtol=0.0, atol=2e-15)
+
+
 def test_zero_memory_mass_matches_eta_zero_for_same_seed() -> None:
     base = SimulationConfig(
         steps=100,

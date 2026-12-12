@@ -32,7 +32,7 @@ from emergenz_knoten import (
     simulate_finite_memory_numba,
     zero_mean_attractive_amplitude,
 )
-from emergenz_knoten.core import finite_memory_step  # noqa: E402
+from emergenz_knoten.core import finite_memory_step, update_history  # noqa: E402
 
 
 def test_covariance_dimension_synthetic_clouds() -> None:
@@ -477,6 +477,19 @@ def test_native_transverse_drift_needs_a_noncollinear_older_point() -> None:
                 rng=np.random.default_rng(42),
             )
             np.testing.assert_allclose(actual, expected, rtol=0.0, atol=2e-15)
+            if horizon == 3:
+                shifted, _ = update_history(history.copy(), actual, horizon)
+                next_position = finite_memory_step(
+                    actual, shifted, weights, config, rng=np.random.default_rng(42),
+                )
+                newest_step = actual - position
+                next_step = next_position - actual
+                first_turn = newest_step[1]  # The incoming step was (1, 0).
+                second_turn = np.linalg.det([newest_step, next_step])
+                older_lag = actual - history[1]
+                factor = config.eta * weights[2] * np.exp(-0.5 * (older_lag @ older_lag))
+                assert first_turn * second_turn < 0.0
+                np.testing.assert_allclose(second_turn, -factor * first_turn, atol=2e-15)
 
 
 def test_zero_memory_mass_matches_eta_zero_for_same_seed() -> None:

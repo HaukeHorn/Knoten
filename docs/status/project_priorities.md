@@ -48,8 +48,8 @@ Der Zaehler fuer diese Runde startet bei **0/4**.
 
 ## Naechster Pruefpunkt
 
-**Vorschlag, noch nicht zur Ausfuehrung freigegeben:** Den analytischen
-Paper-I-Uebergang im kleinsten nichttrivialen nativen Modell pruefen:
+**[Gate I-TRANSPORT-01](../../reports/project/meta/preregistration/paper_i_critical_native_gate_2026-12-12.md), noch nicht zur Ausfuehrung freigegeben:**
+Den analytischen Paper-I-Uebergang im kleinsten nichttrivialen nativen Modell pruefen:
 $d=1$, $H=2$, leerer Start, rein abstossender Gausskernel, exakt
 kritische Kopplung. Messgroesse ist die normierte Ortsvarianz zu
 vorab fixierten Zeiten $n\varepsilon/R$, verglichen mit der

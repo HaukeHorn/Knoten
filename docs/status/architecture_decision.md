@@ -48,6 +48,11 @@ Der [Test am ruhenden Empfaenger](../../reports/reference/sine_gordon_rest_recei
 gibt dafuer eine Positivkontrolle: B bleibt vor und nach dem Austausch
 identifizierbar, aber seine Endposition haengt bei fester eingehender
 Praeparation von A ab. Der Sinus-Gordon-Feldterm ist eine gesetzte Referenz.
+Der [direkte L3-Kerneltest als reversible Nachbarkette](../../reports/reference/l3_local_chain_receiver_2026-12-12.md)
+liefert zwei lokal praeparierbare Marken, aber keine Ruheenergie,
+keinen B-spezifischen linearen Effekt und keinen Ortswechsel unter
+der exakten Energieschwelle. Das ist eine Gegenprobe der einfachen
+skalaren Uebernahme, keine Aussage gegen vektorielle Memory-Regeln.
 
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals

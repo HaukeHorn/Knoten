@@ -41,6 +41,9 @@ Auftraege oder Ausfuehrungsfreigaben.
    durchsuchen. Die [ausfuehrliche Befundkette](https://github.com/MemoryDynamics/Knoten/blob/42041d274989cce06af0b957cfa2c35f6d929a42/docs/status/project_priorities.md#eine-liste)
    bleibt erhalten. Das ist kein allgemeiner Ausschluss fuer nahe oder
    nichtlokale Traeger oder einen anders kontrollierten Grenzwert.
+   Die [mobile Reichweitengrenze](../../reports/reference/fifo_mobile_pair_separation_2026-12-12.md)
+   schliesst aber bei festen lokalen Readouts den weit getrennten
+   Paargrenzfall auch fuer mitwandernde, nachtraeglich bestimmte Zentren aus.
    Wiederoeffnung nur mit einer konkret abgeleiteten zusaetzlichen
    Traegerkoordinate, deren Kopplung nicht durch die bisherigen
    Kontrollen erklaert wird. Zwei

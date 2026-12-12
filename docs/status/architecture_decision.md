@@ -44,6 +44,10 @@ hinzu: Eine bloss schwach rueckwirkende letzte Altersstufe kann im
 vollen lokalen Schieberegister nicht unveraendert bleiben. Entweder
 verblasst nur der gelesene Ausschnitt oder der auslaufende Eintrag wird
 in einer zusaetzlichen Variablen mitbilanziert. Das waehlt keine Regel.
+Der [Test am ruhenden Empfaenger](../../reports/reference/sine_gordon_rest_receiver_2026-12-12.md)
+gibt dafuer eine Positivkontrolle: B bleibt vor und nach dem Austausch
+identifizierbar, aber seine Endposition haengt bei fester eingehender
+Praeparation von A ab. Der Sinus-Gordon-Feldterm ist eine gesetzte Referenz.
 
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals

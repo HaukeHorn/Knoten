@@ -63,6 +63,11 @@ gibt einen konkreten Gegencheck fuer zusaetzliche Geometrie: Der
 orientierte Umlauf kann sich trotz gleicher Seitenwinkel aendern.
 Fuer Stabilisierung waere eine positive Rueckwirkung aus der Regel
 herzuleiten; der Raumwinkel allein setzt keine neue Dynamik.
+Die [Fernfeldprobe bei fester Rotationsladung](../../reports/reference/oriented_charge_gap_2026-12-12.md)
+trennt Ladungsbindung von Groessenstabilitaet: Selbst ein positiver
+Verwindungsterm schuetzt kein lokales Energieminimum, wenn die
+Traegerdrehfrequenz ueber der Unterkante der ladungstragenden
+Fernfeldmoden liegt. Ein neutraler lueckenloser Kanal bleibt offen.
 
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals

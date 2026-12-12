@@ -125,3 +125,9 @@ oder Impuls und bereits vorhandene konservative Referenzmodelle
 bleiben davon unberuehrt. Keine Aussage ueber die native
 diskrete Vektorkraft, Vorlaeufermuster auf endlicher Zeit
 oder eine Ableitung von Gravitation und Quantendynamik.
+
+Der [passive Oszillatorvergleich](distributed_passive_oscillator_limit_2026-12-11.md)
+trennt anschliessend schwingende, reziprok realisierte Antwort
+von einem eingesetzten signierten Kernel mit oszillatorischer
+Instabilitaet. Der passive Oszillator allein hebt die
+Dichterelaxation nicht auf.

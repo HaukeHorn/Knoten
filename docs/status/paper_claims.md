@@ -4,6 +4,11 @@ Stand: 2026-11-16 (bedingter orbitaler Bindungssatz; seine strikte Stabilitaetsv
 
 Diese Datei ist das aktive Claim-Register. Sie trennt Modelldefinition,
 strukturelle Resultate, numerische Beobachtungen und Future Work.
+Seit 2026-12-12 gilt fuer neue oder neu bewertete Eintraege der
+[Gate-Zyklus](project_priorities.md#arbeiten-in-lernschritten): eine
+Claim-Frage pro Schritt, eigener Status fuer analytische und native
+numerische Evidenz und ein Lernpunkt beim Abschluss. Aeltere Befunde
+bleiben in ihrem urspruenglichen Geltungsbereich erhalten.
 
 Der [orbitale Bindungsanschluss](https://github.com/MemoryDynamics/Knoten/blob/codex/paper-i-finalization/reports/reference/memory_orbital_binding_2026-11-16.md)
 ist eine Implikation fuer feste innenliegende exakte Vierzyklen,
@@ -920,6 +925,9 @@ werden, weil sie diese orientierte Dimension bereits voraussetzt.
 | --- | --- | --- |
 | Sichtbarer Prozess ist nichtmarkovsch | strukturell gut | in Paper 0/I konsistent halten |
 | Augmentierter Zustand ist markovsch | strukturell gut | Markov-Kern/Operator sauber zitieren |
+| Externe Innovation $\varepsilon\xi_n$ im Minimalmodell | Input: bei festem vollen Ausgangszustand wird pro Update eine unabhaengige Gaussinnovation angenommen; $\varepsilon$ setzt ihre Skala. Bei $\varepsilon=0$, leerem Start und glattem radialem Kernel bleibt die exakte Bahn in Ruhe. | Replay bei identischen Innovationen von unabhaengigen Replikaten trennen. Ein rauschfreier, exakt symmetrischer Start ist eine Nullkontrolle, keine Teilchenquelle. |
+| Zufall aus nicht aufgeloester eigener Dynamik | Hypothese, weder aus der eingesetzten Innovation abgeleitet noch durch Seed-Streuung belegt. [Mori--Zwanzig](https://doi.org/10.1073/pnas.97.7.2968) ist ein Referenzprinzip, kein Nachweis fuer dieses Modell. | Erst nach der nativen Baseline eine konkrete endogene Zustandsregel und eine unterscheidbare Residualvorhersage vorab festlegen. Residualstruktur allein kann auch falscher Drift, Offset oder Abtastung entspringen. |
+| Kritischer Uebergang zur Spaetdiffusion vom leeren Start | [analytisch](../../paper/paper_i/research/critical_empty_start_crossover_2026-12-12.md) fuer rein repulsiven Gausskernel, festes $q$, schwaches Rauschen und exakt kritischen Gain pro Horizont; normierte endliche Varianz hat Fehler $C/(n\varepsilon/R)$ gegen den Langzeitwert. Kein bestaetigender nativer Regimelauf. | Ein einziges Gate zuerst bei $d=1,H=2$ mit freier $\eta=0$-Kontrolle. Keine Uebertragung auf andere Kernel, allgemeine Gains, Knotenbildung, Wechselwirkung oder Physik. |
 | Memory-Faser kontrahiert pfadweise | beweisbar | Normannahmen klar nennen |
 | Spektrale rho-Reprasentation ist zum exponentiellen Memory aequivalent | strukturell und numerisch gestuetzt in 1D: Historie, Kontraktion, Masse und Kraft getestet; O(M)-Zustand | nur als Reprasentation claimen; periodische Box und Trunkierung offen ausweisen |
 | Readkernel kann in signiertes Potentialmemory verschoben werden | analytisch exakt fuer lineare translationsinvariante Faltung; Drei-Seed-Audit bestaetigt Pfad, Feld und Gradient bis maximal `1.43e-14` | als Faktorisierungs-Nichtidentifizierbarkeit berichten; Dirac-Identitaet von konstantem kraftfreiem Kernel trennen und nicht mit Felddynamik verwechseln |

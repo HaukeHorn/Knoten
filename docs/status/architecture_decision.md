@@ -53,6 +53,11 @@ liefert zwei lokal praeparierbare Marken, aber keine Ruheenergie,
 keinen B-spezifischen linearen Effekt und keinen Ortswechsel unter
 der exakten Energieschwelle. Das ist eine Gegenprobe der einfachen
 skalaren Uebernahme, keine Aussage gegen vektorielle Memory-Regeln.
+Die [vollstaendige Gauss-Skalierungsprobe](../../reports/reference/gaussian_vector_knot_scale_2026-12-12.md)
+grenzt die Vektoroption ein: Eine reine bilineare Ausrichtung mit dem
+breit anziehenden L3-Kernel verhindert im 3D-Kontinuum weder
+topologietreues Schrumpfen noch energetisch guenstige Abgabe einer
+internen Rotationsladung in ein delokalisiertes Paket.
 
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals

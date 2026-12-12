@@ -38,6 +38,12 @@ Bei beschraenktem attraktivem Kern und linearer Diffusion fehlen
 lokalisierte Gleichgewichte. Monoton alternde Gewichte schliessen
 auch Wiederkehr aus. Verteiltes Schreiben darf daher nicht mit
 dem Nachweis eines aktiven Traegermechanismus gleichgesetzt werden.
+Fuer eine geschlossene zeitumkehrbare Erweiterung kommt der
+[Rekonstruktionstest des letzten Altersprofils](../../reports/reference/local_fifo_reversibility_gate_2026-12-12.md)
+hinzu: Eine bloss schwach rueckwirkende letzte Altersstufe kann im
+vollen lokalen Schieberegister nicht unveraendert bleiben. Entweder
+verblasst nur der gelesene Ausschnitt oder der auslaufende Eintrag wird
+in einer zusaetzlichen Variablen mitbilanziert. Das waehlt keine Regel.
 
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals

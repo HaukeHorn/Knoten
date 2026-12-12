@@ -48,7 +48,7 @@ Der Zaehler fuer diese Runde startet bei **0/4**.
 
 ## Naechster Pruefpunkt
 
-**[Gate I-TRANSPORT-01](../../reports/project/meta/preregistration/paper_i_critical_native_gate_2026-12-12.md), noch nicht zur Ausfuehrung freigegeben:**
+**[Gate I-TRANSPORT-01](../../reports/project/meta/preregistration/paper_i_critical_native_gate_2026-12-12.md), technischer Abbruch vor dem ersten Modellschritt:**
 Den analytischen Paper-I-Uebergang im kleinsten nichttrivialen nativen Modell pruefen:
 $d=1$, $H=2$, leerer Start, rein abstossender Gausskernel, exakt
 kritische Kopplung. Messgroesse ist die normierte Ortsvarianz zu
@@ -58,6 +58,8 @@ Nullkontrolle absichern; danach am unveraenderten Update den
 kritischen Arm auswerten. Kein breiter Scan; ein laengerer Speicher
 ist erst der naechste einzelne Schritt. Die dazugehoerigen Claims
 und ihre Grenzen stehen im [Register](paper_claims.md#claim-register).
+Ein beschreibbarer Ausgabeort ist vorgeprueft; ein erneuter Aufruf
+braucht eine eigene Freigabe. Der fachliche Zaehler bleibt bei 0/4.
 
 **Was wir aus den Umwegen behalten.** Eine Zwei-Peak-Spur ist noch
 kein Paar: Der Ringbefund trennt Auslesekoordinaten, aber nicht die

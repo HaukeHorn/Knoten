@@ -1,7 +1,8 @@
 # Gate I-TRANSPORT-01: Kritischer Uebergang im kleinsten nativen Speicher
 
-Stand: 2026-12-12. Praeregistriert, **nicht zur Ausfuehrung freigegeben**.
-Kein Ergebnis. Ein Claim aus dem [Claim-Register](../../../../docs/status/paper_claims.md#claim-register):
+Stand: 2026-12-12. Praeregistriert; einmaliger Aufruf **technisch abgebrochen**
+(siehe Abschluss unten). Kein physikalisches oder numerisches Ergebnis.
+Ein Claim aus dem [Claim-Register](../../../../docs/status/paper_claims.md#claim-register):
 Der [analytische kritische Uebergang vom leeren Start](../../../../paper/paper_i/research/critical_empty_start_crossover_2026-12-12.md)
 soll in einem festen Regime am nativen Update sichtbar sein. Ein Pass
 bestaetigt dieses Regime numerisch, nicht den Satz fuer alle Horizonte.
@@ -68,3 +69,19 @@ Freigabe gesperrt. Er startet genau einen Prozess mit fester Frist;
 `summary.json` erscheint erst nach vollstaendiger Auswertung. Der
 Abbruch nach einer gescheiterten Nullkontrolle ist mit Stellvertreterdaten
 geprueft, nicht am Grundmodell. Kein Folgegate wird hiermit freigegeben.
+
+## Abschluss des einmaligen Aufrufs
+
+Der freigegebene Aufruf endete beim Anlegen des Ergebnisordners
+(`PermissionError`, Windows-Zugriffsfehler 5). Dieser Schritt liegt
+vor `native_positions(0.0)`. Der Ergebnisordner wurde nicht angelegt;
+kein nativer Schritt, kein Kontrollarm und kein kritischer Arm liefen.
+Urteil: `technical-inconclusive`, keine Aussage ueber den Transportclaim.
+
+**Lernpunkt:** Den Ausgabeort mit Anlegen, Schreiben und atomarem
+Umbenennen vor der Lauf-Freigabe pruefen. Genau diese Operationen
+wurden danach in einem temporaeren Ordner unter dem freigegebenen
+Projektwurzelpfad geprueft, ohne Aufruf des Grundmodells. Ein neuer
+einmaliger Aufruf mit diesem Ausgabeort braucht eine eigene Freigabe;
+Regel, Seeds, Kriterien und Budget bleiben unveraendert. Kein 2D-Gate
+eroeffnet, kein fachlicher Abschluss im Viererzaehler.

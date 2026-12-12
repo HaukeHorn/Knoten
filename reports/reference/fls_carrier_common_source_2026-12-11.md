@@ -101,3 +101,8 @@ Quellenkopplung. Fuer einen Gravitationsanschluss ist die
 vor weiteren Profil- oder Paarlaeufen entscheidend. Einen
 separaten Einstein-Term hinzuzufuegen waere eine neue Annahme,
 keine Folgerung aus diesem Skalarvergleich.
+
+Der [schwach gebundene Grenzfall](fls_schrodinger_poisson_bridge_2026-12-12.md)
+verbindet in derselben Referenz eine Schroedinger-artige
+Feldhuelle und das Newton-artige Potential und sichert eine
+radiale Kernfamilie ab. Der Quell-Gegencheck bleibt bestehen.

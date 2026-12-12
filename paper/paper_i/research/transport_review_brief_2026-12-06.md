@@ -75,6 +75,11 @@ berechnet den kontinuierlichen Koeffizienten bereits; der
 Beitrag ist die kontrollierte Uebertragung samt Annaeherung
 des mittleren Verschiebungsquadrats vom leeren Start. Keine
 quantitative spaete Schranke fuer laengere Speicher.
+Nachtrag 2026-12-12: Die [stationaere Geschwindigkeitsgrenze](critical_stationary_velocity_2026-12-12.md)
+gilt inzwischen auch bei laengerem und beliebig wachsendem Horizont.
+Sie kontrolliert Korrelationen auf festen reskalierten Zeitfenstern;
+zum integrierten Diffusionskoeffizienten fehlt weiterhin der uniforme
+Rest fuer grosse reskalierte Zeiten.
 
 ## Abgrenzung zu unmittelbaren Vorarbeiten
 

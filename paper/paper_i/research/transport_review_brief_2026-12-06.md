@@ -80,9 +80,12 @@ gilt inzwischen auch bei laengerem und beliebig wachsendem Horizont.
 Die [gleichmaessige Korrelationsschranke](critical_covariance_tail_2026-12-12.md)
 schliesst auch den Rest fuer grosse reskalierte Zeiten ein. Damit gilt
 der Transfer des Langzeitkoeffizienten fuer feste und beliebig
-wachsende Horizonte beim jeweils exakt kritischen Gain. Eine
-gleichmaessige endliche Varianzschranke vom leeren Start ist nur
-fuer $H=2$ belegt. PDF und Manuskript bleiben unveraendert.
+wachsende Horizonte beim jeweils exakt kritischen Gain. Der
+[Anschluss vom leeren Start](critical_empty_start_crossover_2026-12-12.md)
+begrenzt auch die Abweichung der normierten endlichen Varianz vom
+Langzeitkoeffizienten durch $C/(n\varepsilon/R)$, gleichmaessig in $H$.
+Die bisherige PDF-Fassung von 2026-12-07 und das Manuskript bleiben
+unveraendert.
 
 ## Abgrenzung zu unmittelbaren Vorarbeiten
 

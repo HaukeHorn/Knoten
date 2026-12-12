@@ -58,6 +58,11 @@ grenzt die Vektoroption ein: Eine reine bilineare Ausrichtung mit dem
 breit anziehenden L3-Kernel verhindert im 3D-Kontinuum weder
 topologietreues Schrumpfen noch energetisch guenstige Abgabe einer
 internen Rotationsladung in ein delokalisiertes Paket.
+Der [Vergleich gleich ausgerichteter Seitenpaare](../../reports/reference/oriented_memory_loop_readout_2026-12-12.md)
+gibt einen konkreten Gegencheck fuer zusaetzliche Geometrie: Der
+orientierte Umlauf kann sich trotz gleicher Seitenwinkel aendern.
+Fuer Stabilisierung waere eine positive Rueckwirkung aus der Regel
+herzuleiten; der Raumwinkel allein setzt keine neue Dynamik.
 
 **Einstein-Grenzfall.** Der [Tensor- und Quelltest](../../reports/reference/shared_memory_einstein_gate_2026-12-07.md)
 schliesst die lineare Umdeutung des isotropen Skalar-/Vektorkanals

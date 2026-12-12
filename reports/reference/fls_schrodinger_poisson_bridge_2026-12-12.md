@@ -152,3 +152,7 @@ siehe [Bahrami et al.](https://doi.org/10.1088/1367-2630/16/11/115007).
 Die Rechnung liefert einen gemeinsamen kontrollierbaren
 Referenzpunkt, keinen Beleg fuer eine Vereinheitlichung
 oder eine Ableitung der beiden Felder aus FIFO.
+
+Der [Paartest im vollen Feldmodell](fls_pair_force_2026-12-12.md)
+prueft den gleichen Koeffizienten unabhaengig am Feldstress,
+ohne eine Zweitraegerbahn aus dem Grenzfall zu uebernehmen.
